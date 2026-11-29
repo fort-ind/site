@@ -2,8 +2,9 @@
 name: Feature request
 about: Suggest an idea for this project
 title: ''
-labels: ''
-assignees: ''
+labels: enhancement
+assignees: rynizx
+type: Feature
 
 ---
 
@@ -16,5 +17,5 @@ A clear and concise description of what you want to happen.
 **Describe alternatives you've considered**
 A clear and concise description of any alternative solutions or features you've considered.
 
-**Additional context**
-Add any other context or screenshots about the feature request here.
+**is this feature a game?**
+If it is, drop the .html file for it. The HTML file must have a jsdeliver embed if its a flash game your .html should include a bulid of ruffle or WAflash
