@@ -1,0 +1,10 @@
+{
+  "title": "DOS Wasm",
+  "slug": "dos-wasm",
+  "path": "/emulators/dos-wasm",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/emulators/dos-wasm/index.html"
+  },
+  "order": 8
+}

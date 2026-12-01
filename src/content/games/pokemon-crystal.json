@@ -1,0 +1,11 @@
+{
+  "title": "Pokemon Crystal",
+  "category": "retro",
+  "slug": "pokemon-crystal",
+  "path": "/games/retroclassic-mostly-emulated/pokemon-crystal",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/pokemon-crystal/index.html"
+  },
+  "order": 45
+}

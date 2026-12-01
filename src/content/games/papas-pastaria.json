@@ -1,0 +1,11 @@
+{
+  "title": "Papa’s pastaria",
+  "category": "flash",
+  "slug": "papas-pastaria",
+  "path": "/games/flash/papas-pastaria",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/papas-pastaria/index.html"
+  },
+  "order": 25
+}

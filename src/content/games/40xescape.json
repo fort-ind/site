@@ -1,0 +1,11 @@
+{
+  "title": "40xescape",
+  "category": "flash",
+  "slug": "40xescape",
+  "path": "/games/flash/40xescape",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/40xescape/index.html"
+  },
+  "order": 58
+}

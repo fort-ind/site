@@ -1,0 +1,11 @@
+{
+  "title": "Little Alchemy 2:",
+  "category": "html",
+  "slug": "little-alchemy-2",
+  "path": "/games/html/little-alchemy-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/little-alchemy-2/index.html"
+  },
+  "order": 62
+}

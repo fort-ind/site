@@ -1,0 +1,11 @@
+{
+  "title": "bloons tower defense 2",
+  "category": "flash",
+  "slug": "bloons-tower-defense-2",
+  "path": "/games/flash/bloons-tower-defense-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/bloons-tower-defense-2/index.html"
+  },
+  "order": 39
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Doodle Jump",
+  "category": "html",
+  "slug": "doodle-jump",
+  "path": "/games/html/doodle-jump",
+  "embed": {
+    "type": "iframe",
+    "src": "https://script.google.com/macros/s/AKfycbzgc710jSZSotYrXvsala_ecwwtfm9H8eqAwZh305XDscu6LN23fWqdB6fRAsocxNg7aA/exec"
+  },
+  "order": 15
+}

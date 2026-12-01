@@ -1,0 +1,11 @@
+{
+  "title": "Battles",
+  "category": "html",
+  "slug": "battles",
+  "path": "/games/html/battles",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/battles/index.html"
+  },
+  "order": 21
+}

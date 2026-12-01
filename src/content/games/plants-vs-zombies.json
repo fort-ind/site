@@ -1,0 +1,11 @@
+{
+  "title": "Plants VS Zombies",
+  "category": "flash",
+  "slug": "plants-vs-zombies",
+  "path": "/games/flash/plants-vs-zombies",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/plants-vs-zombies/index.html"
+  },
+  "order": 34
+}

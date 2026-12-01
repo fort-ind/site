@@ -1,0 +1,11 @@
+{
+  "title": "Castlevania - Bloodlines",
+  "category": "retro",
+  "slug": "castlevania-bloodlines",
+  "path": "/games/retroclassic-mostly-emulated/castlevania-bloodlines",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/castlevania-bloodlines/index.html"
+  },
+  "order": 55
+}

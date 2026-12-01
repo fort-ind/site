@@ -1,0 +1,11 @@
+{
+  "title": "One Piece Fighting",
+  "category": "flash",
+  "slug": "one-piece-fighting",
+  "path": "/games/flash/one-piece-fighting",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/one-piece-fighting/index.html"
+  },
+  "order": 61
+}

@@ -1,0 +1,11 @@
+{
+  "title": "FNAF 2",
+  "category": "html",
+  "slug": "fnaf-2",
+  "path": "/games/html/fnaf-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/fnaf-2/index.html"
+  },
+  "order": 34
+}

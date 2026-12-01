@@ -1,0 +1,11 @@
+{
+  "title": "Chess",
+  "category": "html",
+  "slug": "chess",
+  "path": "/games/html/chess",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/chess/index.html"
+  },
+  "order": 29
+}

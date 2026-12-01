@@ -1,0 +1,11 @@
+{
+  "title": "Kirby's Dream Land",
+  "category": "html",
+  "slug": "kirbys-dream-land",
+  "path": "/games/html/kirbys-dream-land",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/kirbys-dream-land/index.html"
+  },
+  "order": 24
+}

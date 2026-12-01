@@ -1,0 +1,11 @@
+{
+  "title": "Hole.io",
+  "category": "html",
+  "slug": "hole-io",
+  "path": "/games/html/hole-io",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/hole-io/index.html"
+  },
+  "order": 18
+}

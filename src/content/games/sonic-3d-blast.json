@@ -1,0 +1,11 @@
+{
+  "title": "Sonic 3D Blast",
+  "category": "retro",
+  "slug": "sonic-3d-blast",
+  "path": "/games/retroclassic-mostly-emulated/sonic-3d-blast",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/sonic-3d-blast/index.html"
+  },
+  "order": 49
+}

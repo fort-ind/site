@@ -1,0 +1,11 @@
+{
+  "title": "Fancy Pants Adventure:",
+  "category": "flash",
+  "slug": "fancy-pants-adventure",
+  "path": "/games/flash/fancy-pants-adventure",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/fancy-pants-adventure/index.html"
+  },
+  "order": 93
+}

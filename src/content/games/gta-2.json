@@ -1,0 +1,11 @@
+{
+  "title": "GTA 2",
+  "category": "retro",
+  "slug": "gta-2",
+  "path": "/games/retroclassic-mostly-emulated/gta-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/gta-2/index.html"
+  },
+  "order": 27
+}

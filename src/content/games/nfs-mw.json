@@ -1,0 +1,11 @@
+{
+  "title": "NFS: MW",
+  "category": "retro",
+  "slug": "nfs-mw",
+  "path": "/games/retroclassic-mostly-emulated/nfs-mw",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/nfs-mw/index.html"
+  },
+  "order": 21
+}

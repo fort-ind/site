@@ -1,0 +1,11 @@
+{
+  "title": "Kirbys Super Star",
+  "category": "retro",
+  "slug": "kirbys-super-star",
+  "path": "/games/retroclassic-mostly-emulated/kirbys-super-star",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/kirbys-super-star/index.html"
+  },
+  "order": 19
+}

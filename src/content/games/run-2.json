@@ -1,0 +1,11 @@
+{
+  "title": "Run 2",
+  "category": "flash",
+  "slug": "run-2",
+  "path": "/games/flash/run-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/run-2/index.html"
+  },
+  "order": 42
+}

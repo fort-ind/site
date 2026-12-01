@@ -1,0 +1,11 @@
+{
+  "title": "Pokéclassic",
+  "category": "retro",
+  "slug": "pokeclassic",
+  "path": "/games/retroclassic-mostly-emulated/pokéclassic",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/pokeclassic/index.html"
+  },
+  "order": 48
+}

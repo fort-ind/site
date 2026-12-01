@@ -1,0 +1,11 @@
+{
+  "title": "Learn to Fly",
+  "category": "flash",
+  "slug": "learn-to-fly",
+  "path": "/games/flash/learn-to-fly",
+  "embed": {
+    "type": "iframe",
+    "src": "https://www.coolmathgames.com/sites/default/files/public_games/50509/"
+  },
+  "order": 7
+}

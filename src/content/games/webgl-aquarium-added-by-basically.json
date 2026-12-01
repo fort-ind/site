@@ -1,0 +1,11 @@
+{
+  "title": "WebGL Aquarium (added by basically)",
+  "category": "html",
+  "slug": "webgl-aquarium-added-by-basically",
+  "path": "/games/html/webgl-aquarium-added-by-basically",
+  "embed": {
+    "type": "iframe",
+    "src": "https://webglsamples.org/aquarium/aquarium.html"
+  },
+  "order": 7
+}

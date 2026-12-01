@@ -1,0 +1,11 @@
+{
+  "title": "Dragon ball z",
+  "category": "flash",
+  "slug": "dragon-ball-z",
+  "path": "/games/flash/dragon-ball-z",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/dragon-ball-z/index.html"
+  },
+  "order": 50
+}

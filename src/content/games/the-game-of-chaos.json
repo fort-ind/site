@@ -1,0 +1,11 @@
+{
+  "title": "the game of chaos",
+  "category": "html",
+  "slug": "the-game-of-chaos",
+  "path": "/games/html/the-game-of-chaos",
+  "embed": {
+    "type": "iframe",
+    "src": "https://andrew.wang-hoyer.com/experiments/chaos-game/?b=0&c=67_76_74_92&cm=2&e=5_6_4_3_2_1&h=1&n=6&t=s0.8833r0.2955p0.3125_s0.3874r0.165p0.8605_s0.5981r0.1829p0.47&v=0"
+  },
+  "order": 64
+}

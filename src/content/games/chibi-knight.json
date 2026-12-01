@@ -1,0 +1,11 @@
+{
+  "title": "Chibi Knight",
+  "category": "flash",
+  "slug": "chibi-knight",
+  "path": "/games/flash/chibi-knight",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/chibi-knight/index.html"
+  },
+  "order": 71
+}

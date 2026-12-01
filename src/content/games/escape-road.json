@@ -1,0 +1,11 @@
+{
+  "title": "Escape Road",
+  "category": "html",
+  "slug": "escape-road",
+  "path": "/games/html/escape-road",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/escape-road/index.html"
+  },
+  "order": 65
+}

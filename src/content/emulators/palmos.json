@@ -1,0 +1,10 @@
+{
+  "title": "PalmOS",
+  "slug": "palmos",
+  "path": "/emulators/palmos",
+  "embed": {
+    "type": "iframe",
+    "src": "https://cloudpilot-emu.github.io/app/#/tab/sessions"
+  },
+  "order": 0
+}

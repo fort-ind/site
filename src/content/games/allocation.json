@@ -1,0 +1,11 @@
+{
+  "title": "allocation",
+  "category": "retro",
+  "slug": "allocation",
+  "path": "/games/retroclassic-mostly-emulated/allocation",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/allocation/index.html"
+  },
+  "order": 8
+}

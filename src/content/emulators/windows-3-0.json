@@ -1,0 +1,10 @@
+{
+  "title": "windows 3.0",
+  "slug": "windows-3-0",
+  "path": "/emulators/windows-3-0",
+  "embed": {
+    "type": "iframe",
+    "src": "https://www.pcjs.org/software/pcx86/sys/windows/3.00/"
+  },
+  "order": 3
+}

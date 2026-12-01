@@ -1,0 +1,11 @@
+{
+  "title": "idle Breakout",
+  "category": "html",
+  "slug": "idle-breakout",
+  "path": "/games/html/idle-breakout",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/idle-breakout/index.html"
+  },
+  "order": 25
+}

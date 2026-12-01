@@ -1,0 +1,11 @@
+{
+  "title": "Cellar Door",
+  "category": "flash",
+  "slug": "cellar-door",
+  "path": "/games/flash/cellar-door",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/cellar-door/index.html"
+  },
+  "order": 72
+}

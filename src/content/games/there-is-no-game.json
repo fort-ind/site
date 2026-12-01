@@ -1,0 +1,11 @@
+{
+  "title": "There is No Game",
+  "category": "html",
+  "slug": "there-is-no-game",
+  "path": "/games/html/there-is-no-game",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/there-is-no-game/index.html"
+  },
+  "order": 80
+}

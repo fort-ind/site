@@ -1,0 +1,11 @@
+{
+  "title": "Fall Guys",
+  "category": "html",
+  "slug": "fall-guys",
+  "path": "/games/html/fall-guys",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/fall-guys/index.html"
+  },
+  "order": 82
+}

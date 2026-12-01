@@ -1,0 +1,11 @@
+{
+  "title": "Geometry Dash Lite",
+  "category": "html",
+  "slug": "geometry-dash-lite",
+  "path": "/games/html/geometry-dash-lite",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/geometry-dash-lite/index.html"
+  },
+  "order": 66
+}

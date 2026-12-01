@@ -1,0 +1,11 @@
+{
+  "title": "MineCaves",
+  "category": "flash",
+  "slug": "minecaves",
+  "path": "/games/flash/minecaves",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/minecaves/index.html"
+  },
+  "order": 3
+}

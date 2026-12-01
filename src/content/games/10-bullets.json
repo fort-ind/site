@@ -1,0 +1,11 @@
+{
+  "title": "10 Bullets",
+  "category": "flash",
+  "slug": "10-bullets",
+  "path": "/games/flash/10-bullets",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/10-bullets/index.html"
+  },
+  "order": 95
+}

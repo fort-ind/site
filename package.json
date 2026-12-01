@@ -1,0 +1,42 @@
+{
+  "name": "fortind-site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "wrangler dev",
+    "check": "astro check",
+    "astro": "astro",
+    "scrape": "tsx scripts/scrape/run-all.ts",
+    "scrape:crawl": "tsx scripts/scrape/crawl.ts",
+    "scrape:images": "tsx scripts/scrape/download-images.ts",
+    "scrape:rescue-images": "tsx scripts/scrape/rescue-images.ts",
+    "scrape:parse": "tsx scripts/scrape/parse.ts",
+    "scrape:check-embeds": "tsx scripts/scrape/check-embeds.ts",
+    "scrape:classify": "tsx scripts/normalize-games/classify.ts",
+    "scrape:scan-deps": "tsx scripts/scrape/scan-deps.ts",
+    "scrape:match": "tsx scripts/scrape/match-archive.ts",
+    "scrape:write": "tsx scripts/scrape/write-data.ts",
+    "scrape:report": "tsx scripts/scrape/report.ts",
+    "scrape:spot-check": "tsx scripts/scrape/spot-check.ts"
+  },
+  "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975",
+  "dependencies": {
+    "astro": "^7.4.13",
+    "beercss": "^5.0.3",
+    "pagefind": "^1.6.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.11",
+    "cheerio": "^1.2.0",
+    "domhandler": "^6.0.1",
+    "fastest-levenshtein": "^1.0.16",
+    "playwright": "^1.65.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.169.1"
+  }
+}

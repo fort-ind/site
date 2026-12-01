@@ -1,0 +1,11 @@
+{
+  "title": "Chip’s Challenge",
+  "category": "retro",
+  "slug": "chips-challenge",
+  "path": "/games/retroclassic-mostly-emulated/chips-challenge",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/chips-challenge/index.html"
+  },
+  "order": 30
+}

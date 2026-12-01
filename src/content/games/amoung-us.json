@@ -1,0 +1,11 @@
+{
+  "title": "Amoung us",
+  "category": "html",
+  "slug": "amoung-us",
+  "path": "/games/html/amoung-us",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/amoung-us/index.html"
+  },
+  "order": 30
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Impossible Quiz",
+  "category": "flash",
+  "slug": "impossible-quiz",
+  "path": "/games/flash/impossible-quiz",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/impossible-quiz/index.html"
+  },
+  "order": 59
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Deepest Sword",
+  "category": "html",
+  "slug": "deepest-sword",
+  "path": "/games/html/deepest-sword",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/deepest-sword/index.html"
+  },
+  "order": 31
+}

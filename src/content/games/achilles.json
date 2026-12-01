@@ -1,0 +1,11 @@
+{
+  "title": "Achilles",
+  "category": "flash",
+  "slug": "achilles",
+  "path": "/games/flash/achilles",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/achilles/index.html"
+  },
+  "order": 55
+}

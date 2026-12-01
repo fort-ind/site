@@ -1,0 +1,11 @@
+{
+  "title": "Flash Player",
+  "category": "flash",
+  "slug": "flash-player",
+  "path": "/games/flash/flash-player",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/flash-player/index.html"
+  },
+  "order": 0
+}

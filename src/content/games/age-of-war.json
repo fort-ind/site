@@ -1,0 +1,11 @@
+{
+  "title": "Age of War",
+  "category": "flash",
+  "slug": "age-of-war",
+  "path": "/games/flash/age-of-war",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/age-of-war/index.html"
+  },
+  "order": 36
+}

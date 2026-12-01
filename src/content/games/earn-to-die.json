@@ -1,0 +1,11 @@
+{
+  "title": "Earn to Die",
+  "category": "flash",
+  "slug": "earn-to-die",
+  "path": "/games/flash/earn-to-die",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/earn-to-die/index.html"
+  },
+  "order": 84
+}

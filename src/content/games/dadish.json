@@ -1,0 +1,11 @@
+{
+  "title": "Dadish",
+  "category": "html",
+  "slug": "dadish",
+  "path": "/games/html/dadish",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/dadish/index.html"
+  },
+  "order": 74
+}

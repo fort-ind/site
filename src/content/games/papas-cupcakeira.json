@@ -1,0 +1,12 @@
+{
+  "title": "Papa's Cupcakeira",
+  "category": "flash",
+  "slug": "papas-cupcakeira",
+  "path": "/games/flash/papas-cupcakeira",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/papas-cupcakeira/index.html"
+  },
+  "order": 11,
+  "popular": true
+}

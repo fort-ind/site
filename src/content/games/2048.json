@@ -1,0 +1,11 @@
+{
+  "title": "2048",
+  "category": "html",
+  "slug": "2048",
+  "path": "/games/html/2048",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/2048/index.html"
+  },
+  "order": 13
+}

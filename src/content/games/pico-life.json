@@ -1,0 +1,11 @@
+{
+  "title": "Pico Life",
+  "category": "retro",
+  "slug": "pico-life",
+  "path": "/games/retroclassic-mostly-emulated/pico-life",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/pico-life/index.html"
+  },
+  "order": 1
+}

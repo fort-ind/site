@@ -1,0 +1,11 @@
+{
+  "title": "Super Mario 64",
+  "category": "retro",
+  "slug": "super-mario-64",
+  "path": "/games/retroclassic-mostly-emulated/super-mario-64",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/super-mario-64/index.html"
+  },
+  "order": 7
+}

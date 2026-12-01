@@ -1,0 +1,11 @@
+{
+  "title": "Lacey’s Flash Games",
+  "category": "flash",
+  "slug": "laceys-flash-games",
+  "path": "/games/flash/laceys-flash-games",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/laceys-flash-games/index.html"
+  },
+  "order": 80
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Moto3XM",
+  "category": "html",
+  "slug": "moto3xm",
+  "path": "/games/html/moto3xm",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/moto3xm/index.html"
+  },
+  "order": 32
+}

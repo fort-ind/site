@@ -1,0 +1,11 @@
+{
+  "title": "Silk",
+  "category": "html",
+  "slug": "silk",
+  "path": "/games/html/silk",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/silk/index.html"
+  },
+  "order": 53
+}

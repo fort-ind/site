@@ -1,0 +1,11 @@
+{
+  "title": "candy bar adventure",
+  "category": "flash",
+  "slug": "candy-bar-adventure",
+  "path": "/games/flash/candy-bar-adventure",
+  "embed": {
+    "type": "iframe",
+    "src": "https://archive.org/details/candy-bar-adventure-1"
+  },
+  "order": 15
+}

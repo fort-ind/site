@@ -1,0 +1,11 @@
+{
+  "title": "Peacekeeper",
+  "category": "flash",
+  "slug": "peacekeeper",
+  "path": "/games/flash/peacekeeper",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/peacekeeper/index.html"
+  },
+  "order": 91
+}

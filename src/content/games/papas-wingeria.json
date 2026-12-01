@@ -1,0 +1,11 @@
+{
+  "title": "Papa's wingeria",
+  "category": "flash",
+  "slug": "papas-wingeria",
+  "path": "/games/flash/papas-wingeria",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/papas-wingeria/index.html"
+  },
+  "order": 32
+}

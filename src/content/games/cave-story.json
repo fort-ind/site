@@ -1,0 +1,11 @@
+{
+  "title": "Cave Story",
+  "category": "html",
+  "slug": "cave-story",
+  "path": "/games/html/cave-story",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/cave-story/index.html"
+  },
+  "order": 91
+}

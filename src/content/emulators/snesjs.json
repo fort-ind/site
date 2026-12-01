@@ -1,0 +1,10 @@
+{
+  "title": "SNESjs",
+  "slug": "snesjs",
+  "path": "/emulators/snesjs",
+  "embed": {
+    "type": "iframe",
+    "src": "https://angelo-wf.github.io/SnesJs/"
+  },
+  "order": 4
+}

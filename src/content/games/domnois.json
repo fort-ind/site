@@ -1,0 +1,11 @@
+{
+  "title": "domnois",
+  "category": "html",
+  "slug": "domnois",
+  "path": "/games/html/domnois",
+  "embed": {
+    "type": "iframe",
+    "src": "https://domino.roilipman.com/"
+  },
+  "order": 6
+}

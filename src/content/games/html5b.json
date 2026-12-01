@@ -1,0 +1,11 @@
+{
+  "title": "HTML5b",
+  "category": "html",
+  "slug": "html5b",
+  "path": "/games/html/html5b",
+  "embed": {
+    "type": "iframe",
+    "src": "https://coppersalts.github.io/HTML5b/"
+  },
+  "order": 8
+}

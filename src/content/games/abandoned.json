@@ -1,0 +1,11 @@
+{
+  "title": "Abandoned",
+  "category": "flash",
+  "slug": "abandoned",
+  "path": "/games/flash/abandoned",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/abandoned/index.html"
+  },
+  "order": 33
+}

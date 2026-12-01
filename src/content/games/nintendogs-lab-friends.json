@@ -1,0 +1,11 @@
+{
+  "title": "Nintendogs - Lab & Friends",
+  "category": "retro",
+  "slug": "nintendogs-lab-friends",
+  "path": "/games/retroclassic-mostly-emulated/nintendogs-lab-friends",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/nintendogs-lab-friends/index.html"
+  },
+  "order": 34
+}

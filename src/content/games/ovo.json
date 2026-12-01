@@ -1,0 +1,11 @@
+{
+  "title": "OVO",
+  "category": "html",
+  "slug": "ovo",
+  "path": "/games/html/ovo",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/ovo/index.html"
+  },
+  "order": 98
+}

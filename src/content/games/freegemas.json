@@ -1,0 +1,11 @@
+{
+  "title": "Freegemas",
+  "category": "html",
+  "slug": "freegemas",
+  "path": "/games/html/freegemas",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/freegemas/index.html"
+  },
+  "order": 86
+}

@@ -1,0 +1,11 @@
+{
+  "title": "The Impossible Game",
+  "category": "flash",
+  "slug": "the-impossible-game",
+  "path": "/games/flash/the-impossible-game",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/the-impossible-game/index.html"
+  },
+  "order": 79
+}

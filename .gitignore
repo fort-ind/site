@@ -9,3 +9,12 @@ pnpm-debug.log*
 .env.production
 .DS_Store
 .tmp
+docs/
+.wrangler/
+.dev.vars*
+scrape/
+test-results/
+playwright-report/
+games-inbox/done/
+TODO.md
+todo.md

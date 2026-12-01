@@ -1,0 +1,11 @@
+{
+  "title": "8-Bit games",
+  "category": "retro",
+  "slug": "8-bit-games",
+  "path": "/games/retroclassic-mostly-emulated/8-bit-games",
+  "embed": {
+    "type": "iframe",
+    "src": "https://script.google.com/macros/s/AKfycbxOVZK3wbs-BQK-bc9zgzX3eC8X-6r-6hnO-Ye59dQJ1BcOeUsfiVUDKD40oWFzyeaeaw/exec"
+  },
+  "order": 0
+}

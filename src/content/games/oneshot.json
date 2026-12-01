@@ -1,0 +1,11 @@
+{
+  "title": "Oneshot",
+  "category": "html",
+  "slug": "oneshot",
+  "path": "/games/html/oneshot",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/oneshot/index.html"
+  },
+  "order": 51
+}

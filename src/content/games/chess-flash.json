@@ -1,0 +1,11 @@
+{
+  "title": "Chess",
+  "category": "flash",
+  "slug": "chess-flash",
+  "path": "/games/flash/chess",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/chess-flash/index.html"
+  },
+  "order": 23
+}

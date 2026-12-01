@@ -1,0 +1,11 @@
+{
+  "title": "vex 2",
+  "category": "flash",
+  "slug": "vex-2",
+  "path": "/games/flash/vex-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/vex-2/index.html"
+  },
+  "order": 77
+}

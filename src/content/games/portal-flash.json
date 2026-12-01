@@ -1,0 +1,11 @@
+{
+  "title": "Portal Flash",
+  "category": "flash",
+  "slug": "portal-flash",
+  "path": "/games/flash/portal-flash",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/portal-flash/index.html"
+  },
+  "order": 75
+}

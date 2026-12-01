@@ -1,0 +1,11 @@
+{
+  "title": "Waterworks",
+  "category": "html",
+  "slug": "waterworks",
+  "path": "/games/html/waterworks",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/waterworks/index.html"
+  },
+  "order": 78
+}

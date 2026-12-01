@@ -1,0 +1,11 @@
+{
+  "title": "Checkers",
+  "category": "flash",
+  "slug": "checkers",
+  "path": "/games/flash/checkers",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/checkers/index.html"
+  },
+  "order": 43
+}

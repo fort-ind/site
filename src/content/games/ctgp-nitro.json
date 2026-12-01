@@ -1,0 +1,11 @@
+{
+  "title": "CTGP Nitro",
+  "category": "retro",
+  "slug": "ctgp-nitro",
+  "path": "/games/retroclassic-mostly-emulated/ctgp-nitro",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/ctgp-nitro/index.html"
+  },
+  "order": 33
+}

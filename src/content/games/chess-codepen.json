@@ -1,0 +1,12 @@
+{
+  "title": "Chess",
+  "category": "codepen",
+  "slug": "chess-codepen",
+  "path": "/games/codepen/chess",
+  "embed": {
+    "type": "iframe",
+    "src": "https://codepen.io/BasicallyMachine-Antivirus-Dev/embed/dyrLjoP?default-tab=result",
+    "height": 900
+  },
+  "order": 2
+}

@@ -1,0 +1,10 @@
+{
+  "title": "jsdos",
+  "slug": "jsdos",
+  "path": "/emulators/jsdos",
+  "embed": {
+    "type": "iframe",
+    "src": "https://msdos.org/"
+  },
+  "order": 1
+}

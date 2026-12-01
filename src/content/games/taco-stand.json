@@ -1,0 +1,11 @@
+{
+  "title": "Taco Stand",
+  "category": "html",
+  "slug": "taco-stand",
+  "path": "/games/html/taco-stand",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/taco-stand/index.html"
+  },
+  "order": 67
+}

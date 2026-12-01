@@ -1,0 +1,11 @@
+{
+  "title": "Lancey's Flash Games",
+  "category": "flash",
+  "slug": "lanceys-flash-games",
+  "path": "/games/flash/lanceys-flash-games",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/lanceys-flash-games/index.html"
+  },
+  "order": 67
+}

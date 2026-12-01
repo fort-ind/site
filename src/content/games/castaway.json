@@ -1,0 +1,11 @@
+{
+  "title": "Castaway",
+  "category": "flash",
+  "slug": "castaway",
+  "path": "/games/flash/castaway",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/castaway/index.html"
+  },
+  "order": 83
+}

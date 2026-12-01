@@ -1,0 +1,173 @@
+{
+  "siteName": "Fort.ind",
+  "logo": "/img/a82965551d2d.png",
+  "items": [
+    {
+      "label": "home",
+      "kind": "page",
+      "path": "/homemenu"
+    },
+    {
+      "label": "whats new?",
+      "kind": "page",
+      "path": "/whatsnew"
+    },
+    {
+      "label": "games",
+      "kind": "section",
+      "children": [
+        {
+          "label": "HTML",
+          "kind": "games",
+          "category": "html"
+        },
+        {
+          "label": "CodePen",
+          "kind": "games",
+          "category": "codepen"
+        },
+        {
+          "label": "Flash",
+          "kind": "games",
+          "category": "flash"
+        },
+        {
+          "label": "retro/classic (mostly emulated)",
+          "kind": "games",
+          "category": "retro"
+        },
+        {
+          "label": "minecraft",
+          "kind": "games",
+          "category": "minecraft"
+        },
+        {
+          "label": "doodles",
+          "kind": "page",
+          "path": "/games/doodles"
+        }
+      ]
+    },
+    {
+      "label": "social",
+      "kind": "section",
+      "children": [
+        {
+          "label": "TextArt",
+          "kind": "page",
+          "path": "/social/textart"
+        },
+        {
+          "label": "your social feed",
+          "kind": "page",
+          "path": "/social/your-social-feed"
+        }
+      ]
+    },
+    {
+      "label": "emulators",
+      "kind": "emulators"
+    },
+    {
+      "label": "apps",
+      "kind": "section",
+      "children": [
+        {
+          "label": "AppStone",
+          "kind": "page",
+          "path": "/apps/appstone",
+          "children": [
+            {
+              "label": "geometry dash online (instant game)",
+              "kind": "page",
+              "path": "/apps/appstone/geometry-dash-online-instant-game"
+            },
+            {
+              "label": "host Your own game",
+              "kind": "page",
+              "path": "/apps/appstone/host-your-own-game"
+            },
+            {
+              "label": "SPICY!!",
+              "kind": "page",
+              "path": "/apps/appstone/spicy"
+            },
+            {
+              "label": "Flying through time",
+              "kind": "page",
+              "path": "/apps/appstone/flying-through-time"
+            },
+            {
+              "label": "snowball.io",
+              "kind": "page",
+              "path": "/apps/appstone/snowball-io"
+            },
+            {
+              "label": "HOLE.io",
+              "kind": "page",
+              "path": "/apps/appstone/hole-io"
+            },
+            {
+              "label": "Ducklings",
+              "kind": "page",
+              "path": "/apps/appstone/ducklings"
+            },
+            {
+              "label": "Cubic TIme",
+              "kind": "page",
+              "path": "/apps/appstone/cubic-time"
+            },
+            {
+              "label": "Loteria",
+              "kind": "page",
+              "path": "/apps/appstone/loteria"
+            }
+          ]
+        },
+        {
+          "label": "Apps!",
+          "kind": "page",
+          "path": "/apps/apps"
+        }
+      ]
+    },
+    {
+      "label": "extras",
+      "kind": "section",
+      "children": [
+        {
+          "label": "Draw",
+          "kind": "page",
+          "path": "/extras/draw",
+          "children": [
+            {
+              "label": "Color Picker",
+              "kind": "page",
+              "path": "/extras/draw/color-picker"
+            }
+          ]
+        },
+        {
+          "label": "Legacy Pages",
+          "kind": "page",
+          "path": "/extras/legacy-pages"
+        }
+      ]
+    },
+    {
+      "label": "get the apps",
+      "kind": "page",
+      "path": "/get-the-apps"
+    },
+    {
+      "label": "link to fort.ind",
+      "kind": "page",
+      "path": "/link-to-fort-ind"
+    },
+    {
+      "label": "help",
+      "kind": "page",
+      "path": "/help"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title": "street fighters 3",
+  "category": "retro",
+  "slug": "street-fighters-3",
+  "path": "/games/retroclassic-mostly-emulated/street-fighters-3",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/street-fighters-3/index.html"
+  },
+  "order": 15
+}

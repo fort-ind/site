@@ -1,0 +1,11 @@
+{
+  "title": "Raft Wars 2",
+  "category": "flash",
+  "slug": "raft-wars-2",
+  "path": "/games/flash/raft-wars-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/raft-wars-2/index.html"
+  },
+  "order": 87
+}

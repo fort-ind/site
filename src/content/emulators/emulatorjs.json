@@ -1,0 +1,10 @@
+{
+  "title": "EmulatorJS",
+  "slug": "emulatorjs",
+  "path": "/emulators/emulatorjs",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/emulators/emulatorjs/index.html"
+  },
+  "order": 7
+}

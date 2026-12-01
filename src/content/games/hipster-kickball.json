@@ -1,0 +1,11 @@
+{
+  "title": "Hipster Kickball",
+  "category": "flash",
+  "slug": "hipster-kickball",
+  "path": "/games/flash/hipster-kickball",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/hipster-kickball/index.html"
+  },
+  "order": 60
+}

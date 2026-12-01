@@ -1,0 +1,11 @@
+{
+  "title": "Raze 2",
+  "category": "flash",
+  "slug": "raze-2",
+  "path": "/games/flash/raze-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/raze-2/index.html"
+  },
+  "order": 89
+}

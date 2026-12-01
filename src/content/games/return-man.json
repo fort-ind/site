@@ -1,0 +1,11 @@
+{
+  "title": "Return Man",
+  "category": "flash",
+  "slug": "return-man",
+  "path": "/games/flash/return-man",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/return-man/index.html"
+  },
+  "order": 66
+}

@@ -1,0 +1,12 @@
+{
+  "title": "2048",
+  "category": "codepen",
+  "slug": "2048-codepen",
+  "path": "/games/codepen/2048",
+  "embed": {
+    "type": "iframe",
+    "src": "https://codepen.io/BasicallyMachine-Antivirus-Dev/embed/VwNYvyd?default-tab=result",
+    "height": 900
+  },
+  "order": 5
+}

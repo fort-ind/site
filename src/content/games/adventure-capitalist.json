@@ -1,0 +1,11 @@
+{
+  "title": "Adventure Capitalist",
+  "category": "html",
+  "slug": "adventure-capitalist",
+  "path": "/games/html/adventure-capitalist",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/adventure-capitalist/index.html"
+  },
+  "order": 88
+}

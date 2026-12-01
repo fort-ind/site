@@ -1,0 +1,11 @@
+{
+  "title": "papas freezeria",
+  "category": "flash",
+  "slug": "papas-freezeria",
+  "path": "/games/flash/papas-freezeria",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/papas-freezeria/index.html"
+  },
+  "order": 2
+}

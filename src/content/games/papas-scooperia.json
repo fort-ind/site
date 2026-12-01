@@ -1,0 +1,11 @@
+{
+  "title": "Papa's Scooperia",
+  "category": "flash",
+  "slug": "papas-scooperia",
+  "path": "/games/flash/papas-scooperia",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/papas-scooperia/index.html"
+  },
+  "order": 10
+}

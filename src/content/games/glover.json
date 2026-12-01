@@ -1,0 +1,11 @@
+{
+  "title": "Glover",
+  "category": "retro",
+  "slug": "glover",
+  "path": "/games/retroclassic-mostly-emulated/glover",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/glover/index.html"
+  },
+  "order": 24
+}

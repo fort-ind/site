@@ -1,0 +1,11 @@
+{
+  "title": "Stack!",
+  "category": "html",
+  "slug": "stack",
+  "path": "/games/html/stack",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/stack/index.html"
+  },
+  "order": 12
+}

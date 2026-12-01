@@ -1,0 +1,11 @@
+{
+  "title": "Tony Hawk's Pro Skater",
+  "category": "retro",
+  "slug": "tony-hawks-pro-skater",
+  "path": "/games/retroclassic-mostly-emulated/tony-hawks-pro-skater",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/tony-hawks-pro-skater/index.html"
+  },
+  "order": 28
+}

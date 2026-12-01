@@ -1,0 +1,11 @@
+{
+  "title": "Mario Party DS",
+  "category": "retro",
+  "slug": "mario-party-ds",
+  "path": "/games/retroclassic-mostly-emulated/mario-party-ds",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/mario-party-ds/index.html"
+  },
+  "order": 46
+}

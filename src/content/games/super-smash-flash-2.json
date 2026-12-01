@@ -1,0 +1,11 @@
+{
+  "title": "Super Smash Flash 2",
+  "category": "flash",
+  "slug": "super-smash-flash-2",
+  "path": "/games/flash/super-smash-flash-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/super-smash-flash-2/index.html"
+  },
+  "order": 46
+}

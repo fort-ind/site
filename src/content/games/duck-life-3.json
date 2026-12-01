@@ -1,0 +1,11 @@
+{
+  "title": "Duck Life 3",
+  "category": "flash",
+  "slug": "duck-life-3",
+  "path": "/games/flash/duck-life-3",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/duck-life-3/index.html"
+  },
+  "order": 20
+}

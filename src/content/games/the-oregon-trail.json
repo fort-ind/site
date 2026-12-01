@@ -1,0 +1,11 @@
+{
+  "title": "The Oregon trail",
+  "category": "retro",
+  "slug": "the-oregon-trail",
+  "path": "/games/retroclassic-mostly-emulated/the-oregon-trail",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/the-oregon-trail/index.html"
+  },
+  "order": 2
+}

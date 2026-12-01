@@ -1,0 +1,11 @@
+{
+  "title": "2048 Cupcakes!",
+  "category": "html",
+  "slug": "2048-cupcakes",
+  "path": "/games/html/2048-cupcakes",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/2048-cupcakes/index.html"
+  },
+  "order": 20
+}

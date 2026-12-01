@@ -1,0 +1,11 @@
+{
+  "title": "QWOP",
+  "category": "flash",
+  "slug": "qwop",
+  "path": "/games/flash/qwop",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/qwop/index.html"
+  },
+  "order": 35
+}

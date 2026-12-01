@@ -1,0 +1,11 @@
+{
+  "title": "Resident Evil 3",
+  "category": "retro",
+  "slug": "resident-evil-3",
+  "path": "/games/retroclassic-mostly-emulated/resident-evil-3",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/resident-evil-3/index.html"
+  },
+  "order": 31
+}

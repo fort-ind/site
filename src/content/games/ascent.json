@@ -1,0 +1,11 @@
+{
+  "title": "Ascent",
+  "category": "retro",
+  "slug": "ascent",
+  "path": "/games/retroclassic-mostly-emulated/ascent",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/ascent/index.html"
+  },
+  "order": 9
+}

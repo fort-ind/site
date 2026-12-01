@@ -1,0 +1,11 @@
+{
+  "title": "TOTM",
+  "category": "html",
+  "slug": "totm",
+  "path": "/games/html/totm",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/totm/index.html"
+  },
+  "order": 52
+}

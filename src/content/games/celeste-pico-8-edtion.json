@@ -1,0 +1,12 @@
+{
+  "title": "Celeste (Pico 8 Edtion)",
+  "category": "retro",
+  "slug": "celeste-pico-8-edtion",
+  "path": "/games/retroclassic-mostly-emulated/celeste-pico-8-edtion",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/celeste-pico-8-edtion/index.html"
+  },
+  "order": 16,
+  "popular": true
+}

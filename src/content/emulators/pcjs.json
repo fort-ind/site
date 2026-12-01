@@ -1,0 +1,10 @@
+{
+  "title": "PCjs",
+  "slug": "pcjs",
+  "path": "/emulators/pcjs",
+  "embed": {
+    "type": "iframe",
+    "src": "https://www.pcjs.org/"
+  },
+  "order": 2
+}

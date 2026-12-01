@@ -1,0 +1,11 @@
+{
+  "title": "Big Neon Tower",
+  "category": "html",
+  "slug": "big-neon-tower",
+  "path": "/games/html/big-neon-tower",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/big-neon-tower/index.html"
+  },
+  "order": 72
+}

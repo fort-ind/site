@@ -1,0 +1,11 @@
+{
+  "title": "Doom",
+  "category": "html",
+  "slug": "doom",
+  "path": "/games/html/doom",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/doom/index.html"
+  },
+  "order": 27
+}

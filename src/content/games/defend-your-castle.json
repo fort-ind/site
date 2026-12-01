@@ -1,0 +1,11 @@
+{
+  "title": "Defend your castle",
+  "category": "flash",
+  "slug": "defend-your-castle",
+  "path": "/games/flash/defend-your-castle",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/defend-your-castle/index.html"
+  },
+  "order": 53
+}

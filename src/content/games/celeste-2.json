@@ -1,0 +1,11 @@
+{
+  "title": "Celeste 2",
+  "category": "retro",
+  "slug": "celeste-2",
+  "path": "/games/retroclassic-mostly-emulated/celeste-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/celeste-2/index.html"
+  },
+  "order": 18
+}

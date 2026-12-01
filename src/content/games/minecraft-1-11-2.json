@@ -1,0 +1,11 @@
+{
+  "title": "Minecraft 1.11.2",
+  "category": "minecraft",
+  "slug": "minecraft-1-11-2",
+  "path": "/games/minecraft/minecraft-1-11-2",
+  "embed": {
+    "type": "iframe",
+    "src": "https://cobblesteve01.github.io/Eaglercraft-Extras/clients/1.11/eag1_11_2.html"
+  },
+  "order": 0
+}

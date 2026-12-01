@@ -1,0 +1,11 @@
+{
+  "title": "Ancient Sins",
+  "category": "html",
+  "slug": "ancient-sins",
+  "path": "/games/html/ancient-sins",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/ancient-sins/index.html"
+  },
+  "order": 56
+}

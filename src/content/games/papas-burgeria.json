@@ -1,0 +1,11 @@
+{
+  "title": "Papa's Burgeria",
+  "category": "flash",
+  "slug": "papas-burgeria",
+  "path": "/games/flash/papas-burgeria",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/papas-burgeria/index.html"
+  },
+  "order": 16
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Papas donuteria!",
+  "category": "flash",
+  "slug": "papas-donuteria",
+  "path": "/games/flash/papas-donuteria",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/papas-donuteria/index.html"
+  },
+  "order": 5
+}

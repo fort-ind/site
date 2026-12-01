@@ -1,0 +1,11 @@
+{
+  "title": "Raze",
+  "category": "flash",
+  "slug": "raze",
+  "path": "/games/flash/raze",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/raze/index.html"
+  },
+  "order": 88
+}

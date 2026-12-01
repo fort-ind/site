@@ -1,0 +1,11 @@
+{
+  "title": "Dino Hunt 2",
+  "category": "html",
+  "slug": "dino-hunt-2",
+  "path": "/games/html/dino-hunt-2",
+  "embed": {
+    "type": "iframe",
+    "src": "https://dinohunt2.ivank.net/"
+  },
+  "order": 5
+}

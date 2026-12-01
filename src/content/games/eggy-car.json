@@ -1,0 +1,11 @@
+{
+  "title": "eggy car",
+  "category": "html",
+  "slug": "eggy-car",
+  "path": "/games/html/eggy-car",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/eggy-car/index.html"
+  },
+  "order": 60
+}

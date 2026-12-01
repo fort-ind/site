@@ -1,0 +1,11 @@
+{
+  "title": "Madden NFL 2001",
+  "category": "retro",
+  "slug": "madden-nfl-2001",
+  "path": "/games/retroclassic-mostly-emulated/madden-nfl-2001",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/madden-nfl-2001/index.html"
+  },
+  "order": 20
+}

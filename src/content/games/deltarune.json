@@ -1,0 +1,11 @@
+{
+  "title": "Deltarune",
+  "category": "html",
+  "slug": "deltarune",
+  "path": "/games/html/deltarune",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/deltarune/index.html"
+  },
+  "order": 1
+}

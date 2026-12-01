@@ -1,0 +1,11 @@
+{
+  "title": "Vex 4",
+  "category": "html",
+  "slug": "vex-4",
+  "path": "/games/html/vex-4",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/vex-4/index.html"
+  },
+  "order": 93
+}

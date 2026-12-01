@@ -1,0 +1,11 @@
+{
+  "title": "Doom 64",
+  "category": "retro",
+  "slug": "doom-64",
+  "path": "/games/retroclassic-mostly-emulated/doom-64",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/doom-64/index.html"
+  },
+  "order": 11
+}

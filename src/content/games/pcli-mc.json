@@ -1,0 +1,11 @@
+{
+  "title": "precision client",
+  "category": "minecraft",
+  "slug": "pcli-mc",
+  "path": "/games/minecraft/pcli-mc",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/pcli-mc/index.html"
+  },
+  "order": 6
+}

@@ -1,0 +1,11 @@
+{
+  "title": "idle Dice",
+  "category": "html",
+  "slug": "idle-dice",
+  "path": "/games/html/idle-dice",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/idle-dice/index.html"
+  },
+  "order": 26
+}

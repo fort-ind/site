@@ -1,0 +1,11 @@
+{
+  "title": "Super Mario Bros - C64",
+  "category": "retro",
+  "slug": "super-mario-bros-c64",
+  "path": "/games/retroclassic-mostly-emulated/super-mario-bros-c64",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/super-mario-bros-c64/index.html"
+  },
+  "order": 53
+}

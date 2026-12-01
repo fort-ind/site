@@ -1,0 +1,11 @@
+{
+  "title": "HellroN",
+  "category": "html",
+  "slug": "hellron",
+  "path": "/games/html/hellron",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/hellron/index.html"
+  },
+  "order": 69
+}

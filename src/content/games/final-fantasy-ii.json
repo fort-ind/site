@@ -1,0 +1,11 @@
+{
+  "title": "Final Fantasy II",
+  "category": "retro",
+  "slug": "final-fantasy-ii",
+  "path": "/games/retroclassic-mostly-emulated/final-fantasy-ii",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/final-fantasy-ii/index.html"
+  },
+  "order": 35
+}

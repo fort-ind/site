@@ -1,0 +1,11 @@
+{
+  "title": "Pokemon Sapphire",
+  "category": "retro",
+  "slug": "pokemon-sapphire",
+  "path": "/games/retroclassic-mostly-emulated/pokemon-sapphire",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/pokemon-sapphire/index.html"
+  },
+  "order": 14
+}

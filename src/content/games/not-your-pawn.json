@@ -1,0 +1,11 @@
+{
+  "title": "not your pawn",
+  "category": "html",
+  "slug": "not-your-pawn",
+  "path": "/games/html/not-your-pawn",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/not-your-pawn/index.html"
+  },
+  "order": 48
+}

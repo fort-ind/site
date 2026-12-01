@@ -1,0 +1,11 @@
+{
+  "title": "Papas Pizzeria",
+  "category": "flash",
+  "slug": "papas-pizzeria",
+  "path": "/games/flash/papas-pizzeria",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/papas-pizzeria/index.html"
+  },
+  "order": 17
+}

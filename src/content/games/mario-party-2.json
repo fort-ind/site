@@ -1,0 +1,11 @@
+{
+  "title": "Mario Party 2",
+  "category": "retro",
+  "slug": "mario-party-2",
+  "path": "/games/retroclassic-mostly-emulated/mario-party-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/mario-party-2/index.html"
+  },
+  "order": 10
+}

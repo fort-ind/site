@@ -1,0 +1,11 @@
+{
+  "title": "Diep.io",
+  "category": "html",
+  "slug": "diep-io",
+  "path": "/games/html/diep-io",
+  "embed": {
+    "type": "iframe",
+    "src": "https://www.addictinggames.com/embed/html5-games/23484"
+  },
+  "order": 4
+}

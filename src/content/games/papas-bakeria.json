@@ -1,0 +1,11 @@
+{
+  "title": "Papas Bakeria",
+  "category": "flash",
+  "slug": "papas-bakeria",
+  "path": "/games/flash/papas-bakeria",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/papas-bakeria/index.html"
+  },
+  "order": 13
+}

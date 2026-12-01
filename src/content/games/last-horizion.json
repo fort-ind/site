@@ -1,0 +1,11 @@
+{
+  "title": "Last Horizion",
+  "category": "html",
+  "slug": "last-horizion",
+  "path": "/games/html/last-horizion",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/last-horizion/index.html"
+  },
+  "order": 43
+}

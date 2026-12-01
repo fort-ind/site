@@ -1,0 +1,11 @@
+{
+  "title": "Binding of Isaac Wrath of The Lamb",
+  "category": "flash",
+  "slug": "binding-of-isaac-wrath-of-the-lamb",
+  "path": "/games/flash/binding-of-isaac-wrath-of-the-lamb",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/binding-of-isaac-wrath-of-the-lamb/index.html"
+  },
+  "order": 96
+}

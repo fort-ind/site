@@ -1,0 +1,11 @@
+{
+  "title": "Chuzzle",
+  "category": "flash",
+  "slug": "chuzzle",
+  "path": "/games/flash/chuzzle",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/chuzzle/index.html"
+  },
+  "order": 73
+}

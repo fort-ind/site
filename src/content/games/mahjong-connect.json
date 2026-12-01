@@ -1,0 +1,11 @@
+{
+  "title": "Mahjong Connect",
+  "category": "flash",
+  "slug": "mahjong-connect",
+  "path": "/games/flash/mahjong-connect",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/mahjong-connect/index.html"
+  },
+  "order": 4
+}

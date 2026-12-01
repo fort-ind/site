@@ -1,0 +1,11 @@
+{
+  "title": "Insomniary",
+  "category": "html",
+  "slug": "insomniary",
+  "path": "/games/html/insomniary",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/insomniary/index.html"
+  },
+  "order": 75
+}

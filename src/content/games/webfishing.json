@@ -1,0 +1,12 @@
+{
+  "title": "Webfishing",
+  "category": "html",
+  "slug": "webfishing",
+  "path": "/games/html/webfishing",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/webfishing/index.html"
+  },
+  "order": 79,
+  "popular": true
+}

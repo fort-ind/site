@@ -1,0 +1,11 @@
+{
+  "title": "Peggle",
+  "category": "flash",
+  "slug": "peggle",
+  "path": "/games/flash/peggle",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/peggle/index.html"
+  },
+  "order": 1
+}

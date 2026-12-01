@@ -1,0 +1,11 @@
+{
+  "title": "Whack the Thief",
+  "category": "flash",
+  "slug": "whack-the-thief",
+  "path": "/games/flash/whack-the-thief",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/whack-the-thief/index.html"
+  },
+  "order": 65
+}

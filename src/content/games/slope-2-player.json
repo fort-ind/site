@@ -1,0 +1,11 @@
+{
+  "title": "Slope 2 player",
+  "category": "html",
+  "slug": "slope-2-player",
+  "path": "/games/html/slope-2-player",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/slope-2-player/index.html"
+  },
+  "order": 96
+}

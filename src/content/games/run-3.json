@@ -1,0 +1,11 @@
+{
+  "title": "Run 3",
+  "category": "html",
+  "slug": "run-3",
+  "path": "/games/html/run-3",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/run-3/index.html"
+  },
+  "order": 70
+}

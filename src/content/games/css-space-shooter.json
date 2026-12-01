@@ -1,0 +1,11 @@
+{
+  "title": "CSS Space Shooter!",
+  "category": "html",
+  "slug": "css-space-shooter",
+  "path": "/games/html/css-space-shooter",
+  "embed": {
+    "type": "iframe",
+    "src": "https://www.michaelbromley.co.uk/experiments/css-space-shooter/"
+  },
+  "order": 3
+}

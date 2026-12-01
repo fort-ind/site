@@ -1,0 +1,11 @@
+{
+  "title": "Aviamasters",
+  "category": "html",
+  "slug": "aviamasters",
+  "path": "/games/html/aviamasters",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/aviamasters/index.html"
+  },
+  "order": 89
+}

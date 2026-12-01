@@ -1,0 +1,11 @@
+{
+  "title": "Apple Worm",
+  "category": "flash",
+  "slug": "apple-worm",
+  "path": "/games/flash/apple-worm",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/apple-worm/index.html"
+  },
+  "order": 52
+}

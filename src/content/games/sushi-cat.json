@@ -1,0 +1,11 @@
+{
+  "title": "Sushi Cat",
+  "category": "flash",
+  "slug": "sushi-cat",
+  "path": "/games/flash/sushi-cat",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/sushi-cat/index.html"
+  },
+  "order": 64
+}

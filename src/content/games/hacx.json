@@ -1,0 +1,11 @@
+{
+  "title": "hacx",
+  "category": "retro",
+  "slug": "hacx",
+  "path": "/games/retroclassic-mostly-emulated/hacx",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/hacx/index.html"
+  },
+  "order": 29
+}

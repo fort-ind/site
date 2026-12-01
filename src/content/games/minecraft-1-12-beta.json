@@ -1,0 +1,11 @@
+{
+  "title": "MInecraft 1.12 (BETA)",
+  "category": "minecraft",
+  "slug": "minecraft-1-12-beta",
+  "path": "/games/minecraft/minecraft-1-12-beta",
+  "embed": {
+    "type": "iframe",
+    "src": "https://hdun.org/mc/1.12.2_wasm/"
+  },
+  "order": 4
+}

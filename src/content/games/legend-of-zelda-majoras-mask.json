@@ -1,0 +1,11 @@
+{
+  "title": "Legend of Zelda Majora's Mask",
+  "category": "retro",
+  "slug": "legend-of-zelda-majoras-mask",
+  "path": "/games/retroclassic-mostly-emulated/legend-of-zelda-majoras-mask",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/legend-of-zelda-majoras-mask/index.html"
+  },
+  "order": 23
+}

@@ -1,0 +1,11 @@
+{
+  "title": "007 Nightfire",
+  "category": "retro",
+  "slug": "007-nightfire",
+  "path": "/games/retroclassic-mostly-emulated/007-nightfire",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/007-nightfire/index.html"
+  },
+  "order": 42
+}

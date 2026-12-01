@@ -1,0 +1,11 @@
+{
+  "title": "Wordle",
+  "category": "html",
+  "slug": "wordle",
+  "path": "/games/html/wordle",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/wordle/index.html"
+  },
+  "order": 94
+}

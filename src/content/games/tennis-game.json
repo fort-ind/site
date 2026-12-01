@@ -1,0 +1,11 @@
+{
+  "title": "Tennis game",
+  "category": "flash",
+  "slug": "tennis-game",
+  "path": "/games/flash/tennis-game",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/tennis-game/index.html"
+  },
+  "order": 6
+}

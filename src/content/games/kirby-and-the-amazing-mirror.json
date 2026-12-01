@@ -1,0 +1,11 @@
+{
+  "title": "Kirby and the amazing mirror",
+  "category": "html",
+  "slug": "kirby-and-the-amazing-mirror",
+  "path": "/games/html/kirby-and-the-amazing-mirror",
+  "embed": {
+    "type": "iframe",
+    "src": "https://script.google.com/macros/s/AKfycbyisdetkimewbxDXbixRTh0Hs2KNII4bTR6F2o4R_pCdFnkjYDOay8qxFOC_eipHIG7/exec"
+  },
+  "order": 19
+}

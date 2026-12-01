@@ -1,0 +1,11 @@
+{
+  "title": "Jacksmith",
+  "category": "flash",
+  "slug": "jacksmith",
+  "path": "/games/flash/jacksmith",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/jacksmith/index.html"
+  },
+  "order": 57
+}

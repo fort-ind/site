@@ -1,0 +1,11 @@
+{
+  "title": "Papa's Pancakeria",
+  "category": "flash",
+  "slug": "papas-pancakeria",
+  "path": "/games/flash/papas-pancakeria",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/papas-pancakeria/index.html"
+  },
+  "order": 14
+}

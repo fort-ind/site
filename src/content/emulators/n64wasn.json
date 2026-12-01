@@ -1,0 +1,10 @@
+{
+  "title": "N64Wasn",
+  "slug": "n64wasn",
+  "path": "/emulators/n64wasn",
+  "embed": {
+    "type": "iframe",
+    "src": "https://www.neilb.net/n64wasm/"
+  },
+  "order": 6
+}

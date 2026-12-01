@@ -1,0 +1,11 @@
+{
+  "title": "Minecraft 1.8.8 (fixed)",
+  "category": "minecraft",
+  "slug": "minecraft-1-8-8-fixed",
+  "path": "/games/minecraft/minecraft-1-8-8-fixed",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/minecraft-1-8-8-fixed/index.html"
+  },
+  "order": 1
+}

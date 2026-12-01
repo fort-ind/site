@@ -1,0 +1,11 @@
+{
+  "title": "starlike client",
+  "category": "minecraft",
+  "slug": "starlikecli",
+  "path": "/games/minecraft/starlikecli",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/starlikecli/index.html"
+  },
+  "order": 5
+}

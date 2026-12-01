@@ -1,0 +1,11 @@
+{
+  "title": "Cookie Clicker",
+  "category": "html",
+  "slug": "cookie-clicker",
+  "path": "/games/html/cookie-clicker",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/cookie-clicker/index.html"
+  },
+  "order": 22
+}

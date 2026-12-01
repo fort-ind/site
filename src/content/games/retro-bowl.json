@@ -1,0 +1,11 @@
+{
+  "title": "Retro Bowl",
+  "category": "retro",
+  "slug": "retro-bowl",
+  "path": "/games/retroclassic-mostly-emulated/retro-bowl",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/retro-bowl/index.html"
+  },
+  "order": 3
+}

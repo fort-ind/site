@@ -1,0 +1,11 @@
+{
+  "title": "Kirby 64",
+  "category": "retro",
+  "slug": "kirby-64",
+  "path": "/games/retroclassic-mostly-emulated/kirby-64",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/kirby-64/index.html"
+  },
+  "order": 4
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Achievement Unlocked",
+  "category": "flash",
+  "slug": "achievement-unlocked",
+  "path": "/games/flash/achievement-unlocked",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/achievement-unlocked/index.html"
+  },
+  "order": 70
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Lock the Door",
+  "category": "html",
+  "slug": "lock-the-door",
+  "path": "/games/html/lock-the-door",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/lock-the-door/index.html"
+  },
+  "order": 73
+}

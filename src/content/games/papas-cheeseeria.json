@@ -1,0 +1,11 @@
+{
+  "title": "Papa's cheeseeria",
+  "category": "flash",
+  "slug": "papas-cheeseeria",
+  "path": "/games/flash/papas-cheeseeria",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/papas-cheeseeria/index.html"
+  },
+  "order": 26
+}

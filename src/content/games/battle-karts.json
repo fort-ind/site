@@ -1,0 +1,11 @@
+{
+  "title": "Battle Karts",
+  "category": "html",
+  "slug": "battle-karts",
+  "path": "/games/html/battle-karts",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/battle-karts/index.html"
+  },
+  "order": 71
+}

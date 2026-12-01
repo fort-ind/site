@@ -1,0 +1,11 @@
+{
+  "title": "Animal Crossing - Wild World",
+  "category": "retro",
+  "slug": "animal-crossing-wild-world",
+  "path": "/games/retroclassic-mostly-emulated/animal-crossing-wild-world",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/animal-crossing-wild-world/index.html"
+  },
+  "order": 6
+}

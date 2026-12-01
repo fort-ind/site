@@ -1,0 +1,12 @@
+{
+  "title": "Grand Theft Auto",
+  "category": "retro",
+  "slug": "grand-theft-auto",
+  "path": "/games/retroclassic-mostly-emulated/grand-theft-auto",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/grand-theft-auto/index.html"
+  },
+  "order": 26,
+  "popular": true
+}

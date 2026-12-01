@@ -1,0 +1,11 @@
+{
+  "title": "touhou 3",
+  "category": "retro",
+  "slug": "touhou-3",
+  "path": "/games/retroclassic-mostly-emulated/touhou-3",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/touhou-3/index.html"
+  },
+  "order": 39
+}

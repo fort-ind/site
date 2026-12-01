@@ -1,0 +1,11 @@
+{
+  "title": "Papa's hot doggeria",
+  "category": "flash",
+  "slug": "papas-hot-doggeria",
+  "path": "/games/flash/papas-hot-doggeria",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/papas-hot-doggeria/index.html"
+  },
+  "order": 27
+}

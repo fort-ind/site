@@ -1,0 +1,11 @@
+{
+  "title": "FNAF 3",
+  "category": "html",
+  "slug": "fnaf-3",
+  "path": "/games/html/fnaf-3",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/fnaf-3/index.html"
+  },
+  "order": 35
+}

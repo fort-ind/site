@@ -1,0 +1,11 @@
+{
+  "title": "10 Minutes Till Dawn",
+  "category": "html",
+  "slug": "10-minutes-till-dawn",
+  "path": "/games/html/10-minutes-till-dawn",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/10-minutes-till-dawn/index.html"
+  },
+  "order": 103
+}

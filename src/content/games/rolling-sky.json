@@ -1,0 +1,11 @@
+{
+  "title": "Rolling Sky",
+  "category": "html",
+  "slug": "rolling-sky",
+  "path": "/games/html/rolling-sky",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/rolling-sky/index.html"
+  },
+  "order": 68
+}

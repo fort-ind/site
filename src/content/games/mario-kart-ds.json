@@ -1,0 +1,11 @@
+{
+  "title": "Mario Kart DS",
+  "category": "retro",
+  "slug": "mario-kart-ds",
+  "path": "/games/retroclassic-mostly-emulated/mario-kart-ds",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/mario-kart-ds/index.html"
+  },
+  "order": 43
+}

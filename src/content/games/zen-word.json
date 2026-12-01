@@ -1,0 +1,11 @@
+{
+  "title": "Zen Word",
+  "category": "html",
+  "slug": "zen-word",
+  "path": "/games/html/zen-word",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/zen-word/index.html"
+  },
+  "order": 99
+}

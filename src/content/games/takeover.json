@@ -1,0 +1,11 @@
+{
+  "title": "Takeover",
+  "category": "flash",
+  "slug": "takeover",
+  "path": "/games/flash/takeover",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/takeover/index.html"
+  },
+  "order": 47
+}

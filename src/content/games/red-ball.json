@@ -1,0 +1,11 @@
+{
+  "title": "Red Ball",
+  "category": "flash",
+  "slug": "red-ball",
+  "path": "/games/flash/red-ball",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/red-ball/index.html"
+  },
+  "order": 68
+}

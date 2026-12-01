@@ -1,0 +1,11 @@
+{
+  "title": "Contra",
+  "category": "retro",
+  "slug": "contra",
+  "path": "/games/retroclassic-mostly-emulated/contra",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/contra/index.html"
+  },
+  "order": 47
+}

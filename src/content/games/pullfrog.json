@@ -1,0 +1,11 @@
+{
+  "title": "Pullfrog",
+  "category": "retro",
+  "slug": "pullfrog",
+  "path": "/games/retroclassic-mostly-emulated/pullfrog",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/pullfrog/index.html"
+  },
+  "order": 5
+}

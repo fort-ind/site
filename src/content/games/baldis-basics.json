@@ -1,0 +1,11 @@
+{
+  "title": "Baldi’s Basics",
+  "category": "html",
+  "slug": "baldis-basics",
+  "path": "/games/html/baldis-basics",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/baldis-basics/index.html"
+  },
+  "order": 47
+}

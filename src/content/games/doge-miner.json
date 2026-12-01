@@ -1,0 +1,11 @@
+{
+  "title": "doge miner",
+  "category": "html",
+  "slug": "doge-miner",
+  "path": "/games/html/doge-miner",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/doge-miner/index.html"
+  },
+  "order": 33
+}

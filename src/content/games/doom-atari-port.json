@@ -1,0 +1,11 @@
+{
+  "title": "Doom (Atari port)",
+  "category": "retro",
+  "slug": "doom-atari-port",
+  "path": "/games/retroclassic-mostly-emulated/doom-atari-port",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/doom-atari-port/index.html"
+  },
+  "order": 25
+}

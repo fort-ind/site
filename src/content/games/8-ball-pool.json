@@ -1,0 +1,11 @@
+{
+  "title": "8 Ball Pool",
+  "category": "flash",
+  "slug": "8-ball-pool",
+  "path": "/games/flash/8-ball-pool",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/8-ball-pool/index.html"
+  },
+  "order": 62
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Slope",
+  "category": "html",
+  "slug": "slope",
+  "path": "/games/html/slope",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/slope/index.html"
+  },
+  "order": 58,
+  "popular": true
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Geometry Dash Subzero (HTML5)",
+  "category": "html",
+  "slug": "geometry-dash-subzero-html5",
+  "path": "/games/html/geometry-dash-subzero-html5",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/geometry-dash-subzero-html5/index.html"
+  },
+  "order": 87
+}

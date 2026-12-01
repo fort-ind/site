@@ -1,0 +1,11 @@
+{
+  "title": "osu!",
+  "category": "html",
+  "slug": "osu",
+  "path": "/games/html/osu",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/osu/index.html"
+  },
+  "order": 50
+}

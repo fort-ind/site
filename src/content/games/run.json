@@ -1,0 +1,11 @@
+{
+  "title": "Run",
+  "category": "flash",
+  "slug": "run",
+  "path": "/games/flash/run",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/run/index.html"
+  },
+  "order": 41
+}

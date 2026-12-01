@@ -1,0 +1,11 @@
+{
+  "title": "net.attack",
+  "category": "html",
+  "slug": "net-attack",
+  "path": "/games/html/net-attack",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/net-attack/index.html"
+  },
+  "order": 44
+}

@@ -1,0 +1,11 @@
+{
+  "title": "ducklings",
+  "category": "html",
+  "slug": "ducklings",
+  "path": "/games/html/ducklings",
+  "embed": {
+    "type": "iframe",
+    "src": "https://ducklings.io/#737012494"
+  },
+  "order": 11
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Spacebar Clicker",
+  "category": "html",
+  "slug": "spacebar-clicker",
+  "path": "/games/html/spacebar-clicker",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/spacebar-clicker/index.html"
+  },
+  "order": 59
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Jetpack Joyride",
+  "category": "html",
+  "slug": "jetpack-joyride",
+  "path": "/games/html/jetpack-joyride",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/jetpack-joyride/index.html"
+  },
+  "order": 45
+}

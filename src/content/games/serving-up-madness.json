@@ -1,0 +1,11 @@
+{
+  "title": "Serving Up Madness",
+  "category": "flash",
+  "slug": "serving-up-madness",
+  "path": "/games/flash/serving-up-madness",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/serving-up-madness/index.html"
+  },
+  "order": 90
+}

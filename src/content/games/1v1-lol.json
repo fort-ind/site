@@ -1,0 +1,11 @@
+{
+  "title": "1v1.lol",
+  "category": "html",
+  "slug": "1v1-lol",
+  "path": "/games/html/1v1-lol",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/1v1-lol/index.html"
+  },
+  "order": 14
+}

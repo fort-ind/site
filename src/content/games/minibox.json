@@ -1,0 +1,13 @@
+{
+  "title": "MiniBox",
+  "category": "html",
+  "slug": "minibox",
+  "path": "/games/html/minibox",
+  "embed": {
+    "type": "iframe",
+    "src": "https://www.gameflare.com/embed/miniblox/",
+    "width": 900,
+    "height": 635
+  },
+  "order": 2
+}

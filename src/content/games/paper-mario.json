@@ -1,0 +1,11 @@
+{
+  "title": "Paper Mario",
+  "category": "retro",
+  "slug": "paper-mario",
+  "path": "/games/retroclassic-mostly-emulated/paper-mario",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/paper-mario/index.html"
+  },
+  "order": 17
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Gun Mayham 2",
+  "category": "html",
+  "slug": "gun-mayham-2",
+  "path": "/games/html/gun-mayham-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/gun-mayham-2/index.html"
+  },
+  "order": 40
+}

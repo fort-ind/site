@@ -1,0 +1,11 @@
+{
+  "title": "Papa’s sushiria",
+  "category": "flash",
+  "slug": "papas-sushiria",
+  "path": "/games/flash/papas-sushiria",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/papas-sushiria/index.html"
+  },
+  "order": 24
+}

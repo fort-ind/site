@@ -1,0 +1,11 @@
+{
+  "title": "Zelda 2 the Legend of Link",
+  "category": "retro",
+  "slug": "zelda-2-the-legend-of-link",
+  "path": "/games/retroclassic-mostly-emulated/zelda-2-the-legend-of-link",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/zelda-2-the-legend-of-link/index.html"
+  },
+  "order": 36
+}

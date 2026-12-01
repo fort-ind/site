@@ -1,0 +1,12 @@
+{
+  "title": "HTML 5b custom lvls",
+  "category": "html",
+  "subcategory": "html5b",
+  "slug": "html-5b-custom-lvls",
+  "path": "/games/html/html5b/html-5b-custom-lvls",
+  "embed": {
+    "type": "iframe",
+    "src": "https://5beam.zelo.dev/"
+  },
+  "order": 9
+}

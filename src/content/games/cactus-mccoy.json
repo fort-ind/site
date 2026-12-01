@@ -1,0 +1,11 @@
+{
+  "title": "Cactus Mccoy",
+  "category": "flash",
+  "slug": "cactus-mccoy",
+  "path": "/games/flash/cactus-mccoy",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/cactus-mccoy/index.html"
+  },
+  "order": 81
+}

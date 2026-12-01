@@ -1,0 +1,11 @@
+{
+  "title": "Castlevania",
+  "category": "retro",
+  "slug": "castlevania",
+  "path": "/games/retroclassic-mostly-emulated/castlevania",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/castlevania/index.html"
+  },
+  "order": 51
+}

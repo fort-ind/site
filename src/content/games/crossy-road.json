@@ -1,0 +1,11 @@
+{
+  "title": "Crossy Road",
+  "category": "html",
+  "slug": "crossy-road",
+  "path": "/games/html/crossy-road",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/crossy-road/index.html"
+  },
+  "order": 38
+}

@@ -1,0 +1,11 @@
+{
+  "title": "FNAF",
+  "category": "flash",
+  "slug": "fnaf",
+  "path": "/games/flash/fnaf",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/fnaf/index.html"
+  },
+  "order": 49
+}

@@ -1,0 +1,11 @@
+{
+  "title": "FIFA 07",
+  "category": "retro",
+  "slug": "fifa-07",
+  "path": "/games/retroclassic-mostly-emulated/fifa-07",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/fifa-07/index.html"
+  },
+  "order": 22
+}

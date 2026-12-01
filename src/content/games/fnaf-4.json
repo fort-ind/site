@@ -1,0 +1,11 @@
+{
+  "title": "FNAF 4",
+  "category": "html",
+  "slug": "fnaf-4",
+  "path": "/games/html/fnaf-4",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/fnaf-4/index.html"
+  },
+  "order": 36
+}

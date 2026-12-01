@@ -1,0 +1,11 @@
+{
+  "title": "Ragdoll.io",
+  "category": "html",
+  "slug": "ragdoll-io",
+  "path": "/games/html/ragdoll-io",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/ragdoll-io/index.html"
+  },
+  "order": 100
+}

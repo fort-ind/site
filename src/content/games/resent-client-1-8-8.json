@@ -1,0 +1,11 @@
+{
+  "title": "Resent client 1.8.8",
+  "category": "minecraft",
+  "slug": "resent-client-1-8-8",
+  "path": "/games/minecraft/resent-client-1-8-8",
+  "embed": {
+    "type": "iframe",
+    "src": "https://hdun.org/mc/other/1.8.8_resent_3.4/"
+  },
+  "order": 3
+}

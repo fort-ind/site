@@ -1,0 +1,11 @@
+{
+  "title": "Earth Taken",
+  "category": "flash",
+  "slug": "earth-taken",
+  "path": "/games/flash/earth-taken",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/earth-taken/index.html"
+  },
+  "order": 85
+}

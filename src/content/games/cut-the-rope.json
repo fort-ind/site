@@ -1,0 +1,11 @@
+{
+  "title": "Cut the rope!",
+  "category": "html",
+  "slug": "cut-the-rope",
+  "path": "/games/html/cut-the-rope",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/cut-the-rope/index.html"
+  },
+  "order": 16
+}

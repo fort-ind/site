@@ -1,0 +1,11 @@
+{
+  "title": "Paper.io 2",
+  "category": "html",
+  "slug": "paper-io-2",
+  "path": "/games/html/paper-io-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/paper-io-2/index.html"
+  },
+  "order": 10
+}

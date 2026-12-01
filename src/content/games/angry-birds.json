@@ -1,0 +1,11 @@
+{
+  "title": "Angry Birds",
+  "category": "html",
+  "slug": "angry-birds",
+  "path": "/games/html/angry-birds",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/angry-birds/index.html"
+  },
+  "order": 28
+}

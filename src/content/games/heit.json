@@ -1,0 +1,11 @@
+{
+  "title": "HEI$T",
+  "category": "html",
+  "slug": "heit",
+  "path": "/games/html/heit",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/heit/index.html"
+  },
+  "order": 42
+}

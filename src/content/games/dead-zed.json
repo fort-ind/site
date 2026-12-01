@@ -1,0 +1,11 @@
+{
+  "title": "Dead Zed",
+  "category": "flash",
+  "slug": "dead-zed",
+  "path": "/games/flash/dead-zed",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/dead-zed/index.html"
+  },
+  "order": 74
+}
