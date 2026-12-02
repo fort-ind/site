@@ -4,7 +4,7 @@
   "path": "/emulators/emulatorjs",
   "embed": {
     "type": "hosted",
-    "src": "https://play.fort1nd.com/emulators/emulatorjs/index.html"
+    "src": "https://play-emulatorjs.fort1nd.com/index.html"
   },
   "order": 7
 }

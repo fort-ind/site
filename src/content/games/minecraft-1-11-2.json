@@ -7,5 +7,6 @@
     "type": "iframe",
     "src": "https://cobblesteve01.github.io/Eaglercraft-Extras/clients/1.11/eag1_11_2.html"
   },
-  "order": 0
+  "order": 0,
+  "hidden": true
 }

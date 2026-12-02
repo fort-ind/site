@@ -1,0 +1,63 @@
+{
+  "approvedRemovals": {
+    "date": "2026-12-01",
+    "note": "remove sloppy trackers",
+    "urls": [
+      "https://cdn.jsdelivr.net/gh/a456pur/seraph@ae2fcc6d6a9cd051654fcc0519080db1f79cf2a7/storage/js/cloak.js",
+      "https://s3.amazonaws.com/production-assetsbucket-8ljvyr1xczmb/addc4348-16c2-4645-9dff-f99b962e39ef%2Fscr.js",
+      "https://www.google-analytics.com/analytics.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015",
+      "https://cdn.jsdelivr.net/gh/st39/sdk@main/api.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-MENBM6GSNY",
+      "https://www.googletagmanager.com/gtag/js?id=G-F32JC4N3VY&cx=c&_slc=1",
+      "https://s0.2mdn.net/instream/video/client.js",
+      "https://cdn.jsdelivr.net/gh/st39/sdk@main/ga.js",
+      "https://imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-7FN7LEVWXD",
+      "https://cdn.jsdelivr.net/gh/bubbls/storage/js/cloak.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-1TYS5KPFP4",
+      "https://www.googletagmanager.com/gtag/js?id=G-BTL6D79ZZ4",
+      "https://apis.google.com/js/client:platform.js?onload=render",
+      "https://cdn.jsdelivr.net/npm/eruda",
+      "https://www.googletagmanager.com/gtag/js?id=G-GZ2M72GJ5S",
+      "https://www.googletagmanager.com/gtag/js?id=G-7L02W3ZMS5",
+      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5648726754785335",
+      "https://cdn.jsdelivr.net/cdn-cgi/challenge-platform/h/b/scripts/alpha/invisible.js?ts=",
+      "https://imasdk.googleapis.com/js/sdkloader/ima3_debug.js",
+      "https://www.googletagmanager.com/gtag/js?id=UA-20622056-1",
+      "https://platform.twitter.com/widgets.js",
+      "https://cdn.jsdelivr.net/gh/ovolve/2048-AI@master/://platform.twitter.com/widgets.js",
+      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/cookieconsent2/1.0.9/cookieconsent.min.js",
+      "https://connect.facebook.net/en_US/fbevents.js",
+      "https://cdn.jsdelivr.net/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-06HTML1QC5"
+    ]
+  },
+  "fixE": {
+    "date": "2026-12-01",
+    "note": "apply fixes :)",
+    "scripts": [
+      {
+        "url": "https://cdn.jsdelivr.net/gh/st39/sdk@main/sdkjs.js",
+        "name": "st39/sdk sdk.js: GameMonetize ad SDK (loads DoubleClick / Google IMA video ads)",
+        "stub": "stubs/gamemonetize-sdk.js"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/gh/st39/sdk@main/sdk.js",
+        "name": "st39/sdk sdk.js: GameMonetize ad SDK (loads DoubleClick / Google IMA video ads)",
+        "stub": "stubs/gamemonetize-sdk.js"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/gh/Arjun99ab/ovo@main/src/modloaders/modloader.js",
+        "name": "OvO mod loader from Arjun99ab/ovo@main (floating): adds a mod menu and loads third-party mod code",
+        "stub": "stubs/ovo-modloader.js"
+      },
+      {
+        "url": "https://sdk.crazygames.com/crazygames-sdk-v1.js",
+        "name": "CrazyGames SDK (ads/analytics SDK of the original portal)",
+        "stub": "stubs/crazygames-sdk-v1.js"
+      }
+    ]
+  }
+}

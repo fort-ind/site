@@ -5,7 +5,7 @@
   "path": "/games/retroclassic-mostly-emulated/celeste-2",
   "embed": {
     "type": "hosted",
-    "src": "https://play.fort1nd.com/celeste-2/index.html"
+    "src": "https://play-celeste-2.fort1nd.com/index.html"
   },
   "order": 18
 }

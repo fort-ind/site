@@ -5,7 +5,7 @@
   "path": "/games/html/ovo",
   "embed": {
     "type": "hosted",
-    "src": "https://play.fort1nd.com/ovo/index.html"
+    "src": "https://play-ovo.fort1nd.com/index.html"
   },
   "order": 98
 }

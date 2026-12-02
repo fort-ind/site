@@ -1,7 +1,7 @@
 import path from 'node:path';
-import { SCRAPE, log, writeJson } from '../scrape/lib/common.ts';
-import { listArchive, listEmbedCodes, readCandidate } from '../scrape/lib/archive.ts';
-import { classify, metaInfo } from '../scrape/lib/wrapper.ts';
+import { SCRAPE, log, writeJson } from '../lib/common.ts';
+import { listArchive, listEmbedCodes, readCandidate } from '../lib/archive.ts';
+import { classify, metaInfo } from '../lib/wrapper.ts';
 
 async function main() {
   const cands = [...(await listArchive()), ...(await listEmbedCodes())];

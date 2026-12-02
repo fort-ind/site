@@ -12,9 +12,10 @@ pnpm-debug.log*
 docs/
 .wrangler/
 .dev.vars*
-scrape/
+/scrape/
 test-results/
 playwright-report/
 games-inbox/done/
 TODO.md
 todo.md
+/scripts/scrape/

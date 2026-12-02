@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "scrape/raw", "scrape/cache"],
+  "exclude": ["dist", "scrape", "workers"],
   "compilerOptions": {
     "resolveJsonModule": true,
     "types": ["node"]

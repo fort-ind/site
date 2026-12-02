@@ -4,8 +4,8 @@
   "slug": "tennis-game",
   "path": "/games/flash/tennis-game",
   "embed": {
-    "type": "hosted",
-    "src": "https://play.fort1nd.com/tennis-game/index.html"
+    "type": "swf",
+    "src": "https://files.crazygames.com/tennis-game/1/tennis2.swf"
   },
   "order": 6
 }

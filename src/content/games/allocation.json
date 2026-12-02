@@ -5,7 +5,7 @@
   "path": "/games/retroclassic-mostly-emulated/allocation",
   "embed": {
     "type": "hosted",
-    "src": "https://play.fort1nd.com/allocation/index.html"
+    "src": "https://play-allocation.fort1nd.com/index.html"
   },
   "order": 8
 }

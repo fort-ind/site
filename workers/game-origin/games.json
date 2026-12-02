@@ -1,0 +1,123 @@
+{
+  "note": "Games whose saves would clash with another game on the shared play origin. Each is served on its own origin (play-<key>.<domain>) by this Worker from its R2 prefix (\"prefix\", default <key>/). The add-game pipeline appends new clashing games here, then runs pnpm game-origin:sync.",
+  "bucket": "fortind-games",
+  "games": {
+    "class-of-09": {
+      "engine": "Ren'Py",
+      "clash": [
+        "emscripten-fs /home/web_user/.renpy",
+        "localStorage cacheVersion"
+      ]
+    },
+    "it-gets-so-lonely-here": {
+      "engine": "Ren'Py",
+      "clash": [
+        "emscripten-fs /home/web_user/.renpy",
+        "localStorage cacheVersion"
+      ]
+    },
+    "a-date-with-death": {
+      "engine": "Ren'Py",
+      "clash": [
+        "emscripten-fs /home/web_user/.renpy",
+        "localStorage cacheVersion"
+      ]
+    },
+    "dunk-shot": {
+      "engine": "Construct 2",
+      "clash": [
+        "localStorage __c2save_",
+        "indexedDB _C2SaveStates"
+      ]
+    },
+    "eggy-car": {
+      "engine": "Construct 2",
+      "clash": [
+        "localStorage __c2save_",
+        "indexedDB _C2SaveStates"
+      ]
+    },
+    "icy-purple-head": {
+      "engine": "Construct 2",
+      "clash": [
+        "localStorage __c2save_",
+        "indexedDB _C2SaveStates"
+      ]
+    },
+    "ovo": {
+      "engine": "Construct 2",
+      "clash": [
+        "localStorage __c2save_",
+        "indexedDB _C2SaveStates"
+      ]
+    },
+    "there-is-no-game": {
+      "engine": "Construct 2",
+      "clash": [
+        "localStorage __c2save_",
+        "indexedDB _C2SaveStates"
+      ]
+    },
+    "hit8ox": {
+      "engine": "PICO-8",
+      "clash": [
+        "emscripten-fs /user_data"
+      ]
+    },
+    "allocation": {
+      "engine": "PICO-8",
+      "clash": [
+        "emscripten-fs /user_data"
+      ]
+    },
+    "ascent": {
+      "engine": "PICO-8",
+      "clash": [
+        "emscripten-fs /user_data"
+      ]
+    },
+    "celeste-2": {
+      "engine": "PICO-8",
+      "clash": [
+        "emscripten-fs /user_data"
+      ]
+    },
+    "celeste-pico-8-edtion": {
+      "engine": "PICO-8",
+      "clash": [
+        "emscripten-fs /user_data"
+      ]
+    },
+    "pico-life": {
+      "engine": "PICO-8",
+      "clash": [
+        "emscripten-fs /user_data"
+      ]
+    },
+    "pullfrog": {
+      "engine": "PICO-8",
+      "clash": [
+        "emscripten-fs /user_data"
+      ]
+    },
+    "ancient-sins": {
+      "engine": "Unity",
+      "clash": [
+        "emscripten-fs /idbfs (vs adventure-capitalist)"
+      ]
+    },
+    "adventure-capitalist": {
+      "engine": "Unity",
+      "clash": [
+        "emscripten-fs /idbfs (vs ancient-sins)"
+      ]
+    },
+    "emulatorjs": {
+      "engine": "EmulatorJS (emulator page)",
+      "prefix": "emulators/emulatorjs/",
+      "clash": [
+        "localStorage version (vs wordle)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,381 @@
+{
+  "generatedAt": "2026-12-01T23:24:18.345Z",
+  "note": "",
+  "snapshots": [
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubblfan/emu@master",
+      "to": "_mirror/gh/bubblfan/emu@master-2026-12-01",
+      "capturedFrom": "what the CDN served on 2026-12-01",
+      "files": [
+        "compression/extract7z.js",
+        "compression/extractzip.js",
+        "cores/fceumm-legacy-wasm.data",
+        "cores/genesis_plus_gx-legacy-wasm.data",
+        "cores/handy-legacy-wasm.data",
+        "cores/melonds-wasm.data",
+        "cores/mgba-legacy-wasm.data",
+        "cores/mupen64plus_next-wasm.data",
+        "cores/parallel_n64-legacy-wasm.data",
+        "cores/pcsx_rearmed-wasm.data",
+        "cores/reports/fceumm.json",
+        "cores/reports/genesis_plus_gx.json",
+        "cores/reports/handy.json",
+        "cores/reports/melonds.json",
+        "cores/reports/mgba.json",
+        "cores/reports/mupen64plus_next.json",
+        "cores/reports/parallel_n64.json",
+        "cores/reports/pcsx_rearmed.json",
+        "cores/reports/snes9x.json",
+        "cores/reports/vice_x64sc.json",
+        "cores/reports/virtualjaguar.json",
+        "cores/reports/yabause.json",
+        "cores/snes9x-legacy-wasm.data",
+        "cores/vice_x64sc-legacy-wasm.data",
+        "cores/virtualjaguar-legacy-wasm.data",
+        "cores/yabause-legacy-wasm.data",
+        "emulator.min.css",
+        "emulator.min.js",
+        "loader.js"
+      ]
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/ap-math-class/emu@master",
+      "to": "_mirror/gh/ap-math-class/emu@master-2026-12-01",
+      "capturedFrom": "what the CDN served on 2026-12-01",
+      "files": [
+        "compression/extract7z.js",
+        "compression/extractzip.js",
+        "cores/desmume2015-legacy-wasm.data",
+        "cores/fceumm-legacy-wasm.data",
+        "cores/reports/desmume2015.json",
+        "cores/reports/fceumm.json",
+        "emulator.min.css",
+        "emulator.min.js",
+        "loader.js"
+      ]
+    },
+    {
+      "from": "https://cdnjs.cloudflare.com/ajax/libs/gsap/latest",
+      "to": "_mirror/cdnjs/gsap@latest-2026-12-01",
+      "capturedFrom": "what the CDN served on 2026-12-01",
+      "files": [
+        "TweenMax.min.js"
+      ]
+    },
+    {
+      "from": "https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest",
+      "to": "_mirror/cdnjs/toastr.js@latest-2026-12-01",
+      "capturedFrom": "what the CDN served on 2026-12-01",
+      "files": [
+        "css/toastr.min.css",
+        "toastr.min.js"
+      ]
+    }
+  ],
+  "games": [
+    {
+      "slug": "stack",
+      "path": "/games/html/stack",
+      "rules": [
+        "_mirror/cdnjs/gsap@latest-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "doom",
+      "path": "/games/html/doom",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "kirby-64",
+      "path": "/games/retroclassic-mostly-emulated/kirby-64",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "animal-crossing-wild-world",
+      "path": "/games/retroclassic-mostly-emulated/animal-crossing-wild-world",
+      "rules": [
+        "_mirror/gh/ap-math-class/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "mario-party-2",
+      "path": "/games/retroclassic-mostly-emulated/mario-party-2",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "doom-64",
+      "path": "/games/retroclassic-mostly-emulated/doom-64",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "pokemon-sapphire",
+      "path": "/games/retroclassic-mostly-emulated/pokemon-sapphire",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "paper-mario",
+      "path": "/games/retroclassic-mostly-emulated/paper-mario",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "kirbys-super-star",
+      "path": "/games/retroclassic-mostly-emulated/kirbys-super-star",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "madden-nfl-2001",
+      "path": "/games/retroclassic-mostly-emulated/madden-nfl-2001",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "nfs-mw",
+      "path": "/games/retroclassic-mostly-emulated/nfs-mw",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "fifa-07",
+      "path": "/games/retroclassic-mostly-emulated/fifa-07",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "glover",
+      "path": "/games/retroclassic-mostly-emulated/glover",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "doom-atari-port",
+      "path": "/games/retroclassic-mostly-emulated/doom-atari-port",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "grand-theft-auto",
+      "path": "/games/retroclassic-mostly-emulated/grand-theft-auto",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "gta-2",
+      "path": "/games/retroclassic-mostly-emulated/gta-2",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "tony-hawks-pro-skater",
+      "path": "/games/retroclassic-mostly-emulated/tony-hawks-pro-skater",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "chips-challenge",
+      "path": "/games/retroclassic-mostly-emulated/chips-challenge",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "resident-evil-3",
+      "path": "/games/retroclassic-mostly-emulated/resident-evil-3",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "backyard-baseball-09",
+      "path": "/games/retroclassic-mostly-emulated/backyard-baseball-09",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "ctgp-nitro",
+      "path": "/games/retroclassic-mostly-emulated/ctgp-nitro",
+      "rules": [
+        "_mirror/gh/ap-math-class/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "nintendogs-lab-friends",
+      "path": "/games/retroclassic-mostly-emulated/nintendogs-lab-friends",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "final-fantasy-ii",
+      "path": "/games/retroclassic-mostly-emulated/final-fantasy-ii",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "zelda-2-the-legend-of-link",
+      "path": "/games/retroclassic-mostly-emulated/zelda-2-the-legend-of-link",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "007-nightfire",
+      "path": "/games/retroclassic-mostly-emulated/007-nightfire",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "mario-kart-ds",
+      "path": "/games/retroclassic-mostly-emulated/mario-kart-ds",
+      "rules": [
+        "_mirror/gh/ap-math-class/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "legend-of-zelda-the-oracle-of-seasons",
+      "path": "/games/retroclassic-mostly-emulated/legend-of-zelda-the-oracle-of-seasons",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "pokemon-crystal",
+      "path": "/games/retroclassic-mostly-emulated/pokemon-crystal",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "mario-party-ds",
+      "path": "/games/retroclassic-mostly-emulated/mario-party-ds",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "contra",
+      "path": "/games/retroclassic-mostly-emulated/contra",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "sonic-3d-blast",
+      "path": "/games/retroclassic-mostly-emulated/sonic-3d-blast",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "castlevania",
+      "path": "/games/retroclassic-mostly-emulated/castlevania",
+      "rules": [
+        "_mirror/gh/ap-math-class/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "castlevania-2",
+      "path": "/games/retroclassic-mostly-emulated/castlevania-2",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "super-mario-bros-c64",
+      "path": "/games/retroclassic-mostly-emulated/super-mario-bros-c64",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "castlevania-bloodlines",
+      "path": "/games/retroclassic-mostly-emulated/castlevania-bloodlines",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "dos-wasm",
+      "path": "/emulators/dos-wasm",
+      "rules": [
+        "_mirror/cdnjs/toastr.js@latest-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "kirby-and-the-amazing-mirror",
+      "path": "/games/html/kirby-and-the-amazing-mirror",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    },
+    {
+      "slug": "legend-of-zelda-majoras-mask",
+      "path": "/games/retroclassic-mostly-emulated/legend-of-zelda-majoras-mask",
+      "rules": [
+        "_mirror/gh/bubblfan/emu@master-2026-12-01"
+      ],
+      "renders": true
+    }
+  ]
+}

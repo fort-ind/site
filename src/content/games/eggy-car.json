@@ -5,7 +5,7 @@
   "path": "/games/html/eggy-car",
   "embed": {
     "type": "hosted",
-    "src": "https://play.fort1nd.com/eggy-car/index.html"
+    "src": "https://play-eggy-car.fort1nd.com/index.html"
   },
   "order": 60
 }

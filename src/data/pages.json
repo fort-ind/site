@@ -6366,6 +6366,20 @@
       ]
     },
     {
+      "path": "/games/flash/lanceys-flash-games",
+      "title": "Lancey's Flash Games",
+      "hidden": false,
+      "removed": true,
+      "redirectTo": "/games/flash/laceys-flash-games"
+    },
+    {
+      "path": "/games/flash/supersmashflash-v0-8",
+      "title": "SuperSmashFlash v0.8",
+      "hidden": false,
+      "removed": true,
+      "redirectTo": "/games/flash/super-smash-flash"
+    },
+    {
       "path": "/games/doodles",
       "title": "doodles",
       "hidden": false,
@@ -6759,7 +6773,7 @@
     {
       "path": "/apps/appstone/spicy",
       "title": "SPICY!!",
-      "hidden": false,
+      "hidden": true,
       "kind": "full-embed",
       "sections": [],
       "embed": {
@@ -6785,7 +6799,7 @@
     {
       "path": "/apps/appstone/snowball-io",
       "title": "snowball.io",
-      "hidden": false,
+      "hidden": true,
       "kind": "full-embed",
       "sections": [],
       "embed": {
@@ -6798,7 +6812,7 @@
     {
       "path": "/apps/appstone/hole-io",
       "title": "HOLE.io",
-      "hidden": false,
+      "hidden": true,
       "kind": "full-embed",
       "sections": [],
       "embed": {
@@ -6824,7 +6838,7 @@
     {
       "path": "/apps/appstone/cubic-time",
       "title": "Cubic TIme",
-      "hidden": false,
+      "hidden": true,
       "kind": "full-embed",
       "sections": [],
       "embed": {
@@ -7828,60 +7842,7 @@
       "path": "/404",
       "title": "404 error",
       "hidden": true,
-      "kind": "content",
-      "sections": [
-        {
-          "id": "h.3daa5a3e56a81312_8",
-          "style": 1,
-          "bg": "#9FC5E8",
-          "classes": [],
-          "blocks": [
-            {
-              "type": "text",
-              "html": "<h1 class=\"zfr3Q duRjpb CDt4Ke\" style=\"text-align: center\"><span class=\"C9DxTc\">Huh? That's awkward. :(&nbsp;</span></h1>",
-              "boxClass": "tyJCtd mGzaTb Depvyb baZpAe",
-              "row": 0,
-              "col": 0,
-              "cols": 1,
-              "colClass": "hJDwNd-AhqUyc-uQSCkd Ft7HRd-AhqUyc-uQSCkd purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc"
-            }
-          ]
-        },
-        {
-          "id": "h.3daa5a3e56a81312_12",
-          "style": 1,
-          "bg": "#9FC5E8",
-          "classes": [],
-          "blocks": [
-            {
-              "type": "text",
-              "html": "<p class=\"zfr3Q CDt4Ke\" style=\"text-align: center\"><span class=\"C9DxTc\">We ran into a issue trying to access the page or file! - or it dosent exist</span></p>",
-              "boxClass": "tyJCtd mGzaTb Depvyb baZpAe",
-              "row": 0,
-              "col": 0,
-              "cols": 1,
-              "colClass": "hJDwNd-AhqUyc-uQSCkd Ft7HRd-AhqUyc-uQSCkd purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc"
-            }
-          ]
-        },
-        {
-          "id": "h.3daa5a3e56a81312_26",
-          "style": 1,
-          "bg": "#9FC5E8",
-          "classes": [],
-          "blocks": [
-            {
-              "type": "text",
-              "html": "<h2 class=\"zfr3Q JYVBee CDt4Ke\" style=\"text-align: center\"><span class=\"C9DxTc\">What can you try?</span></h2><ul class=\"n8H08c UVNKR\" style=\"margin-left: 0\"><li class=\"zfr3Q TYR86d eD0Rn\" style=\"margin-left: 15.0pt\"><p class=\"zfr3Q CDt4Ke\" style=\"margin-left: 0.0pt; padding-left: 0.0pt\"><span class=\"C9DxTc\">Check that the link is pointing to the right page</span></p></li><li class=\"zfr3Q TYR86d eD0Rn\" style=\"margin-left: 15.0pt\"><p class=\"zfr3Q CDt4Ke\" style=\"margin-left: 0.0pt; padding-left: 0.0pt\"><span class=\"C9DxTc\">This page might have been removed. You can go back</span></p></li><li class=\"zfr3Q TYR86d eD0Rn\" style=\"margin-left: 15.0pt\"><p class=\"zfr3Q CDt4Ke\" style=\"margin-left: 0.0pt; padding-left: 0.0pt\"><span class=\"C9DxTc\">Contact us&nbsp;</span></p></li><li class=\"zfr3Q TYR86d eD0Rn\" style=\"margin-left: 15.0pt\"><p class=\"zfr3Q CDt4Ke\" style=\"margin-left: 0.0pt; padding-left: 0.0pt\"><span class=\"C9DxTc\">If the home page looks like this, clear your cache&nbsp;</span></p></li><li class=\"zfr3Q TYR86d eD0Rn\" style=\"margin-left: 15.0pt\"><p class=\"zfr3Q CDt4Ke\" style=\"margin-left: 0.0pt; padding-left: 0.0pt\"><span class=\"C9DxTc\">Make sure JS/HTML is enabled, </span><span class=\"C9DxTc\">or go back to the </span><a href=\"/homemenu\" style=\"color: inherit; text-decoration: none\"><span class=\"C9DxTc aw5Odc\" style=\"text-decoration: underline\">Home Page</span></a></p></li></ul>",
-              "boxClass": "tyJCtd mGzaTb Depvyb baZpAe",
-              "row": 0,
-              "col": 0,
-              "cols": 1,
-              "colClass": "hJDwNd-AhqUyc-uQSCkd Ft7HRd-AhqUyc-uQSCkd purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc"
-            }
-          ]
-        }
-      ]
+      "sameAs": "/whoops"
     },
     {
       "path": "/extras/terms-of-service",

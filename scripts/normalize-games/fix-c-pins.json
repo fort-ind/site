@@ -1,0 +1,528 @@
+{
+  "generatedAt": "2026-12-01T23:58:52.606Z",
+  "note": "",
+  "rules": [
+    {
+      "from": "https://cdn.jsdelivr.net/gh/67-Factory/oneshotthing@main",
+      "to": "https://cdn.jsdelivr.net/gh/67-Factory/oneshotthing@168f34c60799ab6559e1e6c4ddc2d79ff3a71d3f",
+      "provider": "jsdelivr-gh",
+      "files": 2
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/ap-math-class/exams@main",
+      "to": "https://cdn.jsdelivr.net/gh/ap-math-class/exams@be8d5c7bd422abcd05d818692c476e538ad0a539",
+      "provider": "jsdelivr-gh",
+      "files": 10
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/Arjun99ab/ovo@main",
+      "to": "https://cdn.jsdelivr.net/gh/Arjun99ab/ovo@1ae09c72d5bdb617bc53aa4051cc8c7791040f4d",
+      "provider": "jsdelivr-gh",
+      "files": 2
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubblfan/braybray",
+      "to": "https://cdn.jsdelivr.net/gh/bubblfan/braybray@969048131e6b48bceea54aa139d2b18a92bee893",
+      "provider": "jsdelivr-gh",
+      "files": 4
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubblfan/ctr@main",
+      "to": "https://cdn.jsdelivr.net/gh/bubblfan/ctr@314e49d33a6f6a08ea7e8d4bee008ddc354a8d0b",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubblfan/fnaf@latest",
+      "to": "https://cdn.jsdelivr.net/gh/bubblfan/fnaf@7be68ae3d98c60a9a62b4164c2d61a416a0beb1a",
+      "provider": "jsdelivr-gh",
+      "files": 4
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubblfan/google-class@main",
+      "to": "https://cdn.jsdelivr.net/gh/bubblfan/google-class@300ed9885585131efb4e07f26bb835e100e542ff",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubblfan/osu",
+      "to": "https://cdn.jsdelivr.net/gh/bubblfan/osu@20f1c2ffdbe62e4dfca478910fba4ab431e1ed7a",
+      "provider": "jsdelivr-gh",
+      "files": 2
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubblfan/vex",
+      "to": "https://cdn.jsdelivr.net/gh/bubblfan/vex@0a8c9667e3ca81b70d82b388130fb75c65ad6699",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubblfan/web-port@main",
+      "to": "https://cdn.jsdelivr.net/gh/bubblfan/web-port@a8bea5fd11f88e5a9192857f434e299c40efe7e6",
+      "provider": "jsdelivr-gh",
+      "files": 5
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubbls/99itf@main",
+      "to": "https://cdn.jsdelivr.net/gh/bubbls/99itf@60351f9e24cb961e423e0e346fd7937c94f36e09",
+      "provider": "jsdelivr-gh",
+      "files": 2
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubbls/brogoofyahhmangogotonablacklistskullwiltingrose@main",
+      "to": "https://cdn.jsdelivr.net/gh/bubbls/brogoofyahhmangogotonablacklistskullwiltingrose@7bf5cbb0b94866568d2aaa1fd42ebb5acd517e0d",
+      "provider": "jsdelivr-gh",
+      "files": 2
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubbls/cc3d-merge",
+      "to": "https://cdn.jsdelivr.net/gh/bubbls/cc3d-merge@32fc4b42d39f51195026651a0b95334b9227d811",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubbls/cc3d-merge@main",
+      "to": "https://cdn.jsdelivr.net/gh/bubbls/cc3d-merge@32fc4b42d39f51195026651a0b95334b9227d811",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubbls/dosbox",
+      "to": "https://cdn.jsdelivr.net/gh/bubbls/dosbox@b442ed7bf95b55c5bfcec9006611a5b4fd5f4225",
+      "provider": "jsdelivr-gh",
+      "files": 3
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubbls/dosbox@main",
+      "to": "https://cdn.jsdelivr.net/gh/bubbls/dosbox@b442ed7bf95b55c5bfcec9006611a5b4fd5f4225",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubbls/pokemonhacker@main",
+      "to": "https://cdn.jsdelivr.net/gh/bubbls/pokemonhacker@0319e0fe55684726b564765f9d705ba4176b2b92",
+      "provider": "jsdelivr-gh",
+      "files": 2
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubbls/ports@main",
+      "to": "https://cdn.jsdelivr.net/gh/bubbls/ports@6358736132208699cda37b554c75510a5fb77e41",
+      "provider": "jsdelivr-gh",
+      "files": 3
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@main",
+      "to": "https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@9cf433220236bb0471ab3a68ec8fe3e0a2799e36",
+      "provider": "jsdelivr-gh",
+      "files": 22
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubbls/UGS-file-encryption@main",
+      "to": "https://cdn.jsdelivr.net/gh/bubbls/UGS-file-encryption@3d64759cb35b901b5f982ce9da2db9053a9948f7",
+      "provider": "jsdelivr-gh",
+      "files": 4
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubbls/ugss@main",
+      "to": "https://cdn.jsdelivr.net/gh/bubbls/ugss@b4ad0afb174a2c482c3d6c13b748095704e17b4d",
+      "provider": "jsdelivr-gh",
+      "files": 4
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@latest",
+      "to": "https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@7a07c4e4e329f22db1493829dafaa992c62bc783",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@main",
+      "to": "https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@7a07c4e4e329f22db1493829dafaa992c62bc783",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/ChenTheIdiot/epiphanyachilles2@main",
+      "to": "https://cdn.jsdelivr.net/gh/ChenTheIdiot/epiphanyachilles2@db0a3d49d8858e98d559d75e1584b19fa288841b",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/cooldude2349/bugfixes@main",
+      "to": "https://cdn.jsdelivr.net/gh/cooldude2349/bugfixes@f6ce4d930074d1fd6c9eae04fee0378aa7f534ac",
+      "provider": "jsdelivr-gh",
+      "files": 3
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/cooldude2349/everything@main",
+      "to": "https://cdn.jsdelivr.net/gh/cooldude2349/everything@c971830969590ba871cdc88e79d6c9d181ffc74b",
+      "provider": "jsdelivr-gh",
+      "files": 2
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/coppersalts/HTML5b@master",
+      "to": "https://cdn.jsdelivr.net/gh/coppersalts/HTML5b@bcab9d685b66969ab95271be1c4851b475ab5c5f",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/EvansaurusRex/portal-flash@main",
+      "to": "https://cdn.jsdelivr.net/gh/EvansaurusRex/portal-flash@405ceb13ce55e6b70bbee78210430bad28f65853",
+      "provider": "jsdelivr-gh",
+      "files": 2
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/faralong/all@main",
+      "to": "https://cdn.jsdelivr.net/gh/faralong/all@2a0be0c4c0786006c6db36caf87099b373f5b97b",
+      "provider": "jsdelivr-gh",
+      "files": 4
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/fork-so-the-site-i-take-wont-be-deleted/bulbasaurchat.github.io@main",
+      "to": "https://cdn.jsdelivr.net/gh/fork-so-the-site-i-take-wont-be-deleted/bulbasaurchat.github.io@de2858a9fa7b7176cee2788842d4278686969811",
+      "provider": "jsdelivr-gh",
+      "files": 2
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/GarrettPlaysVRandPC/Sega-Genesis-Roms@main",
+      "to": "https://cdn.jsdelivr.net/gh/GarrettPlaysVRandPC/Sega-Genesis-Roms@9157b8a46d095c817ef7e1f6752bb3fd5da691a6",
+      "provider": "jsdelivr-gh",
+      "files": 4
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/Luts91/Luts91.github.io@master",
+      "to": "https://cdn.jsdelivr.net/gh/Luts91/Luts91.github.io@37eea0d4c482ca7c95e965b1569369a9ad236f94",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/marty-games/mga-unity@main",
+      "to": "https://cdn.jsdelivr.net/gh/marty-games/mga-unity@fd50784d2852294522f44af7bf241404dfdcdb5c",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/MultiverseG/littlealchemy2@main",
+      "to": "https://cdn.jsdelivr.net/gh/MultiverseG/littlealchemy2@7407c792f887e29692b3163682c31c7cb77dbc3f",
+      "provider": "jsdelivr-gh",
+      "files": 2
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/n-101-1/1@main",
+      "to": "https://cdn.jsdelivr.net/gh/n-101-1/1@af28b6e4c6ac08827a3404d33defd626cd236f74",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/naotomori1/angrybirds2@main",
+      "to": "https://cdn.jsdelivr.net/gh/naotomori1/angrybirds2@6ba66b34c4505754d8b6b30582939a72e8d04243",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/netclassroom/998800@main",
+      "to": "https://cdn.jsdelivr.net/gh/netclassroom/998800@7d13840a68cc20fe9fcbfdb085e1df3610beb400",
+      "provider": "jsdelivr-gh",
+      "files": 2
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/ovolve/2048-AI@master",
+      "to": "https://cdn.jsdelivr.net/gh/ovolve/2048-AI@226be513371ce2493843b2485c280e2389ef7dad",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/Reeyuki/angry2@main",
+      "to": "https://cdn.jsdelivr.net/gh/Reeyuki/angry2@384e4661ecb44d9e41f01fc6b46a755ff19d754f",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/regedit-sys/web-port@main",
+      "to": "https://cdn.jsdelivr.net/gh/regedit-sys/web-port@e756e27f79fa4b12cdf855ffa32cd5e104b5d98b",
+      "provider": "jsdelivr-gh",
+      "files": 2
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/RyGuy1371/PapasTacoMiaHTML@main",
+      "to": "https://cdn.jsdelivr.net/gh/RyGuy1371/PapasTacoMiaHTML@f1ba1476b21818bafb46f1a504c67074da5dd1df",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/shayderrr/eaglercraft@main",
+      "to": "https://cdn.jsdelivr.net/gh/shayderrr/eaglercraft@ba062f533d86966ff2bcddec4f5859aab7c23346",
+      "provider": "jsdelivr-gh",
+      "files": 2
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/shayderrr/portsv2@main",
+      "to": "https://cdn.jsdelivr.net/gh/shayderrr/portsv2@a4265f73f4f57122e8a8700e327e5948002fb4e2",
+      "provider": "jsdelivr-gh",
+      "files": 4
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/somer-sheff-73/xv@main",
+      "to": "https://cdn.jsdelivr.net/gh/somer-sheff-73/xv@16bd8670bb0da56414b93f576901aed6a1dd7fe6",
+      "provider": "jsdelivr-gh",
+      "files": 6
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/st39/sdk@main",
+      "to": "https://cdn.jsdelivr.net/gh/st39/sdk@8d7d79eb2547de4c91ee0943f0b5bf13ba3bd837",
+      "provider": "jsdelivr-gh",
+      "files": 13
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/Stinkalistic/Flash-games@main",
+      "to": "https://cdn.jsdelivr.net/gh/Stinkalistic/Flash-games@34de01b6a0c3f48282cddc9893f82c67835e9c14",
+      "provider": "jsdelivr-gh",
+      "files": 4
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/Stinkalistic/junk@main",
+      "to": "https://cdn.jsdelivr.net/gh/Stinkalistic/junk@135501a3c705c8795f185c8cda4911ee2f14313d",
+      "provider": "jsdelivr-gh",
+      "files": 8
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/Stinkalistic/SWAGgames@main",
+      "to": "https://cdn.jsdelivr.net/gh/Stinkalistic/SWAGgames@306ee31f39333e7f7e0be7eaef8991ef3746bbe9",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/Stinkalistic/UGS@main",
+      "to": "https://cdn.jsdelivr.net/gh/Stinkalistic/UGS@bc13cc7651ca3e238d734ba1e37964c3b8607071",
+      "provider": "jsdelivr-gh",
+      "files": 16
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/u-cvlassrom-y/google@main",
+      "to": "https://cdn.jsdelivr.net/gh/u-cvlassrom-y/google@9fea16ba3e8ad27292fa3acd86d51a7057dcca73",
+      "provider": "jsdelivr-gh",
+      "files": 24
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/ubg89/PapasBurgeria@gh-pages",
+      "to": "https://cdn.jsdelivr.net/gh/ubg89/PapasBurgeria@fc90bbf5c35f84752c28b3155fcc6d23ba1c2d37",
+      "provider": "jsdelivr-gh",
+      "files": 1
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/VinMannie/Run_3@gh-pages",
+      "to": "https://cdn.jsdelivr.net/gh/VinMannie/Run_3@ffcee978e96f7e90ae8792dda6373d19d714004f",
+      "provider": "jsdelivr-gh",
+      "files": 3
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/yksoft1/yksoft1.github.io@master",
+      "to": "https://cdn.jsdelivr.net/gh/yksoft1/yksoft1.github.io@f13393105c82078c2adac19425741f46c97e2501",
+      "provider": "jsdelivr-gh",
+      "files": 10
+    },
+    {
+      "from": "https://cdn.statically.io/gh/Stinkalistic/UGS/main",
+      "to": "https://cdn.statically.io/gh/Stinkalistic/UGS/bc13cc7651ca3e238d734ba1e37964c3b8607071",
+      "provider": "cdn-statically-io",
+      "files": 2
+    },
+    {
+      "from": "https://raw.githubusercontent.com/Stinkalistic/junk/refs/heads/main",
+      "to": "https://raw.githubusercontent.com/Stinkalistic/junk/135501a3c705c8795f185c8cda4911ee2f14313d",
+      "provider": "raw-githubusercontent-com",
+      "files": 4
+    },
+    {
+      "from": "https://raw.githubusercontent.com/Stinkalistic/UGS/refs/heads/main",
+      "to": "https://raw.githubusercontent.com/Stinkalistic/UGS/bc13cc7651ca3e238d734ba1e37964c3b8607071",
+      "provider": "raw-githubusercontent-com",
+      "files": 2
+    },
+    {
+      "from": "https://rawcdn.githack.com/bubbls/youtube-playables/main",
+      "to": "https://rawcdn.githack.com/bubbls/youtube-playables/7a07c4e4e329f22db1493829dafaa992c62bc783",
+      "provider": "rawcdn-githack-com",
+      "files": 1
+    },
+    {
+      "from": "https://rawcdn.githack.com/genizy/fnaf/main",
+      "to": "https://rawcdn.githack.com/genizy/fnaf/7be68ae3d98c60a9a62b4164c2d61a416a0beb1a",
+      "provider": "rawcdn-githack-com",
+      "files": 3
+    }
+  ],
+  "skipped": [
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/AchNotify.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/Button.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/Card.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/CardSlot.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/Construction.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/Deck.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/Drawer.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/GameController.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/Hand.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/main.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/MainMenu.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/newgroundsio.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/Options.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/phaser.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/Popup.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/Town.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/TownBlock.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/TownNode.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/TownPipe.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/google-class@main/waterworks/waterworks/js/Walker.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/vex/3-xmas/",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/vex/3-xmas/assets/css/app.css",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/vex/3-xmas/assets/icon.png",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/vex/3-xmas/azerion-libs.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/vex/3-xmas/version.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/vex/3-xmas/vex3xmas.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/web-port@main/lacysflashgames/",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/web-port@main/lacysflashgames/Lacey's%20Flash%20Games.apple-touch-icon.png",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/web-port@main/lacysflashgames/Lacey's%20Flash%20Games.icon.png",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/web-port@main/lacysflashgames/Lacey's%20Flash%20Games.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/web-port@main/lacysflashgames/Lacey's%20Flash%20Games.png",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/web-port@main/lacysflashgames/main.data",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/genizy/web-port@main/lacysflashgames/main.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/113/",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/113/assets/index-Tc6MTS1z.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/113/assets/index-ZTuZXFCc.css",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/113/icon180.png",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/113/icon32.png",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/te-se-kl/x@main/assets.epk",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/te-se-kl/x@main/classes.min.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/te-se-kl/x@main/fix-webm-duration.js",
+      "reason": "jsDelivr-blocked user: handled by Fix F"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/eruda",
+      "reason": "not a git commit (version 3.4.3)"
+    }
+  ]
+}

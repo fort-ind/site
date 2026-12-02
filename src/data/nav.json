@@ -88,34 +88,14 @@
               "path": "/apps/appstone/host-your-own-game"
             },
             {
-              "label": "SPICY!!",
-              "kind": "page",
-              "path": "/apps/appstone/spicy"
-            },
-            {
               "label": "Flying through time",
               "kind": "page",
               "path": "/apps/appstone/flying-through-time"
             },
             {
-              "label": "snowball.io",
-              "kind": "page",
-              "path": "/apps/appstone/snowball-io"
-            },
-            {
-              "label": "HOLE.io",
-              "kind": "page",
-              "path": "/apps/appstone/hole-io"
-            },
-            {
               "label": "Ducklings",
               "kind": "page",
               "path": "/apps/appstone/ducklings"
-            },
-            {
-              "label": "Cubic TIme",
-              "kind": "page",
-              "path": "/apps/appstone/cubic-time"
             },
             {
               "label": "Loteria",

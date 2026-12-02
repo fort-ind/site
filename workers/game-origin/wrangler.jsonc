@@ -1,0 +1,91 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "fortind-game-origin",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "HOST_PREFIX": "play-"
+  },
+  "r2_buckets": [
+    {
+      "binding": "GAMES",
+      "bucket_name": "fortind-games"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "play-a-date-with-death.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-adventure-capitalist.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-allocation.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-ancient-sins.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-ascent.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-celeste-2.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-celeste-pico-8-edtion.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-class-of-09.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-dunk-shot.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-eggy-car.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-emulatorjs.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-hit8ox.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-icy-purple-head.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-it-gets-so-lonely-here.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-ovo.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-pico-life.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-pullfrog.fort1nd.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "play-there-is-no-game.fort1nd.com",
+      "custom_domain": true
+    }
+  ]
+}

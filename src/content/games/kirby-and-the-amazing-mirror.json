@@ -4,8 +4,8 @@
   "slug": "kirby-and-the-amazing-mirror",
   "path": "/games/html/kirby-and-the-amazing-mirror",
   "embed": {
-    "type": "iframe",
-    "src": "https://script.google.com/macros/s/AKfycbyisdetkimewbxDXbixRTh0Hs2KNII4bTR6F2o4R_pCdFnkjYDOay8qxFOC_eipHIG7/exec"
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/kirby-and-the-amazing-mirror/index.html"
   },
   "order": 19
 }

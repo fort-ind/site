@@ -4,8 +4,8 @@
   "slug": "duck-life-5",
   "path": "/games/flash/duck-life-5",
   "embed": {
-    "type": "iframe",
-    "src": "https://images-opensocial.googleusercontent.com/gadgets/ifr?url=https://s3.amazonaws.com/production-assetsbucket-8ljvyr1xczmb/1ee20621-61bc-4ec8-a8ec-5e839c2e6edc%2Fduck-life-5.xml&container=ig"
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/duck-life-5/index.html"
   },
   "order": 22
 }
