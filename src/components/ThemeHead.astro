@@ -1,0 +1,17 @@
+---
+import '@fontsource-variable/comfortaa';
+import 'beercss/dist/cdn/beer.min.css';
+import '../styles/theme.css';
+import { activeTheme, themeCss, themes } from '../lib/theme';
+
+interface Props {
+  all?: boolean;
+}
+
+const { all = false } = Astro.props;
+const css = themeCss(':root', activeTheme) + (all ? Object.entries(themes).map(([name, t]) => themeCss(`[data-theme="${name}"]`, t)).join('') : '');
+const icons = Object.entries(activeTheme.favicons);
+---
+<style is:inline set:html={css}></style>
+{icons.map(([size, href]) => <link rel="icon" type="image/png" sizes={`${size}x${size}`} href={href} />)}
+{activeTheme.appleTouchIcon && <link rel="apple-touch-icon" sizes="180x180" href={activeTheme.appleTouchIcon} />}

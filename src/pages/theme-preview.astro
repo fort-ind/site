@@ -1,0 +1,252 @@
+---
+import ThemeHead from '../components/ThemeHead.astro';
+import { activeThemeName, themeVars, themes } from '../lib/theme';
+
+const HOME_HEADER = 'h.141a2ec567d426a4_25';
+const sections = [
+  { cls: 'style-1', label: 'Style 1' },
+  { cls: 'style-2', label: 'Style 2' },
+  { cls: 'style-3', label: 'Style 3' },
+  { cls: 'style-image', label: 'Image section' },
+  { cls: 'style-image-light', label: 'Light image section' },
+];
+const isColor = (v: string) => /^(#|rgba?\(|transparent$)/.test(v);
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>theme preview</title>
+    <ThemeHead all />
+  </head>
+  <body data-pagefind-ignore="all">
+    <div class="columns">
+      {Object.entries(themes).map(([name, t]) => (
+        <div class="column" data-theme={name}>
+          <div class="label">
+            <img src={t.logo} alt="" width="32" height="32" />
+            <strong>{name}</strong>
+            {name === activeThemeName && <span>(active)</span>}
+            {t.capturedAt && <small>captured {t.capturedAt.slice(0, 10)}</small>}
+          </div>
+
+          {t.bannerText && t.banner && (
+            <div class="banner">
+              <p>{t.bannerText}</p>
+              <a class="banner-btn" href={t.banner.button.href}>{t.banner.button.text}</a>
+            </div>
+          )}
+
+          <div class="shell">
+            <div class="nav">
+              <img class="logo" src={t.logo} alt="" />
+              <div class="nav-title">Fort.ind</div>
+              <div class="nav-item selected">home</div>
+              <div class="nav-item hover">whats new?</div>
+              <div class="nav-item">games</div>
+            </div>
+            <div class="mobile-bar">mobile bar (scrolled)</div>
+          </div>
+
+          <div class="header-image style-image" style={`--overlay-opacity:${t.sectionOverlayOpacity[HOME_HEADER] ?? 0}`}>
+            <h2>header image</h2>
+            <p>overlay {t.headerOverlay} at {t.sectionOverlayOpacity[HOME_HEADER] ?? 0}</p>
+          </div>
+
+          {sections.map((s) => (
+            <section class={`demo ${s.cls}`}>
+              <p class="small">{s.label}</p>
+              <h1>Title</h1>
+              <h2>Heading</h2>
+              <h3>Subheading</h3>
+              <p>Normal text with <a href="#">a link</a></p>
+              <p class="small">Small text</p>
+              <hr />
+              <div class="buttons">
+                <button>Filled</button>
+                <button class="border">Outlined</button>
+                <button class="transparent">Text</button>
+              </div>
+              <div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+            </section>
+          ))}
+
+          <footer class="footer">footer band {t.footerBand}</footer>
+
+          <details class="swatches">
+            <summary>all tokens</summary>
+            <ul>
+              {themeVars(t).map(([k, v]) => (
+                <li>
+                  {isColor(v) && <span class="chip" style={`background:${v}`}></span>}
+                  <code>{k}</code> <code>{v}</code>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
+      ))}
+    </div>
+  </body>
+</html>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px;
+    background: #000;
+  }
+  .column {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--nav-bg);
+    color: var(--nav-text);
+  }
+  .label img {
+    width: 32px;
+    height: 32px;
+  }
+  .banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: var(--banner-height);
+    padding: 8px;
+    background: var(--banner-bg);
+    color: var(--banner-text);
+  }
+  .banner p {
+    margin: 0;
+  }
+  .banner-btn {
+    display: inline-block;
+    line-height: 34px;
+    padding: 0 22px;
+    border: 1px solid var(--banner-btn-border);
+    border-radius: var(--btn-radius);
+    background: var(--banner-btn-bg);
+    color: var(--banner-btn-text);
+    text-decoration: none;
+  }
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nav {
+    background: var(--nav-bg);
+    color: var(--nav-text);
+    font-size: var(--nav-font-size);
+    padding: 16px 0;
+  }
+  .logo {
+    display: block;
+    max-height: 32px;
+    margin: 0 0 0 48px;
+  }
+  .nav-title {
+    font-size: var(--nav-title-size);
+    margin: 12px 32px 24px 48px;
+  }
+  .nav-item {
+    padding: var(--nav-item-pad-y) 12px var(--nav-item-pad-y) var(--nav-indent-1);
+  }
+  .nav-item.selected {
+    background: var(--nav-selected);
+    color: var(--nav-selected-text);
+    font-weight: var(--nav-selected-weight);
+  }
+  .nav-item.hover {
+    color: var(--nav-hover-text);
+  }
+  .mobile-bar {
+    height: var(--mobile-bar-height);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    background: var(--mobile-bar-bg);
+    color: var(--nav-text);
+  }
+  .header-image {
+    position: relative;
+    isolation: isolate;
+    padding: var(--header-pad-top) 24px var(--header-pad-bottom);
+    background-image: var(--header-image);
+    background-size: cover;
+    background-position: center;
+  }
+  .header-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--header-overlay);
+    opacity: var(--overlay-opacity);
+  }
+  .demo {
+    padding: var(--section-pad-y) 24px;
+  }
+  .demo.style-image {
+    background-image: var(--header-image);
+    background-size: cover;
+  }
+  .demo.style-image-light {
+    background: #f1f1f1;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sec-icon);
+  }
+  .footer {
+    padding: 24px;
+    background: var(--footer-bg);
+    color: var(--s1-normal);
+    text-align: center;
+  }
+  .swatches {
+    background: #fff;
+    color: #1c1c1c;
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  .swatches ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .swatches li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 1px 0;
+  }
+  .chip {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #0003;
+    flex: none;
+  }
+</style>

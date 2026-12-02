@@ -22,6 +22,7 @@
     "scrape:report": "tsx scripts/scrape/report.ts",
     "scrape:spot-check": "tsx scripts/scrape/spot-check.ts",
     "scrape:theme": "tsx scripts/scrape/capture-theme.ts",
+    "scrape:themes-json": "tsx scripts/scrape/themes-json.ts",
     "game-origin:sync": "tsx scripts/game-origin/sync.ts",
     "game-origin:deploy": "pnpm game-origin:sync && wrangler deploy --config workers/game-origin/wrangler.jsonc",
     "scrape:live-check": "tsx scripts/scrape/live-check.ts",
