@@ -44,6 +44,8 @@
     "domhandler": "^6.0.1",
     "fastest-levenshtein": "^1.0.16",
     "playwright": "^1.65.1",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "wrangler": "^4.169.1"
