@@ -1,17 +1,15 @@
 ---
-import ThemeHead from '../components/ThemeHead.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>fort.ind</title>
-    <ThemeHead />
-  </head>
-  <body>
-    <main class="responsive">
-      <h3>fort.ind</h3>
-      <p>Placeholder page for the rebuild (Phase 0 scaffold).</p>
-    </main>
-  </body>
-</html>
+<BaseLayout>
+  <section class="style-1 placeholder">
+    <h3>fort.ind</h3>
+    <p>Placeholder page for the rebuild (Phase 0 scaffold).</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .placeholder {
+    padding: var(--section-pad-y) var(--content-pad-x);
+  }
+</style>

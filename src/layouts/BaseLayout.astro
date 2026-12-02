@@ -1,0 +1,58 @@
+---
+import ThemeHead from '../components/ThemeHead.astro';
+import Banner from '../components/Banner.astro';
+import TopBar from '../components/TopBar.astro';
+import NavDrawer from '../components/NavDrawer.astro';
+import SearchPanel from '../components/SearchPanel.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/layout.css';
+import site from '../data/site.json';
+import { getTheme } from '../lib/theme';
+import { canonicalPath, getNav, normalizePath, siteName } from '../lib/nav';
+
+interface Props {
+  title?: string | null;
+  path?: string;
+  header?: boolean;
+  theme?: string;
+  noindex?: boolean;
+}
+
+const { title = null, path, header = false, theme: themeName, noindex = false } = Astro.props;
+const theme = getTheme(themeName);
+const ownPath = normalizePath(Astro.url.pathname);
+const current = canonicalPath(path ?? ownPath);
+const nav = await getNav(current);
+const showBanner = !!theme.bannerText && !!theme.banner && theme.banner.pages.map(canonicalPath).includes(current);
+const pageTitle = title ? `${siteName} - ${title}` : siteName;
+const pageUrl = new URL(ownPath, site.siteUrl).href;
+const ogImage = theme.favicons['512'] ? new URL(theme.favicons['512'], site.siteUrl).href : undefined;
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={pageUrl} />}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:type" content="website" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <ThemeHead theme={themeName} />
+  </head>
+  <body class:list={[{ 'has-banner': showBanner }]} data-header={header ? 'image' : 'plain'} data-pagefind-ignore={noindex ? 'all' : undefined}>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#site-nav">Skip to navigation</a>
+    {showBanner && <Banner theme={theme} />}
+    <TopBar logo={theme.logo} />
+    <NavDrawer nodes={nav} logo={theme.logo} />
+    <SearchPanel />
+    <div class="site-page">
+      <main id="main" class="site-main">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+---
+import type { Theme } from '../lib/theme';
+
+interface Props {
+  theme: Theme;
+}
+
+const { theme } = Astro.props;
+const banner = theme.banner;
+---
+{theme.bannerText && banner && (
+  <div class="banner" role="region" aria-label="announcement">
+    <p class="banner-text">{theme.bannerText}</p>
+    <a class="banner-btn" href={banner.button.href} target="_blank" rel="noopener">{banner.button.text}</a>
+  </div>
+)}

@@ -1,0 +1,14 @@
+---
+interface Props {
+  logo: string;
+}
+
+const { logo } = Astro.props;
+---
+<header class="topbar">
+  <button class="bar-btn menu-btn" type="button" popovertarget="site-nav" aria-label="Open navigation"><i>menu</i></button>
+  <a class="bar-btn menu-link" href="#site-nav" aria-label="Open navigation"><i>menu</i></a>
+  <a class="bar-logo" href="/homemenu"><img src={logo} alt="Site home" /></a>
+  <button class="bar-btn search-btn" type="button" popovertarget="site-search" aria-label="Search this site"><i>search</i></button>
+  <a class="bar-btn search-link" href="#site-search" aria-label="Search this site"><i>search</i></a>
+</header>

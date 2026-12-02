@@ -1,0 +1,36 @@
+---
+import Block from './Block.astro';
+import { cellRoomy, cellStyle } from '../../lib/grid';
+import type { SectionBlock, SectionData } from '../../lib/sections';
+
+interface Props {
+  section: SectionData;
+  class?: string;
+}
+
+const { section, class: extraClass } = Astro.props;
+const rows = new Map<number, Map<number, SectionBlock[]>>();
+for (const b of section.blocks) {
+  const row = rows.get(b.row ?? 0) ?? new Map<number, SectionBlock[]>();
+  rows.set(b.row ?? 0, row);
+  row.set(b.col ?? 0, [...(row.get(b.col ?? 0) ?? []), b]);
+}
+const grid = [...rows.entries()]
+  .sort(([a], [b]) => a - b)
+  .map(([, cells]) => [...cells.entries()].sort(([a], [b]) => a - b).map(([, blocks]) => blocks));
+---
+<section id={section.id} class:list={['gs-section', `style-${section.style}`, extraClass]}>
+  <div class="gs-content">
+    {grid.map((cells) => (
+      <div class="gs-row">
+        {cells.map((blocks) => (
+          <div class:list={['gs-cell', { roomy: cellRoomy(blocks[0].colClass) }]} style={cellStyle(blocks[0].colClass)}>
+            <div class="gs-cell-inner">
+              {blocks.map((b) => <Block block={b} />)}
+            </div>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ThemeDemo from '../../../components/preview/ThemeDemo.astro';
+import { themeNames } from '../../../lib/theme';
+
+export function getStaticPaths() {
+  return themeNames.flatMap((theme) => ['home', 'game'].map((variant) => ({ params: { theme, variant } })));
+}
+
+const { theme, variant } = Astro.params;
+const home = variant === 'home';
+---
+<BaseLayout
+  title={`theme preview (${theme}, ${variant})`}
+  theme={theme}
+  path={home ? '/homemenu' : '/games/html/html5b/html-5b-custom-lvls'}
+  header={home}
+  noindex
+>
+  <ThemeDemo theme={theme} header={home} />
+</BaseLayout>

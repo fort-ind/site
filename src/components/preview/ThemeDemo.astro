@@ -1,0 +1,93 @@
+---
+import { getTheme } from '../../lib/theme';
+
+interface Props {
+  theme?: string;
+  header?: boolean;
+}
+
+const { theme, header = true } = Astro.props;
+const t = getTheme(theme);
+const HOME_HEADER = 'h.141a2ec567d426a4_25';
+const opacity = t.sectionOverlayOpacity[HOME_HEADER] ?? 0;
+const sections = [
+  { cls: 'style-1', label: 'Style 1' },
+  { cls: 'style-2', label: 'Style 2' },
+  { cls: 'style-3', label: 'Style 3' },
+  { cls: 'style-image', label: 'Image section' },
+  { cls: 'style-image-light', label: 'Light image section' },
+];
+---
+{header && (
+  <div class="header-image style-image" style={`--overlay-opacity:${opacity}`}>
+    <h2>header image</h2>
+    <p>overlay {t.headerOverlay} at {opacity}</p>
+  </div>
+)}
+
+{sections.map((s) => (
+  <section class={`demo ${s.cls}`}>
+    <p class="small">{s.label}</p>
+    <h1>Title</h1>
+    <h2>Heading</h2>
+    <h3>Subheading</h3>
+    <p>Normal text with <a href="#">a link</a></p>
+    <p class="small">Small text</p>
+    <hr />
+    <div class="buttons">
+      <button>Filled</button>
+      <button class="border">Outlined</button>
+      <button class="transparent">Text</button>
+    </div>
+    <div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+  </section>
+))}
+
+<style>
+  .header-image {
+    position: relative;
+    isolation: isolate;
+    padding: var(--header-pad-top) var(--content-pad-x) var(--header-pad-bottom);
+    min-block-size: var(--header-height);
+    box-sizing: border-box;
+    background-image: var(--header-image);
+    background-size: cover;
+    background-position: center;
+  }
+  .header-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--header-overlay);
+    opacity: var(--overlay-opacity);
+  }
+  .demo {
+    margin: 0;
+    padding: var(--section-pad-y) var(--content-pad-x);
+  }
+  .demo.style-image {
+    background-image: var(--header-image);
+    background-size: cover;
+  }
+  .demo.style-image-light {
+    background: #f1f1f1;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sec-icon);
+  }
+</style>

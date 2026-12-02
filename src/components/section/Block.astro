@@ -1,0 +1,32 @@
+---
+import { cleanScrapedHtml } from '../../lib/html';
+import type { SectionBlock } from '../../lib/sections';
+
+interface Props {
+  block: SectionBlock;
+}
+
+const { block } = Astro.props;
+const buttonClass = block.buttonClass ?? '';
+const variant = /(?:^|\s)KjwKmc(?:\s|$)/.test(buttonClass) ? 'transparent' : /(?:^|\s)xkUom(?:\s|$)/.test(buttonClass) ? 'border' : '';
+const linkAttrs = block.external ? { target: '_blank', rel: 'noopener' } : {};
+---
+{block.type === 'text' && block.html && (
+  <div class="gs-block gs-text">
+    <div class="gs-textbox" set:html={cleanScrapedHtml(block.html)} />
+  </div>
+)}
+{block.type === 'button' && block.href && (
+  <div class="gs-block gs-button">
+    <a class:list={['button', variant]} href={block.href} {...linkAttrs}><span class="gs-btn-label">{block.label}</span></a>
+  </div>
+)}
+{block.type === 'image' && block.src && (
+  <div class="gs-block gs-image">
+    {block.href ? (
+      <a href={block.href} {...linkAttrs}><img src={block.src} alt={block.alt ?? ''} loading="lazy" /></a>
+    ) : (
+      <img src={block.src} alt={block.alt ?? ''} loading="lazy" />
+    )}
+  </div>
+)}

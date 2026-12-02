@@ -1,18 +1,59 @@
 :root {
   --nav-width: 250px;
+  --nav-max-width: 80%;
   --nav-pad-top: 56px;
   --nav-item-pad-y: 8px;
+  --nav-row-pad-end: 12px;
+  --nav-label-pad: 4px;
+  --nav-line-height: normal;
   --nav-indent-1: 36px;
   --nav-indent-2: 56px;
   --nav-indent-3: 76px;
   --nav-indent-4: 96px;
+  --nav-indent-5: 116px;
   --nav-title-size: 20pt;
   --nav-title-margin: 48px 32px 62px 48px;
-  --logo-max-height: 56px;
-  --logo-max-width: 225px;
-  --mobile-bar-height: 56px;
-  --mobile-title-size: 20px;
+  --nav-title-line-height: 1.25;
+  --nav-logo-margin: 48px 32px 0 48px;
+  --nav-logo-height: 36px;
+  --chevron-box: 24px;
+  --chevron-offset: 20px;
+  --chevron-stroke: 2px;
+  --bar-height: 56px;
+  --bar-btn-size: 48px;
+  --bar-logo-height: 40px;
+  --icon-size: 24px;
+  --search-pill-width: 46px;
+  --search-pill-height: 32px;
+  --search-pill-radius: 16px;
+  --search-input-height: 40px;
+  --search-input-radius: 4px;
+  --search-input-pad-x: 12px;
+  --bar-fill-start: 40px;
+  --bar-fill-end: 56px;
+  --banner-height-narrow: 96px;
+  --banner-gap: 24px;
+  --banner-gap-narrow: 8px;
+  --banner-btn-height: 36px;
+  --banner-btn-pad-x: 24px;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --drawer-speed: 0.5s;
+  --chevron-speed: 0.25s;
+  --z-bar: 20;
+  --z-nav: 30;
+  --z-scrim: 29;
+  --z-search: 35;
+  --z-banner: 25;
+  --z-skip: 50;
+  --skip-pad: 8px 16px;
   --content-pad-x: 48px;
+  --content-pad-x-narrow: 5px;
+  --cell-pad-base: 15%;
+  --row-max-md: 544px;
+  --text-box-pad: 8px;
+  --text-box-pad-y-roomy: 14px;
+  --btn-label-pad-x: 12px;
+  --btn-label-pad-x-narrow: 6px;
   --section-pad-y: 1.5rem;
   --text-line-height: 1.5;
   --btn-radius: 4px;
@@ -22,6 +63,11 @@
   --divider-height: 2px;
   --divider-margin-top: 8.5px;
   --focus-ring-inner: rgba(255, 255, 255, 0.8);
+}
+
+:root,
+::backdrop {
+  --scrim: rgba(0, 0, 0, 0.6);
 }
 
 :root,
@@ -185,7 +231,7 @@ body,
   color: var(--sec-normal);
 }
 
-:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :is(h1, h2, h3, p, .small) {
+:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :where(h1, h2, h3, p, .small, small) {
   font-family: var(--font);
   margin: 0;
   letter-spacing: normal;
@@ -227,7 +273,8 @@ body,
   text-align: var(--body-align);
 }
 
-:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) .small {
+:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :is(.small, small) {
+  display: block;
   color: var(--sec-small);
   font-size: var(--small-size);
   font-weight: var(--body-weight);
@@ -236,12 +283,13 @@ body,
   text-align: left;
 }
 
-:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :is(h1, h2, h3, p, .small):first-child {
+:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :is(h1, h2, h3, p, .small, small):first-child {
   margin-top: 0;
 }
 
 :is(.style-1, .style-2, .style-3, .style-image, .style-image-light) a:not(.button),
 :is(.style-1, .style-2, .style-3, .style-image, .style-image-light) .aw5Odc {
+  display: inline;
   color: var(--sec-link);
   text-decoration: underline;
 }
