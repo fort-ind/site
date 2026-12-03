@@ -9,14 +9,31 @@ interface Props {
 
 const { nodes, logo } = Astro.props;
 ---
+
 <nav id="site-nav" class="nav-drawer" popover aria-label="Site">
-  <button class="bar-btn nav-close-btn" type="button" popovertarget="site-nav" popovertargetaction="hide" aria-label="Close navigation"><i>close</i></button>
-  <a class="bar-btn nav-close-link" href="#nav-closed" aria-label="Close navigation"><i>close</i></a>
-  <a class="nav-logo" href="/homemenu"><img src={logo} alt="Site home" /></a>
-  <a class="nav-title" href="/homemenu"><span>{siteName}</span></a>
+  <button
+    class="bar-btn nav-close-btn"
+    type="button"
+    popovertarget="site-nav"
+    popovertargetaction="hide"
+    aria-label="Close navigation"
+  >
+    <i>close</i>
+  </button>
+  <a class="bar-btn nav-close-link" href="#nav-closed" aria-label="Close navigation">
+    <i>close</i>
+  </a>
+  <a class="nav-logo" href="/homemenu">
+    <img src={logo} alt="Site home" />
+  </a>
+  <a class="nav-title" href="/homemenu">
+    <span>{siteName}</span>
+  </a>
   <div class="nav-tree">
     <ul class="nav-list">
-      {nodes.map((node) => <NavItem node={node} level={1} />)}
+      {nodes.map((node) => (
+        <NavItem node={node} level={1} />
+      ))}
     </ul>
   </div>
 </nav>

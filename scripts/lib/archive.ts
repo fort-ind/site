@@ -22,7 +22,14 @@ export async function listArchive(): Promise<Candidate[]> {
       else if (/\.html?$/i.test(e.name)) {
         const rel = path.relative(ARCHIVE_DIR, abs).replace(/\\/g, '/');
         const s = await stat(abs);
-        out.push({ id: `archive:${rel}`, source: 'archive', folder: rel.split('/')[0], file: e.name, abs, size: s.size });
+        out.push({
+          id: `archive:${rel}`,
+          source: 'archive',
+          folder: rel.split('/')[0],
+          file: e.name,
+          abs,
+          size: s.size,
+        });
       }
     }
   };
@@ -31,13 +38,25 @@ export async function listArchive(): Promise<Candidate[]> {
 }
 
 export async function listEmbedCodes(): Promise<Candidate[]> {
-  const idx = await readJsonOr<{ path: string; index: number; file: string; resolution: string }[]>(path.join(PARSED, 'embed-codes.json'), []);
+  const idx = await readJsonOr<{ path: string; index: number; file: string; resolution: string }[]>(
+    path.join(PARSED, 'embed-codes.json'),
+    [],
+  );
   const out: Candidate[] = [];
   for (const e of idx) {
     const abs = path.join(PARSED, 'embed-code', e.file);
     if (!(await exists(abs))) continue;
     const s = await stat(abs);
-    out.push({ id: `embed:${e.path}#${e.index}`, source: 'embed', folder: e.path.split('/')[1] ?? '', file: e.file, abs, size: s.size, pagePath: e.path, embedIndex: e.index });
+    out.push({
+      id: `embed:${e.path}#${e.index}`,
+      source: 'embed',
+      folder: e.path.split('/')[1] ?? '',
+      file: e.file,
+      abs,
+      size: s.size,
+      pagePath: e.path,
+      embedIndex: e.index,
+    });
   }
   return out;
 }

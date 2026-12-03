@@ -25,12 +25,29 @@ function fail(message: string): never {
   throw new Error(`src/data/pages.json: ${message}`);
 }
 
+const COLUMNS = { lg: 12, md: 6, sm: 4 } as const;
+
 function checkSections(where: string, sections: SectionData[]) {
   for (const s of sections) {
-    for (const b of s.blocks) {
-      if (!(BLOCK_TYPES as readonly string[]).includes(b.type)) fail(`${where}, section ${s.id}: unknown block type "${b.type}"`);
-      if (b.type === 'embed' && !b.embed?.src) fail(`${where}, section ${s.id}: embed block without an embed`);
-      if (b.type === 'icons' && !b.items?.length) fail(`${where}, section ${s.id}: icons block without items`);
+    const at = `${where}, section ${s.id}`;
+    if (!Array.isArray(s.rows)) fail(`${at}: "rows" must be a list`);
+    for (const row of s.rows) {
+      for (const cell of row.cells) {
+        for (const [size, columns] of Object.entries(COLUMNS)) {
+          const span = cell.span?.[size as keyof typeof COLUMNS];
+          if (!Number.isInteger(span) || span < 1 || span > columns)
+            fail(`${at}: span.${size} must be a whole number from 1 to ${columns}`);
+        }
+        for (const size of cell.hide ?? []) {
+          if (!(size in COLUMNS)) fail(`${at}: hide can only list "lg", "md" or "sm", not "${size}"`);
+        }
+        if (!Array.isArray(cell.blocks)) fail(`${at}: "blocks" must be a list (use [] for an empty cell)`);
+        for (const b of cell.blocks) {
+          if (!(BLOCK_TYPES as readonly string[]).includes(b.type)) fail(`${at}: unknown block type "${b.type}"`);
+          if (b.type === 'embed' && !b.embed?.src) fail(`${at}: embed block without an embed`);
+          if (b.type === 'icons' && !b.items?.length) fail(`${at}: icons block without items`);
+        }
+      }
     }
   }
 }

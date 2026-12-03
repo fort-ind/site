@@ -3,10 +3,26 @@ import { ROOT, SCRAPE, log, readJson, writeJson } from '../lib/common.ts';
 import { BLOCKED_JSDELIVR_USERS } from './transforms.ts';
 
 const PATTERNS: { provider: string; re: RegExp; pin: (m: RegExpMatchArray, commit: string) => string }[] = [
-  { provider: 'jsdelivr-gh', re: /^(https:\/\/cdn\.jsdelivr\.net\/gh\/([^/@]+)\/[^/@]+)(@[^/]+)?/, pin: (m, c) => `${m[1]}@${c}` },
-  { provider: 'cdn-statically-io', re: /^(https:\/\/cdn\.statically\.io\/gh\/([^/]+)\/[^/]+\/)([^/]+)/, pin: (m, c) => `${m[1]}${c}` },
-  { provider: 'raw-githubusercontent-com', re: /^(https:\/\/raw\.githubusercontent\.com\/([^/]+)\/[^/]+\/)((?:refs\/heads\/)?[^/]+)/, pin: (m, c) => `${m[1]}${c}` },
-  { provider: 'rawcdn-githack-com', re: /^(https:\/\/rawcdn\.githack\.com\/([^/]+)\/[^/]+\/)([^/]+)/, pin: (m, c) => `${m[1]}${c}` },
+  {
+    provider: 'jsdelivr-gh',
+    re: /^(https:\/\/cdn\.jsdelivr\.net\/gh\/([^/@]+)\/[^/@]+)(@[^/]+)?/,
+    pin: (m, c) => `${m[1]}@${c}`,
+  },
+  {
+    provider: 'cdn-statically-io',
+    re: /^(https:\/\/cdn\.statically\.io\/gh\/([^/]+)\/[^/]+\/)([^/]+)/,
+    pin: (m, c) => `${m[1]}${c}`,
+  },
+  {
+    provider: 'raw-githubusercontent-com',
+    re: /^(https:\/\/raw\.githubusercontent\.com\/([^/]+)\/[^/]+\/)((?:refs\/heads\/)?[^/]+)/,
+    pin: (m, c) => `${m[1]}${c}`,
+  },
+  {
+    provider: 'rawcdn-githack-com',
+    re: /^(https:\/\/rawcdn\.githack\.com\/([^/]+)\/[^/]+\/)([^/]+)/,
+    pin: (m, c) => `${m[1]}${c}`,
+  },
 ];
 
 async function main() {
@@ -39,11 +55,15 @@ async function main() {
   const out = {
     generatedAt: new Date().toISOString(),
     note: '',
-    rules: [...rules.values()].sort((a, b) => a.from.localeCompare(b.from)).map((r) => ({ from: r.from, to: r.to, provider: r.provider, files: r.users.size })),
+    rules: [...rules.values()]
+      .sort((a, b) => a.from.localeCompare(b.from))
+      .map((r) => ({ from: r.from, to: r.to, provider: r.provider, files: r.users.size })),
     skipped,
   };
   await writeJson(path.join(ROOT, 'scripts', 'normalize-games', 'fix-c-pins.json'), out);
-  log(`Fix C: ${out.rules.length} prefix rules covering ${deps.floating.filter((f: any) => f.resolvedCommit).length} resolved URLs; ${skipped.length} skipped`);
+  log(
+    `Fix C: ${out.rules.length} prefix rules covering ${deps.floating.filter((f: any) => f.resolvedCommit).length} resolved URLs; ${skipped.length} skipped`,
+  );
 }
 
 main().catch((e) => {

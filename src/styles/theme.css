@@ -79,6 +79,7 @@
   --footer-toggle-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
   --z-footer-toggle: 10;
   --list-indent: 1.5em;
+  --list-item-gap: 6px;
   --focus-ring-inner: rgba(255, 255, 255, 0.8);
 }
 
@@ -92,7 +93,7 @@ body,
 body.light,
 body.dark,
 [data-theme] {
-  --font: "Comfortaa Variable", sans-serif;
+  --font: 'Comfortaa Variable', sans-serif;
   --primary: var(--accent);
   --on-primary: var(--accent-on);
   --primary-container: var(--s2-bg);
@@ -304,8 +305,7 @@ body,
   margin-top: 0;
 }
 
-:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) a:not(.button),
-:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) .aw5Odc {
+:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) a:not(.button) {
   display: inline;
   color: var(--sec-link);
   text-decoration: underline;
@@ -330,7 +330,8 @@ body,
   box-shadow: none;
 }
 
-:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :is(button, .button):not(.circle, .square, .border, .transparent):hover {
+:is(.style-1, .style-2, .style-3, .style-image, .style-image-light)
+  :is(button, .button):not(.circle, .square, .border, .transparent):hover {
   box-shadow: var(--btn-hover-shadow);
 }
 
@@ -348,7 +349,9 @@ body,
 
 :is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :is(a, button, .button):focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--focus-ring-inner), 0 0 0 4px var(--sec-link) !important;
+  box-shadow:
+    0 0 0 2px var(--focus-ring-inner),
+    0 0 0 4px var(--sec-link) !important;
 }
 
 :is(.style-1, .style-2, .style-3, .style-image, .style-image-light) hr {

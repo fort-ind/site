@@ -4,7 +4,11 @@ import path from 'node:path';
 export const GAME_ORIGIN_DIR = path.join(process.cwd(), 'workers', 'game-origin');
 const GAMES_FILE = path.join(GAME_ORIGIN_DIR, 'games.json');
 
-export type OwnOriginConfig = { note: string; bucket: string; games: Record<string, { engine: string; clash: string[]; prefix?: string }> };
+export type OwnOriginConfig = {
+  note: string;
+  bucket: string;
+  games: Record<string, { engine: string; clash: string[]; prefix?: string }>;
+};
 
 export function ownOriginKeyFor(cfg: OwnOriginConfig, r2Prefix: string): string | null {
   for (const [key, g] of Object.entries(cfg.games)) if ((g.prefix ?? `${key}/`) === r2Prefix) return key;

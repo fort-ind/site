@@ -10,7 +10,7 @@ body.has-banner {
   --banner-offset: var(--banner-height);
 }
 
-body[data-header="image"] {
+body[data-header='image'] {
   --bar-top-fg: var(--nav-text-over-image);
 }
 
@@ -383,7 +383,7 @@ body[data-header="image"] {
   overflow: visible;
 }
 
-body[data-header="plain"] .site-main {
+body[data-header='plain'] .site-main {
   padding-top: var(--bar-height);
 }
 
@@ -420,7 +420,7 @@ body[data-header="plain"] .site-main {
 .gs-cell {
   box-sizing: border-box;
   flex: none;
-  inline-size: var(--w-sm);
+  inline-size: calc(100% * var(--span-sm) / 4);
 }
 
 .gs-cell-inner {
@@ -442,6 +442,19 @@ body[data-header="plain"] .site-main {
 
 .gs-cell.roomy .gs-textbox {
   padding-block: var(--text-box-pad-y-roomy);
+}
+
+.gs-block .gs-textbox :is(ul, ol) {
+  margin: var(--list-item-gap) 0 0;
+  padding: 0;
+}
+
+.gs-block .gs-textbox :is(ul, ol):first-child {
+  margin-block-start: 0;
+}
+
+.gs-block .gs-textbox li + li {
+  margin-block-start: var(--list-item-gap);
 }
 
 .gs-image img {
@@ -539,17 +552,25 @@ body[data-header="plain"] .site-main {
     gap: var(--banner-gap-narrow);
     block-size: var(--banner-height-narrow);
   }
+
+  .gs-cell.hide-sm {
+    display: none;
+  }
 }
 
 @media (min-width: 480px) and (max-width: 767px) {
   .gs-content {
     max-inline-size: var(--row-max-md);
   }
+
+  .gs-cell.hide-md {
+    display: none;
+  }
 }
 
 @media (min-width: 480px) {
   .gs-cell {
-    inline-size: var(--w-md);
+    inline-size: calc(100% * var(--span-md) / 6);
   }
 
   .gs-cell-inner {
@@ -567,7 +588,7 @@ body[data-header="plain"] .site-main {
   }
 
   .gs-cell {
-    inline-size: var(--w-lg);
+    inline-size: calc(100% * var(--span-lg) / 12);
   }
 
   .gs-cell-inner {
@@ -581,6 +602,10 @@ body[data-header="plain"] .site-main {
 
   .gs-button .button {
     padding-inline: var(--btn-label-pad-x);
+  }
+
+  .gs-cell.hide-lg {
+    display: none;
   }
 }
 
@@ -665,7 +690,7 @@ body[data-header="plain"] .site-main {
 
   .search-btn::before,
   .search-link::before {
-    content: "";
+    content: '';
     position: absolute;
     top: 50%;
     right: 0;
@@ -772,12 +797,12 @@ body[data-fill] .site-footer {
   inline-size: 100%;
 }
 
-.embed[data-mode="fill"] {
+.embed[data-mode='fill'] {
   flex: 1 1 auto;
   min-block-size: 0;
 }
 
-.embed[data-mode="block"] {
+.embed[data-mode='block'] {
   aspect-ratio: var(--embed-ratio, var(--embed-default-ratio));
 }
 
@@ -816,7 +841,7 @@ body[data-fill] .site-footer {
 }
 
 .gs-overlay::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   z-index: -1;

@@ -11,9 +11,16 @@ interface Props {
 
 const { all = false, theme } = Astro.props;
 const t = getTheme(theme);
-const css = themeCss(':root', t) + (all ? Object.entries(themes).map(([name, x]) => themeCss(`[data-theme="${name}"]`, x)).join('') : '');
+const blocks = [
+  themeCss(':root', t),
+  ...(all ? Object.entries(themes).map(([name, x]) => themeCss(`[data-theme="${name}"]`, x)) : []),
+];
+const css = `\n${blocks.join('\n')}\n`;
 const icons = Object.entries(t.favicons);
 ---
+
 <style is:inline set:html={css}></style>
-{icons.map(([size, href]) => <link rel="icon" type="image/png" sizes={`${size}x${size}`} href={href} />)}
+{icons.map(([size, href]) => (
+  <link rel="icon" type="image/png" sizes={`${size}x${size}`} href={href} />
+))}
 {t.appleTouchIcon && <link rel="apple-touch-icon" sizes="180x180" href={t.appleTouchIcon} />}

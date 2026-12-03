@@ -1,0 +1,14 @@
+dist
+.astro
+.wrangler
+node_modules
+public/ruffle
+scrape
+src/content
+src/data
+games-inbox
+*.md
+*.json
+*.jsonc
+pnpm-lock.yaml
+scripts/normalize-games/stubs

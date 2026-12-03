@@ -49,7 +49,8 @@ export type Classification = {
 const ASSET_EXT =
   'js|mjs|css|swf|json|wasm|data|unityweb|br|gz|zip|7z|rar|nes|gba|gb|gbc|sfc|smc|n64|z64|v64|nds|iso|bin|cue|chd|pbp|md|gen|sms|gg|a26|a78|lnx|jag|j64|col|rom|png|jpg|jpeg|gif|svg|webp|ico|mp3|ogg|wav|m4a|mp4|webm|xml|html|htm|pck|mem|bundle|txt|ttf|otf|woff|woff2|exe|img|dsk|adf|z80|tap|d64|part\\d*';
 
-const ROM_EXT = /\.(nes|gba|gb|gbc|sfc|smc|n64|z64|v64|nds|iso|bin|cue|chd|pbp|md|gen|sms|gg|a26|a78|lnx|jag|j64|col|7z|zip|rar|dsk|adf|d64|tap)(\?|$)/i;
+const ROM_EXT =
+  /\.(nes|gba|gb|gbc|sfc|smc|n64|z64|v64|nds|iso|bin|cue|chd|pbp|md|gen|sms|gg|a26|a78|lnx|jag|j64|col|7z|zip|rar|dsk|adf|d64|tap)(\?|$)/i;
 
 export function baseHref(html: string): string | null {
   const m = html.match(/<base\b[^>]*\bhref\s*=\s*(["'])\s*([^"']*?)\s*\1/i);
@@ -122,16 +123,21 @@ export function extractRefs(html: string): Ref[] {
     const href = $(el).attr('href') ?? '';
     if (rel.includes('stylesheet')) add(href, 'stylesheet', '<link rel=stylesheet>');
     else if (rel.includes('icon')) add(href, 'image', `<link rel=${rel}>`);
-    else if (rel.includes('preload') || rel.includes('prefetch') || rel.includes('modulepreload')) add(href, kindFromUrl(href, null), `<link rel=${rel}>`);
+    else if (rel.includes('preload') || rel.includes('prefetch') || rel.includes('modulepreload'))
+      add(href, kindFromUrl(href, null), `<link rel=${rel}>`);
     else if (rel.includes('manifest')) add(href, 'data', '<link rel=manifest>');
   });
-  $('embed[src]').each((_, el) => add($(el).attr('src') ?? '', kindFromUrl($(el).attr('src') ?? '', null) === 'swf' ? 'swf' : 'other', '<embed src>'));
+  $('embed[src]').each((_, el) =>
+    add($(el).attr('src') ?? '', kindFromUrl($(el).attr('src') ?? '', null) === 'swf' ? 'swf' : 'other', '<embed src>'),
+  );
   $('param').each((_, el) => {
     const name = ($(el).attr('name') ?? '').toLowerCase();
     const v = $(el).attr('value') ?? '';
     if (['movie', 'src', 'data'].includes(name)) add(v, kindFromUrl(v, null), `<param name=${name}>`);
   });
-  $('object[data]').each((_, el) => add($(el).attr('data') ?? '', kindFromUrl($(el).attr('data') ?? '', null), '<object data>'));
+  $('object[data]').each((_, el) =>
+    add($(el).attr('data') ?? '', kindFromUrl($(el).attr('data') ?? '', null), '<object data>'),
+  );
   $('iframe[src]').each((_, el) => add($(el).attr('src') ?? '', 'iframe', '<iframe src>'));
   $('img[src]').each((_, el) => add($(el).attr('src') ?? '', 'image', '<img src>'));
   $('audio[src], video[src], source[src]').each((_, el) => add($(el).attr('src') ?? '', 'media', '<media src>'));
@@ -146,18 +152,37 @@ export function extractRefs(html: string): Ref[] {
   js(/EJS_gameUrl\s*=\s*(["'`])([^"'`]+)\1/g, 'rom', 'EJS_gameUrl', 2);
   js(/EJS_biosUrl\s*=\s*(["'`])([^"'`]+)\1/g, 'bios', 'EJS_biosUrl', 2);
   js(/EJS_pathtodata\s*=\s*(["'`])([^"'`]+)\1/g, 'emulator-data', 'EJS_pathtodata', 2);
-  js(/UnityLoader\.instantiate\(\s*(["'`])[^"'`]*\1\s*,\s*(["'`])([^"'`]+)\2/g, 'unity', 'UnityLoader.instantiate()', 3);
-  js(/\b(dataUrl|frameworkUrl|codeUrl|loaderUrl|streamingAssetsUrl|symbolsUrl|memoryUrl)\s*[:=]\s*(["'`])([^"'`]+)\2/g, 'unity', 'unity config', 3);
+  js(
+    /UnityLoader\.instantiate\(\s*(["'`])[^"'`]*\1\s*,\s*(["'`])([^"'`]+)\2/g,
+    'unity',
+    'UnityLoader.instantiate()',
+    3,
+  );
+  js(
+    /\b(dataUrl|frameworkUrl|codeUrl|loaderUrl|streamingAssetsUrl|symbolsUrl|memoryUrl)\s*[:=]\s*(["'`])([^"'`]+)\2/g,
+    'unity',
+    'unity config',
+    3,
+  );
   js(/\bfile\s*:\s*(["'`])([^"'`]+\.(?:zip|7z|img|iso))\1/g, 'rom', 'softs file', 2);
-  js(/\b(?:new\s+WebSocket|io|io\.connect)\(\s*(["'`])((?:wss?|https?):\/\/[^"'`]+)\1/g, 'server', 'websocket/server', 2);
+  js(
+    /\b(?:new\s+WebSocket|io|io\.connect)\(\s*(["'`])((?:wss?|https?):\/\/[^"'`]+)\1/g,
+    'server',
+    'websocket/server',
+    2,
+  );
   js(/serviceWorker\.register\(\s*(["'`])([^"'`]+)\1/g, 'script', 'serviceWorker.register()', 2);
 
-  for (const m of scripts.matchAll(/(["'`])((?:https?:)?\/\/[^"'`\s<>]{4,})\1/g)) add(m[2], kindFromUrl(m[2], null), 'js string');
-  for (const m of scripts.matchAll(new RegExp(`(["'\`])([^"'\`\\s<>()]{1,300}\\.(?:${ASSET_EXT}))(\\?[^"'\`\\s]*)?\\1`, 'gi')))
+  for (const m of scripts.matchAll(/(["'`])((?:https?:)?\/\/[^"'`\s<>]{4,})\1/g))
+    add(m[2], kindFromUrl(m[2], null), 'js string');
+  for (const m of scripts.matchAll(
+    new RegExp(`(["'\`])([^"'\`\\s<>()]{1,300}\\.(?:${ASSET_EXT}))(\\?[^"'\`\\s]*)?\\1`, 'gi'),
+  ))
     add(m[2] + (m[3] ?? ''), kindFromUrl(m[2], null), 'js string');
 
   for (const m of html.matchAll(/url\(\s*(["']?)([^"')]+)\1\s*\)/gi)) {
-    if (!m[2].startsWith('data:')) add(m[2], kindFromUrl(m[2], null) === 'other' ? 'image' : kindFromUrl(m[2], null), 'css url()');
+    if (!m[2].startsWith('data:'))
+      add(m[2], kindFromUrl(m[2], null) === 'other' ? 'image' : kindFromUrl(m[2], null), 'css url()');
   }
   return refs;
 }
@@ -175,16 +200,23 @@ export function pinning(url: string): Pinning {
   const isShortSha = (s: string) => /^[0-9a-f]{7,39}$/i.test(s);
   const isExactVer = (s: string) => /^v?\d+\.\d+\.\d+([-+][\w.-]+)?$/.test(s);
   const floatingName = (s: string) => /^(main|master|latest|gh-pages|dev|develop|trunk|HEAD)$/i.test(s);
-  if (h === 'cdn.jsdelivr.net' || h === 'fastly.jsdelivr.net' || h === 'gcore.jsdelivr.net' || h === 'testingcf.jsdelivr.net') {
+  if (
+    h === 'cdn.jsdelivr.net' ||
+    h === 'fastly.jsdelivr.net' ||
+    h === 'gcore.jsdelivr.net' ||
+    h === 'testingcf.jsdelivr.net'
+  ) {
     if (parts[0] === 'gh' && parts.length >= 3) {
       const owner = parts[1];
       const [repo, ref] = parts[2].split('@');
       const path = parts.slice(3).join('/');
       if (!ref) return { provider: 'jsdelivr-gh', owner, repo, ref: null, pinned: false, how: 'none', path };
       if (isSha(ref)) return { provider: 'jsdelivr-gh', owner, repo, ref, pinned: true, how: 'commit', path };
-      if (isShortSha(ref) && !floatingName(ref)) return { provider: 'jsdelivr-gh', owner, repo, ref, pinned: true, how: 'commit', path };
+      if (isShortSha(ref) && !floatingName(ref))
+        return { provider: 'jsdelivr-gh', owner, repo, ref, pinned: true, how: 'commit', path };
       if (isExactVer(ref)) return { provider: 'jsdelivr-gh', owner, repo, ref, pinned: true, how: 'tag', path };
-      if (/^latest$/i.test(ref)) return { provider: 'jsdelivr-gh', owner, repo, ref, pinned: false, how: 'latest', path };
+      if (/^latest$/i.test(ref))
+        return { provider: 'jsdelivr-gh', owner, repo, ref, pinned: false, how: 'latest', path };
       return { provider: 'jsdelivr-gh', owner, repo, ref, pinned: false, how: 'branch', path };
     }
     if (parts[0] === 'npm' && parts.length >= 2) {
@@ -203,10 +235,22 @@ export function pinning(url: string): Pinning {
       const path = rest.join('/');
       if (!ver) return { provider: 'jsdelivr-npm', pkg: name, ref: null, pinned: false, how: 'none', path };
       if (isExactVer(ver)) return { provider: 'jsdelivr-npm', pkg: name, ref: ver, pinned: true, how: 'version', path };
-      return { provider: 'jsdelivr-npm', pkg: name, ref: ver, pinned: false, how: /latest/i.test(ver) ? 'latest' : 'branch', path };
+      return {
+        provider: 'jsdelivr-npm',
+        pkg: name,
+        ref: ver,
+        pinned: false,
+        how: /latest/i.test(ver) ? 'latest' : 'branch',
+        path,
+      };
     }
   }
-  if (h === 'rawcdn.githack.com' || h === 'raw.githack.com' || h === 'cdn.statically.io' || h === 'raw.githubusercontent.com') {
+  if (
+    h === 'rawcdn.githack.com' ||
+    h === 'raw.githack.com' ||
+    h === 'cdn.statically.io' ||
+    h === 'raw.githubusercontent.com'
+  ) {
     const off = h === 'cdn.statically.io' ? 1 : 0;
     const owner = parts[off];
     const repo = parts[off + 1];
@@ -223,11 +267,25 @@ export function pinning(url: string): Pinning {
     if (isExactVer(ref)) return { provider, owner, repo, ref, pinned: true, how: 'tag', path };
     return { provider, owner, repo, ref, pinned: false, how: 'branch', path };
   }
-  if (h.endsWith('.github.io')) return { provider: 'github-pages', owner: h.split('.')[0], ref: null, pinned: false, how: 'none', path: u.pathname };
+  if (h.endsWith('.github.io'))
+    return {
+      provider: 'github-pages',
+      owner: h.split('.')[0],
+      ref: null,
+      pinned: false,
+      how: 'none',
+      path: u.pathname,
+    };
   if (h === 'unpkg.com') {
     const m = u.pathname.match(/^\/((?:@[^/]+\/)?[^/@]+)(?:@([^/]+))?/);
     const ver = m?.[2] ?? null;
-    return { provider: 'unpkg', pkg: m?.[1], ref: ver, pinned: !!ver && isExactVer(ver), how: ver ? (isExactVer(ver) ? 'version' : 'branch') : 'none' };
+    return {
+      provider: 'unpkg',
+      pkg: m?.[1],
+      ref: ver,
+      pinned: !!ver && isExactVer(ver),
+      how: ver ? (isExactVer(ver) ? 'version' : 'branch') : 'none',
+    };
   }
   if (h === 'cdnjs.cloudflare.com') {
     const ver = parts[3] ?? null;
@@ -236,7 +294,8 @@ export function pinning(url: string): Pinning {
   return { provider: h, ref: null, pinned: false, how: 'n/a' };
 }
 
-const GENERIC_TITLES = /^(really cool flash game|game|games|untitled|document|index|play|loading|html5 game|unity webgl player.*|emulatorjs|slider)$/i;
+const GENERIC_TITLES =
+  /^(really cool flash game|game|games|untitled|document|index|play|loading|html5 game|unity webgl player.*|emulatorjs|slider)$/i;
 
 export function metaInfo(html: string) {
   const $ = cheerio.load(html);
@@ -245,8 +304,20 @@ export function metaInfo(html: string) {
   const description = $('meta[name="description"]').attr('content')?.trim() || null;
   const ogDescription = $('meta[property="og:description"]').attr('content')?.trim() || null;
   const h1 = $('h1').first().text().trim() || null;
-  const comments = [...html.matchAll(/<!--([\s\S]*?)-->/g)].map((m) => m[1].trim()).filter(Boolean).slice(0, 5);
-  return { title, titleGeneric: title ? GENERIC_TITLES.test(title) : true, ogTitle, description, ogDescription, h1, headerComment: comments[0] ?? null, comments };
+  const comments = [...html.matchAll(/<!--([\s\S]*?)-->/g)]
+    .map((m) => m[1].trim())
+    .filter(Boolean)
+    .slice(0, 5);
+  return {
+    title,
+    titleGeneric: title ? GENERIC_TITLES.test(title) : true,
+    ogTitle,
+    description,
+    ogDescription,
+    h1,
+    headerComment: comments[0] ?? null,
+    comments,
+  };
 }
 
 function syntaxErrors(scripts: string[]): string[] {
@@ -294,9 +365,18 @@ export function classify(html: string): Classification {
     /UnityLoader\.instantiate|createUnityInstance/.test(js) ||
     scriptSrcs.some((s) => /UnityLoader|UnityProgress|UnityConfig|\.loader\.js|unityFramework/i.test(s)) ||
     /\.unityweb|Unity WebGL Player/i.test(html);
-  const isFlash = !unityHints && (ruffleSrcs.length > 0 || /RufflePlayer/.test(js) || waflash || refs.some((r) => r.kind === 'swf') || /\.swf\b/i.test(html));
+  const isFlash =
+    !unityHints &&
+    (ruffleSrcs.length > 0 ||
+      /RufflePlayer/.test(js) ||
+      waflash ||
+      refs.some((r) => r.kind === 'swf') ||
+      /\.swf\b/i.test(html));
   if (isFlash) {
-    const ruffleVersion = ruffleSrcs.map((s) => s.match(/ruffle@([^/]+)/)?.[1] ?? s.match(/ruffle[-_]?(\d[\w.-]*)/i)?.[1] ?? null).find(Boolean) ?? null;
+    const ruffleVersion =
+      ruffleSrcs
+        .map((s) => s.match(/ruffle@([^/]+)/)?.[1] ?? s.match(/ruffle[-_]?(\d[\w.-]*)/i)?.[1] ?? null)
+        .find(Boolean) ?? null;
     const official = ruffleSrcs.every((s) => /@ruffle-rs\/ruffle|unpkg\.com\/@ruffle-rs|ruffle\.rs\//i.test(s));
     const dollar1 = /\.load\(\s*["']\$1["']\s*\)/.test(js);
     const directLoad = [...js.matchAll(/\.load\(\s*["']([^"'$][^"']*\.swf[^"']*)["']\s*\)/g)].map((m) => m[1]);
@@ -327,7 +407,10 @@ export function classify(html: string): Classification {
       const scriptBroken = (common.syntaxErrors as string[]).length > 0;
       const missingBoxes = !ids.has('box-top') || !ids.has('box-bottom');
       variant = scriptBroken || missingBoxes ? 'flash-dollar1-inert' : 'flash-dollar1-active';
-      Object.assign(details, { dollar1Static: scriptBroken ? 'syntax-error' : missingBoxes ? 'missing-boxes' : 'script-parses-and-boxes-exist', needsRuntimeCheck: true });
+      Object.assign(details, {
+        dollar1Static: scriptBroken ? 'syntax-error' : missingBoxes ? 'missing-boxes' : 'script-parses-and-boxes-exist',
+        needsRuntimeCheck: true,
+      });
     } else if (directLoad.length) variant = 'flash-direct-load';
     else if (!usesRufflePlayer && hasEmbed) variant = 'flash-bare-embed';
     return { kind: 'flash', variant, details };
@@ -353,11 +436,23 @@ export function classify(html: string): Classification {
     };
   }
   if (/new\s+Emulator\s*\(/.test(js) || /DosBoxLoader/.test(js) || /js-dos|Dos\(\s*document/i.test(html)) {
-    const softs = [...js.matchAll(/(\w+)\s*:\s*\{\s*file\s*:\s*(["'])([^"']+)\2\s*,\s*cmd\s*:\s*(["'])([^"']+)\4/g)].map((m) => ({ name: m[1], file: m[3], cmd: m[5] }));
+    const softs = [
+      ...js.matchAll(/(\w+)\s*:\s*\{\s*file\s*:\s*(["'])([^"']+)\2\s*,\s*cmd\s*:\s*(["'])([^"']+)\4/g),
+    ].map((m) => ({ name: m[1], file: m[3], cmd: m[5] }));
     return {
       kind: 'emulated',
-      variant: /DosBoxLoader/.test(js) ? 'emulated-emularity-dosbox' : /js-dos/i.test(html) ? 'emulated-jsdos' : 'emulated-emularity',
-      details: { ...common, emulator: /DosBoxLoader/.test(js) ? 'Emularity/em-DOSBox' : 'other', softs, pc98: /dosbox-x/i.test(js), jquery: scriptSrcs.filter((s) => /jquery/i.test(s)) },
+      variant: /DosBoxLoader/.test(js)
+        ? 'emulated-emularity-dosbox'
+        : /js-dos/i.test(html)
+          ? 'emulated-jsdos'
+          : 'emulated-emularity',
+      details: {
+        ...common,
+        emulator: /DosBoxLoader/.test(js) ? 'Emularity/em-DOSBox' : 'other',
+        softs,
+        pc98: /dosbox-x/i.test(js),
+        jquery: scriptSrcs.filter((s) => /jquery/i.test(s)),
+      },
     };
   }
   if (unityHints) {
@@ -372,7 +467,8 @@ export function classify(html: string): Classification {
         manifest: refs.filter((r) => r.kind === 'unity').map((r) => r.url ?? r.raw),
         progressJs: scriptSrcs.filter((s) => /UnityProgress/i.test(s)),
         staleCanvas: /<canvas\b/i.test(html) && /gameContainer|unity-container/i.test(html),
-        instantiateBeforeContainer: legacy && html.search(/UnityLoader\.instantiate/) < html.search(/id=["'](gameContainer|unity-container)/),
+        instantiateBeforeContainer:
+          legacy && html.search(/UnityLoader\.instantiate/) < html.search(/id=["'](gameContainer|unity-container)/),
         splitParts,
       },
     };
@@ -382,7 +478,12 @@ export function classify(html: string): Classification {
     return {
       kind: 'port',
       variant: pico8 ? 'port-pico8' : 'port-emscripten',
-      details: { ...common, h1: metaInfo(html).h1, idbfs: /IDBFS|EM_FS_|indexedDB/.test(html), partsDownload: /\.part\d|fileParts/i.test(js) },
+      details: {
+        ...common,
+        h1: metaInfo(html).h1,
+        idbfs: /IDBFS|EM_FS_|indexedDB/.test(html),
+        partsDownload: /\.part\d|fileParts/i.test(js),
+      },
     };
   }
   const fetchInject = /fetch\(/.test(js) && /documentElement\.innerHTML|document\.write/.test(js);
@@ -391,7 +492,11 @@ export function classify(html: string): Classification {
     return {
       kind: 'loader',
       variant: splitParts ? 'loader-split-parts' : 'loader-fetch-inject',
-      details: { ...common, fetched: refs.filter((r) => r.kind === 'fetch').map((r) => r.url ?? r.raw), cacheBuster: /Date\.now\(\)/.test(js) },
+      details: {
+        ...common,
+        fetched: refs.filter((r) => r.kind === 'fetch').map((r) => r.url ?? r.raw),
+        cacheBuster: /Date\.now\(\)/.test(js),
+      },
     };
   }
   if (/class=["']codepen["']/i.test(html) || /cpwebassets\.codepen\.io/.test(html)) {
@@ -400,53 +505,105 @@ export function classify(html: string): Classification {
     return {
       kind: 'html5',
       variant: 'codepen-snippet',
-      details: { ...common, user: p.attr('data-user') ?? null, slugHash: p.attr('data-slug-hash') ?? null, height: p.attr('data-height') ?? null, defaultTab: p.attr('data-default-tab') ?? null },
+      details: {
+        ...common,
+        user: p.attr('data-user') ?? null,
+        slugHash: p.attr('data-slug-hash') ?? null,
+        height: p.attr('data-height') ?? null,
+        defaultTab: p.attr('data-default-tab') ?? null,
+      },
     };
   }
-  const engine =
-    /c3runtime|supportcheck\.js|offlineclient\.js|made with construct/i.test(html)
-      ? 'construct'
-      : /phaser/i.test(scriptSrcs.join(' '))
-        ? 'phaser'
-        : /pixi(\.min)?\.js/i.test(scriptSrcs.join(' '))
-          ? 'pixi'
-          : /\.pck\b|godot/i.test(html)
-            ? 'godot'
-            : /GameMaker|gml_|html5game\//i.test(html)
-              ? 'gamemaker'
-              : /createjs/i.test(html)
-                ? 'createjs'
-                : /cocos2d|CCBoot/i.test(html)
-                  ? 'cocos'
-                  : /playcanvas/i.test(html)
-                    ? 'playcanvas'
-                    : null;
+  const engine = /c3runtime|supportcheck\.js|offlineclient\.js|made with construct/i.test(html)
+    ? 'construct'
+    : /phaser/i.test(scriptSrcs.join(' '))
+      ? 'phaser'
+      : /pixi(\.min)?\.js/i.test(scriptSrcs.join(' '))
+        ? 'pixi'
+        : /\.pck\b|godot/i.test(html)
+          ? 'godot'
+          : /GameMaker|gml_|html5game\//i.test(html)
+            ? 'gamemaker'
+            : /createjs/i.test(html)
+              ? 'createjs'
+              : /cocos2d|CCBoot/i.test(html)
+                ? 'cocos'
+                : /playcanvas/i.test(html)
+                  ? 'playcanvas'
+                  : null;
   const hasCode = scriptSrcs.length > 0 || inl.some((s) => s.trim().length > 20) || /<canvas|<iframe/i.test(html);
   if (!hasCode) return { kind: 'unknown', variant: 'unknown', details: { ...common } };
-  const variant = engine === 'construct'
-    ? 'html5-construct'
-    : base
-      ? 'html5-base-tag'
-      : common.gadgetModule || common.imaLeftovers || common.gadgetCalls
-        ? 'html5-snapshot'
-        : 'html5-plain';
+  const variant =
+    engine === 'construct'
+      ? 'html5-construct'
+      : base
+        ? 'html5-base-tag'
+        : common.gadgetModule || common.imaLeftovers || common.gadgetCalls
+          ? 'html5-snapshot'
+          : 'html5-plain';
   return { kind: 'html5', variant, details: { ...common, engine } };
 }
 
-export const KNOWN_LIBS = /(^|\/)(jquery|es6-promise|browserfs|phaser|pixi|three|howler|createjs|easeljs|soundjs|preloadjs|tweenjs|lodash|underscore|box2d|matter|p5|socket\.io|localforage|pako|jszip|fflate|hammer|modernizr|require|system|stats|dat\.gui|zepto|bootstrap|popper|gsap|tween|seedrandom|crypto-js|fontfaceobserver)[\w.-]*\.js/i;
+export const KNOWN_LIBS =
+  /(^|\/)(jquery|es6-promise|browserfs|phaser|pixi|three|howler|createjs|easeljs|soundjs|preloadjs|tweenjs|lodash|underscore|box2d|matter|p5|socket\.io|localforage|pako|jszip|fflate|hammer|modernizr|require|system|stats|dat\.gui|zepto|bootstrap|popper|gsap|tween|seedrandom|crypto-js|fontfaceobserver)[\w.-]*\.js/i;
 
 export const EXTRA_PATTERNS: { re: RegExp; label: string; recommendation: string }[] = [
-  { re: /connect\.facebook\.net|fbevents/i, label: 'Facebook Pixel (tracker)', recommendation: 'recommended: remove (tracker)' },
-  { re: /platform\.twitter\.com\/widgets\.js/i, label: 'Twitter/X widgets script (third-party embed/tracking)', recommendation: 'recommended: remove (not needed by the game)' },
-  { re: /eruda/i, label: 'Eruda in-page developer console', recommendation: 'recommended: remove (debug tool, not the game)' },
-  { re: /cookieconsent/i, label: 'Cookie-consent banner from the original host site', recommendation: 'recommended: remove (not the game)' },
-  { re: /cdn-cgi\/challenge-platform/i, label: 'Cloudflare bot-challenge script captured in a page snapshot (resolves to a dead jsDelivr path)', recommendation: 'recommended: remove (snapshot leftover)' },
-  { re: /apis\.google\.com\/js\/(client:)?platform\.js/i, label: 'Google platform/sign-in script (snapshot leftover)', recommendation: 'recommended: remove (snapshot leftover)' },
-  { re: /sdk\.crazygames\.com/i, label: 'CrazyGames SDK (ads/analytics SDK of the original portal)', recommendation: 'review: the game may call this API; removal could break it' },
-  { re: /\/st39\/sdk@[^/]+\/ga\.js/i, label: 'st39/sdk ga.js: Google Analytics loader (UA-74658229-1) that sends a pageview with the referrer', recommendation: 'recommended: remove (tracker)' },
-  { re: /\/st39\/sdk@[^/]+\/api\.js/i, label: 'st39/sdk api.js ("SM 0.1"): injects a floating promo button that links to another games site (sites.google.com/view/classroom6x)', recommendation: 'recommended: remove (promo for another site; not the game)' },
-  { re: /\/st39\/sdk@[^/]+\/(sdk|sdkjs)\.js/i, label: 'st39/sdk sdk.js: GameMonetize ad SDK (loads DoubleClick / Google IMA video ads)', recommendation: 'review: ads (site rule: no ads), but the game may call the SDK API; removal may need a small stub' },
-  { re: /modloader/i, label: 'OvO mod loader from Arjun99ab/ovo@main (floating): adds a mod menu and loads third-party mod code', recommendation: 'review (third-party mod code that can change at any time; not needed to play)' },
+  {
+    re: /connect\.facebook\.net|fbevents/i,
+    label: 'Facebook Pixel (tracker)',
+    recommendation: 'recommended: remove (tracker)',
+  },
+  {
+    re: /platform\.twitter\.com\/widgets\.js/i,
+    label: 'Twitter/X widgets script (third-party embed/tracking)',
+    recommendation: 'recommended: remove (not needed by the game)',
+  },
+  {
+    re: /eruda/i,
+    label: 'Eruda in-page developer console',
+    recommendation: 'recommended: remove (debug tool, not the game)',
+  },
+  {
+    re: /cookieconsent/i,
+    label: 'Cookie-consent banner from the original host site',
+    recommendation: 'recommended: remove (not the game)',
+  },
+  {
+    re: /cdn-cgi\/challenge-platform/i,
+    label: 'Cloudflare bot-challenge script captured in a page snapshot (resolves to a dead jsDelivr path)',
+    recommendation: 'recommended: remove (snapshot leftover)',
+  },
+  {
+    re: /apis\.google\.com\/js\/(client:)?platform\.js/i,
+    label: 'Google platform/sign-in script (snapshot leftover)',
+    recommendation: 'recommended: remove (snapshot leftover)',
+  },
+  {
+    re: /sdk\.crazygames\.com/i,
+    label: 'CrazyGames SDK (ads/analytics SDK of the original portal)',
+    recommendation: 'review: the game may call this API; removal could break it',
+  },
+  {
+    re: /\/st39\/sdk@[^/]+\/ga\.js/i,
+    label: 'st39/sdk ga.js: Google Analytics loader (UA-74658229-1) that sends a pageview with the referrer',
+    recommendation: 'recommended: remove (tracker)',
+  },
+  {
+    re: /\/st39\/sdk@[^/]+\/api\.js/i,
+    label:
+      'st39/sdk api.js ("SM 0.1"): injects a floating promo button that links to another games site (sites.google.com/view/classroom6x)',
+    recommendation: 'recommended: remove (promo for another site; not the game)',
+  },
+  {
+    re: /\/st39\/sdk@[^/]+\/(sdk|sdkjs)\.js/i,
+    label: 'st39/sdk sdk.js: GameMonetize ad SDK (loads DoubleClick / Google IMA video ads)',
+    recommendation: 'review: ads (site rule: no ads), but the game may call the SDK API; removal may need a small stub',
+  },
+  {
+    re: /modloader/i,
+    label: 'OvO mod loader from Arjun99ab/ovo@main (floating): adds a mod menu and loads third-party mod code',
+    recommendation: 'review (third-party mod code that can change at any time; not needed to play)',
+  },
 ];
 
 export const TRACKERS: { re: RegExp; label: string }[] = [
@@ -459,27 +616,52 @@ export const TRACKERS: { re: RegExp; label: string }[] = [
   { re: /\/\/www\.google\.com\/jsapi/i, label: 'Google jsapi loader (covered by normalize transform 5)' },
 ];
 
-export type StorageUse = { type: 'localStorage' | 'sessionStorage' | 'indexedDB' | 'emscripten-fs' | 'localforage' | 'cookie' | 'service-worker' | 'cache-storage'; name: string; where: string; note?: string };
+export type StorageUse = {
+  type:
+    | 'localStorage'
+    | 'sessionStorage'
+    | 'indexedDB'
+    | 'emscripten-fs'
+    | 'localforage'
+    | 'cookie'
+    | 'service-worker'
+    | 'cache-storage';
+  name: string;
+  where: string;
+  note?: string;
+};
 
 export function storageUses(code: string, where: string): StorageUse[] {
   const out: StorageUse[] = [];
   const add = (type: StorageUse['type'], name: string, note?: string) => {
     if (!name || name.length > 200) return;
-    if (!out.some((o) => o.type === type && o.name === name)) out.push({ type, name, where, ...(note ? { note } : {}) });
+    if (!out.some((o) => o.type === type && o.name === name))
+      out.push({ type, name, where, ...(note ? { note } : {}) });
   };
   for (const st of ['localStorage', 'sessionStorage'] as const) {
-    for (const m of code.matchAll(new RegExp(`${st}\\s*\\.\\s*(?:setItem|getItem|removeItem)\\(\\s*(["'\`])([^"'\`]+)\\1`, 'g'))) add(st, m[2]);
+    for (const m of code.matchAll(
+      new RegExp(`${st}\\s*\\.\\s*(?:setItem|getItem|removeItem)\\(\\s*(["'\`])([^"'\`]+)\\1`, 'g'),
+    ))
+      add(st, m[2]);
     for (const m of code.matchAll(new RegExp(`${st}\\s*\\[\\s*(["'\`])([^"'\`]+)\\1\\s*\\]`, 'g'))) add(st, m[2]);
     for (const m of code.matchAll(new RegExp(`${st}\\s*\\.\\s*([A-Za-z_$][\\w$]*)`, 'g'))) {
       if (!/^(setItem|getItem|removeItem|clear|key|length|hasOwnProperty|toString)$/.test(m[1])) add(st, m[1]);
     }
-    for (const m of code.matchAll(new RegExp(`${st}\\s*\\.\\s*(?:setItem|getItem|removeItem)\\(\\s*([A-Za-z_$][\\w$.]*)\\s*[,)]`, 'g'))) add(st, `<dynamic:${m[1]}>`, 'key computed at runtime');
+    for (const m of code.matchAll(
+      new RegExp(`${st}\\s*\\.\\s*(?:setItem|getItem|removeItem)\\(\\s*([A-Za-z_$][\\w$.]*)\\s*[,)]`, 'g'),
+    ))
+      add(st, `<dynamic:${m[1]}>`, 'key computed at runtime');
   }
   for (const m of code.matchAll(/indexedDB\s*\.\s*open\(\s*(["'`])([^"'`]+)\1/g)) add('indexedDB', m[2]);
-  for (const m of code.matchAll(/indexedDB\s*\.\s*open\(\s*([A-Za-z_$][\w$.]*)/g)) add('indexedDB', `<dynamic:${m[1]}>`, 'name computed at runtime');
-  for (const m of code.matchAll(/FS\.mount\(\s*IDBFS\s*,\s*\{[^}]*\}\s*,\s*(["'`])([^"'`]+)\1/g)) add('emscripten-fs', m[2]);
+  for (const m of code.matchAll(/indexedDB\s*\.\s*open\(\s*([A-Za-z_$][\w$.]*)/g))
+    add('indexedDB', `<dynamic:${m[1]}>`, 'name computed at runtime');
+  for (const m of code.matchAll(/FS\.mount\(\s*IDBFS\s*,\s*\{[^}]*\}\s*,\s*(["'`])([^"'`]+)\1/g))
+    add('emscripten-fs', m[2]);
   for (const m of code.matchAll(/(EM_FS_[\w/]*)/g)) add('emscripten-fs', m[1]);
-  for (const m of code.matchAll(/localforage\s*\.\s*(?:config|createInstance)\(\s*\{[^}]*name\s*:\s*(["'`])([^"'`]+)\1/g)) add('localforage', m[2]);
+  for (const m of code.matchAll(
+    /localforage\s*\.\s*(?:config|createInstance)\(\s*\{[^}]*name\s*:\s*(["'`])([^"'`]+)\1/g,
+  ))
+    add('localforage', m[2]);
   for (const m of code.matchAll(/serviceWorker\s*\.\s*register\(\s*(["'`])([^"'`]+)\1/g)) add('service-worker', m[2]);
   for (const m of code.matchAll(/caches\s*\.\s*open\(\s*(["'`])([^"'`]+)\1/g)) add('cache-storage', m[2]);
   for (const m of code.matchAll(/document\.cookie\s*=\s*(["'`])([^=;"'`]+)=/g)) add('cookie', m[2]);
@@ -514,13 +696,15 @@ export function signalTokens(html: string): { source: string; value: string; wei
     const u = r.url ?? r.raw;
     if (r.kind === 'swf') add('swf', fileBase(u), 1);
     if (r.kind === 'rom') add('rom', fileBase(u), 1);
-    if (r.kind === 'unity') add('unity', fileBase(u).replace(/\.(json|data|framework|wasm|loader|js|br|gz|unityweb)+$/gi, ''), 0.9);
+    if (r.kind === 'unity')
+      add('unity', fileBase(u).replace(/\.(json|data|framework|wasm|loader|js|br|gz|unityweb)+$/gi, ''), 0.9);
     if (r.kind === 'fetch') add('fetch', u.split('?')[0], 0.9);
     if (r.kind === 'base') add('base', u, 0.9);
     if (r.kind === 'iframe' && !r.relative) add('iframe', u, 0.9);
     if ((r.kind === 'script' || r.kind === 'data' || r.kind === 'image' || r.kind === 'stylesheet') && !r.relative) {
       const p = pinning(u);
-      if (p.repo && !/ruffle|emulatorjs|^emu$/i.test(p.repo)) add('repo-path', [p.owner, p.repo, ...(p.path ?? '').split('/').slice(0, -1)].filter(Boolean).join('/'), 0.6);
+      if (p.repo && !/ruffle|emulatorjs|^emu$/i.test(p.repo))
+        add('repo-path', [p.owner, p.repo, ...(p.path ?? '').split('/').slice(0, -1)].filter(Boolean).join('/'), 0.6);
     }
   }
   add('og:title', meta.ogTitle, 0.9);
@@ -537,7 +721,12 @@ export function assetUrlSet(html: string): Set<string> {
     if (!r.url || !/^https?:\/\/[^/]+\.[^/]+\//i.test(r.url)) continue;
     if (/^https?:\/\/(www\.)?(w3\.org|schema\.org|example\.com|xmlns\.com|purl\.org)\//i.test(r.url)) continue;
     const u = r.url;
-    if (/ruffle|emulatorjs|jsapi|googletagmanager|google-analytics|cloudflareinsights|cpwebassets\.codepen|jquery/i.test(u)) continue;
+    if (
+      /ruffle|emulatorjs|jsapi|googletagmanager|google-analytics|cloudflareinsights|cpwebassets\.codepen|jquery/i.test(
+        u,
+      )
+    )
+      continue;
     if (/^(data|blob|about|javascript):/i.test(u)) continue;
     set.add(u.split('#')[0]);
   }

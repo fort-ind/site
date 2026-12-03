@@ -11,9 +11,11 @@ export const RAW_PAGES = path.join(RAW, 'pages');
 export const PARSED = path.join(SCRAPE, 'parsed');
 export const CACHE = path.join(SCRAPE, 'cache');
 const ARCHIVE_PATH_FILE = path.join(SCRAPE, 'archive-path.txt');
-export const ARCHIVE_DIR = process.env.FORTIND_ARCHIVE ?? (existsSync(ARCHIVE_PATH_FILE) ? readFileSync(ARCHIVE_PATH_FILE, 'utf8').trim() : '');
+export const ARCHIVE_DIR =
+  process.env.FORTIND_ARCHIVE ?? (existsSync(ARCHIVE_PATH_FILE) ? readFileSync(ARCHIVE_PATH_FILE, 'utf8').trim() : '');
 export function requireArchiveDir() {
-  if (!ARCHIVE_DIR) throw new Error('Set the game archive folder: FORTIND_ARCHIVE env var, or put the path in scrape/archive-path.txt');
+  if (!ARCHIVE_DIR)
+    throw new Error('Set the game archive folder: FORTIND_ARCHIVE env var, or put the path in scrape/archive-path.txt');
   return ARCHIVE_DIR;
 }
 
@@ -84,7 +86,10 @@ export function normPath(p: string): string {
 
 export function pathKey(p: string): string {
   if (p === '/') return '_root';
-  return p.replace(/^\//, '').replace(/\//g, '__').replace(/[<>:"|?*]/g, '_');
+  return p
+    .replace(/^\//, '')
+    .replace(/\//g, '__')
+    .replace(/[<>:"|?*]/g, '_');
 }
 
 export function pageDir(p: string) {
@@ -116,9 +121,7 @@ export async function readSitemapPaths(): Promise<{ paths: string[]; sources: Re
         .map((l) => l.trim())
         .filter((l) => l && !l.startsWith('#'));
     }
-    const paths = entries
-      .map((e) => (e.startsWith('/') ? normPath(e) : sitePath(e)))
-      .filter((p): p is string => !!p);
+    const paths = entries.map((e) => (e.startsWith('/') ? normPath(e) : sitePath(e))).filter((p): p is string => !!p);
     sources[path.relative(ROOT, file).replace(/\\/g, '/')] = paths;
     paths.forEach((p) => all.add(p));
   }

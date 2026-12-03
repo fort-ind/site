@@ -30,13 +30,19 @@ function checkOrigins(entries: { slug: string; src: string; file: string }[]) {
   const domain = new URL(site.playUrl).hostname.replace(/^play\./, '');
   const keys = Object.keys((ownOrigins as { games: Record<string, unknown> }).games);
   for (const key of keys) {
-    const entry = entries.find((e) => e.slug === key) ?? fail(`workers/game-origin/games.json lists "${key}", but no game or emulator has that slug`);
+    const entry =
+      entries.find((e) => e.slug === key) ??
+      fail(`workers/game-origin/games.json lists "${key}", but no game or emulator has that slug`);
     const origin = new URL(entry.src).origin;
-    if (origin !== `https://play-${key}.${domain}`) fail(`${entry.file}: "${key}" is served on its own origin, so embed.src must start with https://play-${key}.${domain}/ (found ${entry.src})`);
+    if (origin !== `https://play-${key}.${domain}`)
+      fail(
+        `${entry.file}: "${key}" is served on its own origin, so embed.src must start with https://play-${key}.${domain}/ (found ${entry.src})`,
+      );
   }
   for (const e of entries) {
     const host = new URL(e.src).hostname;
-    if (host.startsWith('play-') && host.endsWith(`.${domain}`) && !keys.includes(e.slug)) fail(`${e.file}: embed.src uses ${host}, but "${e.slug}" is not in workers/game-origin/games.json`);
+    if (host.startsWith('play-') && host.endsWith(`.${domain}`) && !keys.includes(e.slug))
+      fail(`${e.file}: embed.src uses ${host}, but "${e.slug}" is not in workers/game-origin/games.json`);
   }
 }
 
@@ -47,13 +53,24 @@ async function build(): Promise<Route[]> {
   const emulators = await getCollection('emulators');
   checkOrigins([
     ...games.map((g) => ({ slug: g.data.slug ?? g.id, src: g.data.embed.src, file: `src/content/games/${g.id}.json` })),
-    ...emulators.map((e) => ({ slug: e.data.slug ?? e.id, src: e.data.embed.src, file: `src/content/emulators/${e.id}.json` })),
+    ...emulators.map((e) => ({
+      slug: e.data.slug ?? e.id,
+      src: e.data.embed.src,
+      file: `src/content/emulators/${e.id}.json`,
+    })),
   ]);
 
   const routes: Route[] = [];
   for (const page of builtPages()) {
     if (page.path === '/' || page.path === '/404') continue;
-    if (page.kind === 'full-embed') routes.push({ path: page.path, kind: 'embed', title: page.title ?? '', embed: page.embed!, footer: page.footer ?? false });
+    if (page.kind === 'full-embed')
+      routes.push({
+        path: page.path,
+        kind: 'embed',
+        title: page.title ?? '',
+        embed: page.embed!,
+        footer: page.footer ?? false,
+      });
     else routes.push({ path: page.path, kind: 'content', page });
   }
   for (const { data, id } of [...games, ...emulators]) {
@@ -64,13 +81,22 @@ async function build(): Promise<Route[]> {
   for (const group of navGroups((navJson as { items: NavItem[] }).items)) {
     const inCategory = games.filter((g) => g.data.category === group.category && g.data.path);
     const folders = [...new Set(inCategory.map((g) => g.data.path!.split('/').slice(0, 3).join('/')))];
-    if (folders.length !== 1) fail(`category "${group.category}" has games in ${folders.length ? folders.join(', ') : 'no folder'}; expected one /games/<folder>`);
+    if (folders.length !== 1)
+      fail(
+        `category "${group.category}" has games in ${folders.length ? folders.join(', ') : 'no folder'}; expected one /games/<folder>`,
+      );
     const listed = inCategory.filter((g) => !g.data.hidden);
     routes.push({
       path: folders[0],
       kind: 'category',
       title: group.label,
-      games: nest(listed.map((g) => ({ label: g.data.title, path: g.data.path!, order: g.data.order ?? Number.MAX_SAFE_INTEGER }))),
+      games: nest(
+        listed.map((g) => ({
+          label: g.data.title,
+          path: g.data.path!,
+          order: g.data.order ?? Number.MAX_SAFE_INTEGER,
+        })),
+      ),
     });
   }
 

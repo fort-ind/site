@@ -19,26 +19,31 @@ const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'use YYYY-MM-DD');
 
 const games = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/games' }),
-  schema: z.strictObject({
-    title: z.string().min(1),
-    category: z.enum(['html', 'codepen', 'flash', 'retro', 'minecraft', 'doodles']),
-    subcategory: slug.optional(),
-    slug: slug.optional(),
-    path: z.string().startsWith('/').optional(),
-    thumbnail: z.string().optional(),
-    description: z.string().optional(),
-    embed,
-    added: date.optional(),
-    featured: z.boolean().optional(),
-    popular: z.number().int().positive().optional(),
-    popularLabel: z.string().min(1).optional(),
-    order: z.number().int().nonnegative().optional(),
-    hidden: z.boolean().optional(),
-    footer: z.boolean().optional(),
-    kind: kind.optional(),
-    raw: z.boolean().optional(),
-    style: style.optional(),
-  }).refine((g) => !g.popularLabel || g.popular !== undefined, { message: '"popularLabel" needs "popular"', path: ['popularLabel'] }),
+  schema: z
+    .strictObject({
+      title: z.string().min(1),
+      category: z.enum(['html', 'codepen', 'flash', 'retro', 'minecraft', 'doodles']),
+      subcategory: slug.optional(),
+      slug: slug.optional(),
+      path: z.string().startsWith('/').optional(),
+      thumbnail: z.string().optional(),
+      description: z.string().optional(),
+      embed,
+      added: date.optional(),
+      featured: z.boolean().optional(),
+      popular: z.number().int().positive().optional(),
+      popularLabel: z.string().min(1).optional(),
+      order: z.number().int().nonnegative().optional(),
+      hidden: z.boolean().optional(),
+      footer: z.boolean().optional(),
+      kind: kind.optional(),
+      raw: z.boolean().optional(),
+      style: style.optional(),
+    })
+    .refine((g) => !g.popularLabel || g.popular !== undefined, {
+      message: '"popularLabel" needs "popular"',
+      path: ['popularLabel'],
+    }),
 });
 
 const emulators = defineCollection({

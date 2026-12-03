@@ -8,6 +8,8 @@
     "build": "astro build && pagefind --site dist",
     "preview": "wrangler dev",
     "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "astro": "astro",
     "scrape": "tsx scripts/scrape/run-all.ts",
     "scrape:crawl": "tsx scripts/scrape/crawl.ts",

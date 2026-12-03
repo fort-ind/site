@@ -17,8 +17,18 @@ const { theme, variant } = Astro.params;
 const game = (await getCollection('games', ({ data }) => data.slug === PREVIEW_GAME))[0];
 if (!game) throw new Error(`theme preview: no game with slug "${PREVIEW_GAME}"`);
 ---
+
 {variant === 'home' && <ContentPage page={pageRecord('/homemenu')} theme={theme} noindex />}
-{variant === 'game' && <EmbedPage title={game.data.title} path={game.data.path!} embed={game.data.embed} footer={game.data.footer ?? false} theme={theme} noindex />}
+{variant === 'game' && (
+  <EmbedPage
+    title={game.data.title}
+    path={game.data.path!}
+    embed={game.data.embed}
+    footer={game.data.footer ?? false}
+    theme={theme}
+    noindex
+  />
+)}
 {variant === 'demo' && (
   <BaseLayout title={`theme preview (${theme})`} theme={theme} path="/homemenu" header noindex>
     <ThemeDemo theme={theme} />

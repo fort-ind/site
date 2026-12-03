@@ -12,6 +12,16 @@ interface Props {
 const { page, theme, noindex } = Astro.props;
 const sections = page.sections ?? [];
 ---
-<BaseLayout title={page.title} path={page.path} header={!!sections[0]?.header} footer={page.footer ?? true} theme={theme} noindex={noindex}>
-  {sections.map((s) => <Section section={s} pageTitle={page.title ?? ''} />)}
+
+<BaseLayout
+  title={page.title}
+  path={page.path}
+  header={!!sections[0]?.header}
+  footer={page.footer ?? true}
+  theme={theme}
+  noindex={noindex}
+>
+  {sections.map((s) => (
+    <Section section={s} pageTitle={page.title ?? ''} />
+  ))}
 </BaseLayout>

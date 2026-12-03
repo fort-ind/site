@@ -29,7 +29,13 @@ async function main() {
   }
   await writeJson(path.join(SCRAPE, 'game-variants.json'), {
     generatedAt: new Date().toISOString(),
-    counts: { total: cands.length, archive: cands.filter((c) => c.source === 'archive').length, embed: cands.filter((c) => c.source === 'embed').length, byKind, byVariant },
+    counts: {
+      total: cands.length,
+      archive: cands.filter((c) => c.source === 'archive').length,
+      embed: cands.filter((c) => c.source === 'embed').length,
+      byKind,
+      byVariant,
+    },
     files,
   });
   log(`classified ${cands.length} files`, byKind, byVariant);

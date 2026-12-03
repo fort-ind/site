@@ -18,10 +18,13 @@ const sections = [
   { cls: 'style-image-light', label: 'Light image section' },
 ];
 ---
+
 {header && (
   <div class="header-image style-image" style={`--overlay-opacity:${opacity}`}>
     <h2>header image</h2>
-    <p>overlay {t.headerOverlay} at {opacity}</p>
+    <p>
+      overlay {t.headerOverlay} at {opacity}
+    </p>
   </div>
 )}
 
@@ -31,7 +34,9 @@ const sections = [
     <h1>Title</h1>
     <h2>Heading</h2>
     <h3>Subheading</h3>
-    <p>Normal text with <a href="#">a link</a></p>
+    <p>
+      Normal text with <a href="#">a link</a>
+    </p>
     <p class="small">Small text</p>
     <hr />
     <div class="buttons">
@@ -39,7 +44,11 @@ const sections = [
       <button class="border">Outlined</button>
       <button class="transparent">Text</button>
     </div>
-    <div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+    <div class="dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
   </section>
 ))}
 
@@ -55,7 +64,7 @@ const sections = [
     background-position: center;
   }
   .header-image::before {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     z-index: -1;

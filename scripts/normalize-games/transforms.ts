@@ -57,7 +57,8 @@ export const BLOCKED_JSDELIVR_USERS = ['AndreajnRcm4', 'fr6ks8ab', 'genizy', 'gn
 
 export type GhRef = { user: string; repo: string; ref: string; prefix: string };
 
-const GH_REF = /(?:https?:)?\/\/cdn\.jsdelivr\.net\/gh\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+?)(?:@([A-Za-z0-9_.\-]+))?(?=\/|["'\s)\\]|$)/g;
+const GH_REF =
+  /(?:https?:)?\/\/cdn\.jsdelivr\.net\/gh\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+?)(?:@([A-Za-z0-9_.\-]+))?(?=\/|["'\s)\\]|$)/g;
 
 export function blockedGhRefs(text: string): GhRef[] {
   const seen = new Map<string, GhRef>();
@@ -73,7 +74,11 @@ export function mirrorBase(playUrl: string, user: string, repo: string, commit: 
   return `${playUrl}/_mirror/gh/${user}/${repo}@${commit}`;
 }
 
-export function rewriteForMirror(text: string, playUrl: string, pins: Record<string, string>): { text: string; rewrites: number } {
+export function rewriteForMirror(
+  text: string,
+  playUrl: string,
+  pins: Record<string, string>,
+): { text: string; rewrites: number } {
   let rewrites = 0;
   const out = text.replace(GH_REF, (whole, user: string, repo: string, ref: string | undefined) => {
     const commit = pins[`${user}/${repo}@${ref ?? ''}`];
@@ -95,7 +100,11 @@ export function snapshotRuleRe(rule: SnapshotRule) {
   return new RegExp(`(?:https?:)?//${escapeRe(rest)}(?=[/"'\\s)\\\\]|$)`, 'g');
 }
 
-export function rewriteSnapshots(text: string, playUrl: string, rules: SnapshotRule[]): { text: string; rewrites: number } {
+export function rewriteSnapshots(
+  text: string,
+  playUrl: string,
+  rules: SnapshotRule[],
+): { text: string; rewrites: number } {
   let rewrites = 0;
   let out = text;
   for (const rule of rules) {

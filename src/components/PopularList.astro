@@ -1,14 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
 
-const games = (await getCollection('games', ({ data }) => data.popular !== undefined && !data.hidden && !!data.path)).sort(
-  (a, b) => a.data.popular! - b.data.popular! || a.data.title.localeCompare(b.data.title),
-);
+const games = (
+  await getCollection('games', ({ data }) => data.popular !== undefined && !data.hidden && !!data.path)
+).sort((a, b) => a.data.popular! - b.data.popular! || a.data.title.localeCompare(b.data.title));
 ---
+
 <div class="gs-block gs-text">
   <div class="gs-textbox gs-popular">
     {games.map(({ data }) => (
-      <p><a href={data.path}>{data.popularLabel ?? data.title}</a></p>
+      <p>
+        <a href={data.path}>{data.popularLabel ?? data.title}</a>
+      </p>
     ))}
   </div>
 </div>

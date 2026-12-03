@@ -10,16 +10,36 @@ export async function newGameContext(browser: Browser, initScript = ''): Promise
   return ctx;
 }
 
-export type HarnessResult = { ok: boolean; error: string | null; clicked: number; colors: number | null; dominant: number | null; blank: boolean | null; frameText: string; screenshot: string };
+export type HarnessResult = {
+  ok: boolean;
+  error: string | null;
+  clicked: number;
+  colors: number | null;
+  dominant: number | null;
+  blank: boolean | null;
+  frameText: string;
+  screenshot: string;
+};
 
 export async function renderInHarness(
   ctx: BrowserContext,
-  opts: { siteUrl: string; gameUrl: string; shot: string; longWait?: boolean; onPage?: (page: Page) => void; interact?: (page: Page) => Promise<void> },
+  opts: {
+    siteUrl: string;
+    gameUrl: string;
+    shot: string;
+    longWait?: boolean;
+    onPage?: (page: Page) => void;
+    interact?: (page: Page) => Promise<void>;
+  },
 ): Promise<{ result: HarnessResult; page: Page }> {
   const harness = `${opts.siteUrl}/__render`;
   await ctx.route(
     (u) => u.href === harness,
-    (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><body style="margin:0"><iframe id="f" src="${opts.gameUrl}" style="border:0;width:1190px;height:843px" allow="fullscreen; autoplay; gamepad; pointer-lock"></iframe></body>` }),
+    (r) =>
+      r.fulfill({
+        contentType: 'text/html',
+        body: `<!doctype html><body style="margin:0"><iframe id="f" src="${opts.gameUrl}" style="border:0;width:1190px;height:843px" allow="fullscreen; autoplay; gamepad; pointer-lock"></iframe></body>`,
+      }),
   );
   const page = await ctx.newPage();
   page.on('dialog', (d) => d.dismiss().catch(() => {}));
@@ -47,7 +67,14 @@ export async function renderInHarness(
     await sleep(opts.longWait ? 45000 : 30000);
     stats = await grab();
   }
-  const frameText = (await Promise.all(page.frames().filter((f) => f !== page.mainFrame()).map((f) => f.evaluate(() => document.body?.innerText?.slice(0, 200) ?? '').catch(() => ''))))
+  const frameText = (
+    await Promise.all(
+      page
+        .frames()
+        .filter((f) => f !== page.mainFrame())
+        .map((f) => f.evaluate(() => document.body?.innerText?.slice(0, 200) ?? '').catch(() => '')),
+    )
+  )
     .join(' | ')
     .replace(/\s+/g, ' ')
     .trim()
@@ -55,13 +82,31 @@ export async function renderInHarness(
   const failedText = /error loading game|failed to (download|load)/i.test(frameText);
   return {
     page,
-    result: { ok: !error && !!stats && !stats.blank && !failedText, error, clicked, colors: stats?.colors ?? null, dominant: stats?.dominant ?? null, blank: stats?.blank ?? null, frameText, screenshot: path.relative(ROOT, opts.shot).replace(/\\/g, '/') },
+    result: {
+      ok: !error && !!stats && !stats.blank && !failedText,
+      error,
+      clicked,
+      colors: stats?.colors ?? null,
+      dominant: stats?.dominant ?? null,
+      blank: stats?.blank ?? null,
+      frameText,
+      screenshot: path.relative(ROOT, opts.shot).replace(/\\/g, '/'),
+    },
   };
 }
 
-export const GPU_ARGS = ['--mute-audio', '--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'];
+export const GPU_ARGS = [
+  '--mute-audio',
+  '--enable-gpu',
+  '--use-angle=d3d11',
+  '--ignore-gpu-blocklist',
+  '--autoplay-policy=no-user-gesture-required',
+];
 
-export async function imageStats(page: Page, png: Buffer): Promise<{ colors: number; dominant: number; blank: boolean }> {
+export async function imageStats(
+  page: Page,
+  png: Buffer,
+): Promise<{ colors: number; dominant: number; blank: boolean }> {
   return page.evaluate(async (b64) => {
     const img = new Image();
     img.src = 'data:image/png;base64,' + b64;
@@ -82,7 +127,11 @@ export async function imageStats(page: Page, png: Buffer): Promise<{ colors: num
       total++;
     }
     const dominant = Math.max(...counts.values()) / Math.max(1, total);
-    return { colors: counts.size, dominant: Math.round(dominant * 1000) / 1000, blank: counts.size <= 2 || (dominant >= 0.99 && counts.size < 30) };
+    return {
+      colors: counts.size,
+      dominant: Math.round(dominant * 1000) / 1000,
+      blank: counts.size <= 2 || (dominant >= 0.99 && counts.size < 30),
+    };
   }, png.toString('base64'));
 }
 

@@ -1,7 +1,25 @@
 import themesJson from '../data/themes.json';
 import site from '../data/site.json';
 
-const STYLE_KEYS = ['title', 'heading', 'subheading', 'normal', 'small', 'link', 'btnFilled', 'btnFilledText', 'btnFilledBorder', 'btnOutlined', 'btnText', 'dot', 'divider', 'tint', 'tintOutline', 'border', 'icon'] as const;
+const STYLE_KEYS = [
+  'title',
+  'heading',
+  'subheading',
+  'normal',
+  'small',
+  'link',
+  'btnFilled',
+  'btnFilledText',
+  'btnFilledBorder',
+  'btnOutlined',
+  'btnText',
+  'dot',
+  'divider',
+  'tint',
+  'tintOutline',
+  'border',
+  'icon',
+] as const;
 
 type StyleKey = (typeof STYLE_KEYS)[number];
 export type SectionTokens = Record<StyleKey, string> & { bg?: string };
@@ -85,12 +103,45 @@ function keyPaths(v: unknown, prefix = ''): string[] {
 }
 
 const REQUIRED = [
-  'accent', 'accentOn', 'accentAlt', 'pageBackground', 'footerBand', 'headerOverlay', 'logo',
+  'accent',
+  'accentOn',
+  'accentAlt',
+  'pageBackground',
+  'footerBand',
+  'headerOverlay',
+  'logo',
   ...['1', '2', '3'].flatMap((s) => ['bg', ...STYLE_KEYS].map((k) => `styles.${s}.${k}`)),
   ...STYLE_KEYS.flatMap((k) => [`imageSection.${k}`, `lightImageSection.${k}`]),
-  ...['bg', 'drawerBg', 'text', 'hoverText', 'selected', 'selectedText', 'selectedWeight', 'mobileBarTop', 'mobileBar', 'focusBg'].map((k) => `nav.${k}`),
-  ...['titleSize', 'titleLineHeight', 'headingSize', 'subheadingSize', 'bodySize', 'smallSize', 'bodyWeight', 'headingWeight', 'bodyAlign', 'buttonSize', 'buttonWeight', 'buttonHeight', 'navSize'].map((k) => `type.${k}`),
-  ...['contentMaxWidth', 'headerPadTop', 'headerPadBottom', 'headerHeight', 'headerHeightLarge'].map((k) => `layout.${k}`),
+  ...[
+    'bg',
+    'drawerBg',
+    'text',
+    'hoverText',
+    'selected',
+    'selectedText',
+    'selectedWeight',
+    'mobileBarTop',
+    'mobileBar',
+    'focusBg',
+  ].map((k) => `nav.${k}`),
+  ...[
+    'titleSize',
+    'titleLineHeight',
+    'headingSize',
+    'subheadingSize',
+    'bodySize',
+    'smallSize',
+    'bodyWeight',
+    'headingWeight',
+    'bodyAlign',
+    'buttonSize',
+    'buttonWeight',
+    'buttonHeight',
+    'navSize',
+  ].map((k) => `type.${k}`),
+  ...['contentMaxWidth', 'headerPadTop', 'headerPadBottom', 'headerHeight', 'headerHeightLarge'].map(
+    (k) => `layout.${k}`,
+  ),
 ];
 
 const UNSAFE = /[;{}<>\\]|\/\*/;
@@ -101,16 +152,22 @@ for (const [name, t] of Object.entries(themes)) {
   if (missing.length) fail(`theme "${name}" in src/data/themes.json is missing: ${missing.join(', ')}`);
   for (const k of have) {
     const v = get(t, k);
-    if (typeof v === 'string' && UNSAFE.test(v)) fail(`theme "${name}" value ${k} contains characters that are not allowed: ${v}`);
+    if (typeof v === 'string' && UNSAFE.test(v))
+      fail(`theme "${name}" value ${k} contains characters that are not allowed: ${v}`);
   }
 }
 
 function get(obj: unknown, dotted: string): unknown {
-  return dotted.split('.').reduce<unknown>((o, k) => (o && typeof o === 'object' ? (o as Record<string, unknown>)[k] : undefined), obj);
+  return dotted
+    .split('.')
+    .reduce<unknown>((o, k) => (o && typeof o === 'object' ? (o as Record<string, unknown>)[k] : undefined), obj);
 }
 
 export const activeThemeName: string = (site as { activeTheme?: string }).activeTheme ?? '';
-if (!themes[activeThemeName]) fail(`activeTheme "${activeThemeName}" in src/data/site.json is not a theme in src/data/themes.json (choose one of: ${themeNames.join(', ')})`);
+if (!themes[activeThemeName])
+  fail(
+    `activeTheme "${activeThemeName}" in src/data/site.json is not a theme in src/data/themes.json (choose one of: ${themeNames.join(', ')})`,
+  );
 export const activeTheme: Theme = themes[activeThemeName];
 
 export function getTheme(name: string = activeThemeName): Theme {
@@ -184,10 +241,10 @@ export function themeVars(t: Theme): [string, string][] {
 }
 
 export function themeCss(selector: string, t: Theme): string {
-  const vars = themeVars(t).map(([k, v]) => `${k}:${v}`).join(';');
+  const vars = themeVars(t).map(([k, v]) => `  ${k}: ${v};`);
   const scope = selector === ':root' ? '' : `${selector} `;
-  const overlays = Object.entries(t.sectionOverlayOpacity ?? {})
-    .map(([id, o]) => `${scope}[id="${id}"]{--overlay-opacity:${Number(o)}}`)
-    .join('');
-  return `${selector}{${vars}}${overlays}`;
+  const overlays = Object.entries(t.sectionOverlayOpacity ?? {}).map(
+    ([id, o]) => `${scope}[id="${id}"] { --overlay-opacity: ${Number(o)}; }`,
+  );
+  return [`${selector} {`, ...vars, '}', ...overlays].join('\n');
 }

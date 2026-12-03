@@ -53,7 +53,9 @@ export function canonicalPath(raw: string): string {
 
 export function nest(entries: Entry[]): NavNode[] {
   const sorted = [...entries].sort((a, b) => a.order - b.order);
-  const nodes = new Map(sorted.map((e) => [e.path, { label: e.label, href: e.path, children: [], active: false, open: false } as NavNode]));
+  const nodes = new Map(
+    sorted.map((e) => [e.path, { label: e.label, href: e.path, children: [], active: false, open: false } as NavNode]),
+  );
   const roots: NavNode[] = [];
   for (const e of sorted) {
     const parent = sorted
@@ -68,10 +70,19 @@ async function resolve(items: RawItem[]): Promise<NavNode[]> {
   const out: NavNode[] = [];
   for (const item of items) {
     if (item.kind === 'games') {
-      const games = await getCollection('games', ({ data }) => data.category === item.category && !data.hidden && !!data.path);
+      const games = await getCollection(
+        'games',
+        ({ data }) => data.category === item.category && !data.hidden && !!data.path,
+      );
       out.push({
         label: item.label,
-        children: nest(games.map(({ data }) => ({ label: data.title, path: data.path!, order: data.order ?? Number.MAX_SAFE_INTEGER }))),
+        children: nest(
+          games.map(({ data }) => ({
+            label: data.title,
+            path: data.path!,
+            order: data.order ?? Number.MAX_SAFE_INTEGER,
+          })),
+        ),
         active: false,
         open: false,
       });
@@ -79,13 +90,25 @@ async function resolve(items: RawItem[]): Promise<NavNode[]> {
       const emulators = await getCollection('emulators', ({ data }) => !data.hidden && !!data.path);
       out.push({
         label: item.label,
-        children: nest(emulators.map(({ data }) => ({ label: data.title, path: data.path!, order: data.order ?? Number.MAX_SAFE_INTEGER }))),
+        children: nest(
+          emulators.map(({ data }) => ({
+            label: data.title,
+            path: data.path!,
+            order: data.order ?? Number.MAX_SAFE_INTEGER,
+          })),
+        ),
         active: false,
         open: false,
       });
     } else if (item.kind === 'page') {
       if (!item.path || hiddenPages.has(item.path)) continue;
-      out.push({ label: item.label, href: item.path, children: await resolve(item.children ?? []), active: false, open: false });
+      out.push({
+        label: item.label,
+        href: item.path,
+        children: await resolve(item.children ?? []),
+        active: false,
+        open: false,
+      });
     } else {
       out.push({ label: item.label, children: await resolve(item.children ?? []), active: false, open: false });
     }

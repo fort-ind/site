@@ -11,7 +11,7 @@ export interface EmbedData {
 export interface IconItem {
   src: string;
   alt?: string;
-  href?: string | null;
+  href?: string;
   external?: boolean;
 }
 
@@ -19,18 +19,13 @@ export const BLOCK_TYPES = ['text', 'collapsible', 'popular', 'icons', 'image', 
 
 export interface SectionBlock {
   type: (typeof BLOCK_TYPES)[number];
-  row?: number;
-  col?: number;
-  cols?: number;
-  colClass?: string;
-  boxClass?: string;
   html?: string;
   body?: string;
   title?: string;
   label?: string;
-  href?: string | null;
+  href?: string;
   external?: boolean;
-  buttonClass?: string;
+  variant?: 'transparent' | 'border';
   src?: string;
   alt?: string;
   imgStyle?: string;
@@ -40,13 +35,23 @@ export interface SectionBlock {
   aspect?: number;
 }
 
+export interface SectionCell {
+  span: { lg: number; md: number; sm: number };
+  hide?: ('lg' | 'md' | 'sm')[];
+  roomy?: boolean;
+  blocks: SectionBlock[];
+}
+
+export interface SectionRow {
+  cells: SectionCell[];
+}
+
 export interface SectionData {
   id: string;
   style: number;
-  bg?: string;
   header?: boolean;
   overlay?: boolean;
   bgImage?: string;
-  classes?: string[];
-  blocks: SectionBlock[];
+  divider?: boolean;
+  rows: SectionRow[];
 }

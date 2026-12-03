@@ -10,6 +10,9 @@ export async function getStaticPaths() {
 
 const { route } = Astro.props as { route: Route };
 ---
+
 {route.kind === 'content' && <ContentPage page={route.page} />}
-{route.kind === 'embed' && <EmbedPage title={route.title} path={route.path} embed={route.embed} footer={route.footer} />}
+{route.kind === 'embed' && (
+  <EmbedPage title={route.title} path={route.path} embed={route.embed} footer={route.footer} />
+)}
 {route.kind === 'category' && <CategoryPage title={route.title} path={route.path} games={route.games} />}

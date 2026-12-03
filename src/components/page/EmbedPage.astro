@@ -14,6 +14,7 @@ interface Props {
 
 const { title, path, embed, footer, theme, noindex } = Astro.props;
 ---
+
 <BaseLayout title={title} path={path} footer={footer} footerToggle={footer} fill theme={theme} noindex={noindex}>
   <h1 class="visually-hidden">{title}</h1>
   <Embed embed={embed} title={title} mode="fill" />

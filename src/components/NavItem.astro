@@ -10,22 +10,45 @@ const { node, level } = Astro.props;
 const hasChildren = node.children.length > 0;
 const isLink = !!node.href;
 ---
+
 <li class:list={['nav-item', `level-${Math.min(level, 5)}`]}>
-  {isLink && (
-    <a class:list={['nav-row', { selected: node.active }]} href={node.href} aria-current={node.active ? 'page' : undefined}>{node.label}</a>
-  )}
-  {hasChildren && (
-    <details class:list={['nav-group', { 'has-link': isLink }]} open={node.open}>
-      <summary class={isLink ? 'nav-toggle' : 'nav-row'} aria-label={isLink ? node.label : undefined}>
-        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <g transform="translate(9.7,12) rotate(45)"><path class="chev-a" d="M-4.2 0 L4.2 0" /></g>
-          <g transform="translate(14.3,12) rotate(-45)"><path class="chev-b" d="M-4.2 0 L4.2 0" /></g>
-        </svg>
-        {!isLink && node.label}
-      </summary>
-      <ul class="nav-sub">
-        {node.children.map((child) => <Astro.self node={child} level={level + 1} />)}
-      </ul>
-    </details>
-  )}
+  {hasChildren ? (
+    <Fragment>
+      {isLink && (
+        <a
+          class:list={['nav-row', { selected: node.active }]}
+          href={node.href}
+          aria-current={node.active ? 'page' : undefined}
+        >
+          {node.label}
+        </a>
+      )}
+      <details class:list={['nav-group', { 'has-link': isLink }]} open={node.open}>
+        <summary class={isLink ? 'nav-toggle' : 'nav-row'} aria-label={isLink ? node.label : undefined}>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <g transform="translate(9.7,12) rotate(45)">
+              <path class="chev-a" d="M-4.2 0 L4.2 0" />
+            </g>
+            <g transform="translate(14.3,12) rotate(-45)">
+              <path class="chev-b" d="M-4.2 0 L4.2 0" />
+            </g>
+          </svg>
+          {!isLink && node.label}
+        </summary>
+        <ul class="nav-sub">
+          {node.children.map((child) => (
+            <Astro.self node={child} level={level + 1} />
+          ))}
+        </ul>
+      </details>
+    </Fragment>
+  ) : isLink ? (
+    <a
+      class:list={['nav-row', { selected: node.active }]}
+      href={node.href}
+      aria-current={node.active ? 'page' : undefined}
+    >
+      {node.label}
+    </a>
+  ) : null}
 </li>
