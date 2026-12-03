@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LinkTree from './LinkTree.astro';
+import type { NavNode } from '../../lib/nav';
+
+interface Props {
+  title: string;
+  path: string;
+  games: NavNode[];
+}
+
+const { title, path, games } = Astro.props;
+---
+<BaseLayout title={title} path={path}>
+  <section class="gs-section style-1 gs-category">
+    <div class="gs-content">
+      <div class="gs-textbox">
+        <h1>{title}</h1>
+        <LinkTree nodes={games} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

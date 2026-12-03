@@ -16,9 +16,12 @@ interface Props {
   header?: boolean;
   theme?: string;
   noindex?: boolean;
+  footer?: boolean;
+  fill?: boolean;
+  footerToggle?: boolean;
 }
 
-const { title = null, path, header = false, theme: themeName, noindex = false } = Astro.props;
+const { title = null, path, header = false, theme: themeName, noindex = false, footer = true, fill = false, footerToggle = false } = Astro.props;
 const theme = getTheme(themeName);
 const ownPath = normalizePath(Astro.url.pathname);
 const current = canonicalPath(path ?? ownPath);
@@ -41,7 +44,7 @@ const ogImage = theme.favicons['512'] ? new URL(theme.favicons['512'], site.site
     {ogImage && <meta property="og:image" content={ogImage} />}
     <ThemeHead theme={themeName} />
   </head>
-  <body class:list={[{ 'has-banner': showBanner }]} data-header={header ? 'image' : 'plain'} data-pagefind-ignore={noindex ? 'all' : undefined}>
+  <body class:list={[{ 'has-banner': showBanner }]} data-header={header ? 'image' : 'plain'} data-fill={fill ? '' : undefined} data-pagefind-ignore={noindex ? 'all' : undefined}>
     <a class="skip-link" href="#main">Skip to main content</a>
     <a class="skip-link" href="#site-nav">Skip to navigation</a>
     {showBanner && <Banner theme={theme} />}
@@ -52,7 +55,13 @@ const ogImage = theme.favicons['512'] ? new URL(theme.favicons['512'], site.site
       <main id="main" class="site-main">
         <slot />
       </main>
-      <Footer />
+      {footer && footerToggle && (
+        <div class="footer-toggle">
+          <input id="hide-footer" class="footer-toggle-input" type="checkbox" />
+          <label class="footer-toggle-btn" for="hide-footer"><i aria-hidden="true">visibility_off</i>Hide footer</label>
+        </div>
+      )}
+      {footer && <Footer />}
     </div>
   </body>
 </html>

@@ -1,0 +1,17 @@
+---
+import type { NavNode } from '../../lib/nav';
+
+interface Props {
+  nodes: NavNode[];
+}
+
+const { nodes } = Astro.props;
+---
+<ul class="link-tree">
+  {nodes.map((n) => (
+    <li>
+      <a href={n.href}>{n.label}</a>
+      {n.children.length > 0 && <Astro.self nodes={n.children} />}
+    </li>
+  ))}
+</ul>

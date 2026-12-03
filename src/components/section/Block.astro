@@ -1,32 +1,63 @@
 ---
+import Embed from '../Embed.astro';
+import PopularList from '../PopularList.astro';
 import { cleanScrapedHtml } from '../../lib/html';
 import type { SectionBlock } from '../../lib/sections';
 
 interface Props {
   block: SectionBlock;
+  pageTitle?: string;
 }
 
-const { block } = Astro.props;
+const { block, pageTitle = '' } = Astro.props;
 const buttonClass = block.buttonClass ?? '';
 const variant = /(?:^|\s)KjwKmc(?:\s|$)/.test(buttonClass) ? 'transparent' : /(?:^|\s)xkUom(?:\s|$)/.test(buttonClass) ? 'border' : '';
-const linkAttrs = block.external ? { target: '_blank', rel: 'noopener' } : {};
+const linkAttrs = (external?: boolean) => (external ? { target: '_blank', rel: 'noopener' } : {});
 ---
 {block.type === 'text' && block.html && (
   <div class="gs-block gs-text">
     <div class="gs-textbox" set:html={cleanScrapedHtml(block.html)} />
   </div>
 )}
+{block.type === 'collapsible' && (
+  <div class="gs-block gs-collapsible">
+    <details>
+      <summary>
+        <div class="gs-textbox" set:html={cleanScrapedHtml(block.html ?? '')} />
+        <svg class="gs-collapsible-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z" /></svg>
+      </summary>
+      <div class="gs-textbox" set:html={cleanScrapedHtml(block.body ?? '')} />
+    </details>
+  </div>
+)}
+{block.type === 'popular' && <PopularList />}
+{block.type === 'icons' && (
+  <div class="gs-block gs-icons">
+    {block.items!.map((i) =>
+      i.href ? (
+        <a class="gs-icon" href={i.href} {...linkAttrs(i.external)}><img src={i.src} alt={i.alt ?? ''} /></a>
+      ) : (
+        <span class="gs-icon"><img src={i.src} alt={i.alt ?? ''} /></span>
+      ),
+    )}
+  </div>
+)}
+{block.type === 'embed' && block.embed && (
+  <div class="gs-block gs-embed">
+    <Embed embed={block.embed} title={block.label ?? pageTitle} mode="block" aspect={block.aspect} />
+  </div>
+)}
 {block.type === 'button' && block.href && (
   <div class="gs-block gs-button">
-    <a class:list={['button', variant]} href={block.href} {...linkAttrs}><span class="gs-btn-label">{block.label}</span></a>
+    <a class:list={['button', variant]} href={block.href} {...linkAttrs(block.external)}><span class="gs-btn-label">{block.label}</span></a>
   </div>
 )}
 {block.type === 'image' && block.src && (
   <div class="gs-block gs-image">
     {block.href ? (
-      <a href={block.href} {...linkAttrs}><img src={block.src} alt={block.alt ?? ''} loading="lazy" /></a>
+      <a href={block.href} {...linkAttrs(block.external)}><img src={block.src} alt={block.alt ?? ''} style={block.imgStyle || undefined} loading="lazy" /></a>
     ) : (
-      <img src={block.src} alt={block.alt ?? ''} loading="lazy" />
+      <img src={block.src} alt={block.alt ?? ''} style={block.imgStyle || undefined} loading="lazy" />
     )}
   </div>
 )}

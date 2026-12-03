@@ -732,3 +732,224 @@ body[data-header="plain"] .site-main {
     }
   }
 }
+
+.visually-hidden,
+.footer-toggle-input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+body[data-fill] .site-page {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-block-size: var(--fill-height);
+}
+
+body[data-fill] .site-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+body[data-fill] .site-footer {
+  flex: none;
+  block-size: var(--embed-footer-height);
+  overflow-y: auto;
+}
+
+.embed {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+}
+
+.embed[data-mode="fill"] {
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
+
+.embed[data-mode="block"] {
+  aspect-ratio: var(--embed-ratio, var(--embed-default-ratio));
+}
+
+.embed[data-height] {
+  flex: none;
+  block-size: var(--embed-height);
+  aspect-ratio: auto;
+}
+
+.embed > iframe,
+.embed > ruffle-player {
+  display: block;
+  flex: 1 1 auto;
+  inline-size: 100%;
+  min-block-size: 0;
+  border: 0;
+}
+
+.gs-header,
+.gs-bg-image {
+  position: relative;
+  isolation: isolate;
+  background-position: center;
+  background-size: cover;
+}
+
+.gs-header {
+  box-sizing: border-box;
+  min-block-size: var(--header-height);
+  padding-block: var(--header-pad-top) var(--header-pad-bottom);
+  background-image: var(--header-image);
+}
+
+.gs-bg-image {
+  background-image: var(--section-image);
+}
+
+.gs-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--header-overlay);
+  opacity: var(--overlay-opacity, 0);
+}
+
+.gs-divider .gs-content {
+  padding-block: var(--section-pad-y);
+}
+
+.gs-divider hr {
+  margin: 0;
+  border: 0;
+}
+
+.gs-image {
+  overflow: hidden;
+}
+
+.gs-collapsible details {
+  border-block-end: var(--collapsible-border) solid var(--sec-divider);
+}
+
+.gs-collapsible summary {
+  display: flex;
+  align-items: center;
+  gap: var(--text-box-pad);
+  padding-block: var(--collapsible-pad-y);
+  list-style: none;
+  cursor: pointer;
+}
+
+.gs-collapsible summary::-webkit-details-marker {
+  display: none;
+}
+
+.gs-collapsible summary > .gs-textbox {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.gs-collapsible summary:focus-visible {
+  outline: none;
+  background-color: var(--sec-tint);
+}
+
+.gs-collapsible-icon {
+  flex: none;
+  inline-size: var(--chevron-box);
+  block-size: var(--chevron-box);
+  fill: var(--sec-icon);
+  transition: transform var(--chevron-speed) var(--ease-standard);
+}
+
+.gs-collapsible details[open] .gs-collapsible-icon {
+  transform: rotate(180deg);
+}
+
+.gs-collapsible img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.gs-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gs-icon {
+  display: block;
+  margin: var(--icon-link-margin);
+  line-height: 0;
+}
+
+.gs-icon img {
+  inline-size: var(--icon-link-size);
+  block-size: var(--icon-link-size);
+}
+
+.gs-popular a:not(.button) {
+  color: inherit;
+}
+
+.footer-toggle {
+  position: relative;
+  z-index: var(--z-footer-toggle);
+  block-size: 0;
+  text-align: center;
+}
+
+.footer-toggle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--footer-toggle-gap);
+  block-size: var(--footer-toggle-height);
+  padding: 0 var(--footer-toggle-pad-x);
+  border-radius: var(--footer-toggle-radius);
+  background-color: var(--footer-toggle-bg);
+  box-shadow: var(--footer-toggle-shadow);
+  color: var(--footer-toggle-text);
+  font-family: var(--font);
+  font-size: var(--small-size);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.footer-toggle-btn i {
+  --_size: var(--footer-toggle-icon);
+  font-size: var(--footer-toggle-icon);
+}
+
+.footer-toggle-input:focus-visible + .footer-toggle-btn {
+  outline: 2px solid var(--footer-toggle-text);
+}
+
+body:has(.footer-toggle-input:checked) :is(.footer-toggle, .site-footer) {
+  display: none;
+}
+
+.gs-category .gs-content {
+  padding-block: var(--section-pad-y);
+}
+
+.link-tree {
+  margin: 0;
+  padding-inline-start: var(--list-indent);
+  text-align: start;
+}
+
+.link-tree .link-tree {
+  padding-inline-start: var(--list-indent);
+}

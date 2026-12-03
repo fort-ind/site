@@ -8,5 +8,6 @@
     "src": "https://play.fort1nd.com/webfishing/index.html"
   },
   "order": 79,
-  "popular": true
+  "popular": 5,
+  "popularLabel": "webfishing"
 }

@@ -8,5 +8,6 @@
     "src": "https://play.fort1nd.com/learn-to-fly-2/index.html"
   },
   "order": 8,
-  "popular": true
+  "popular": 2,
+  "popularLabel": "Learn to fly 2!"
 }

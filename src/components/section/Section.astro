@@ -6,9 +6,10 @@ import type { SectionBlock, SectionData } from '../../lib/sections';
 interface Props {
   section: SectionData;
   class?: string;
+  pageTitle?: string;
 }
 
-const { section, class: extraClass } = Astro.props;
+const { section, class: extraClass, pageTitle } = Astro.props;
 const rows = new Map<number, Map<number, SectionBlock[]>>();
 for (const b of section.blocks) {
   const row = rows.get(b.row ?? 0) ?? new Map<number, SectionBlock[]>();
@@ -18,15 +19,23 @@ for (const b of section.blocks) {
 const grid = [...rows.entries()]
   .sort(([a], [b]) => a - b)
   .map(([, cells]) => [...cells.entries()].sort(([a], [b]) => a - b).map(([, blocks]) => blocks));
+const divider = !section.blocks.length && !!section.classes?.includes('WxWicb');
+const image = !!section.header || !!section.bgImage;
+const style = section.bgImage ? `--section-image:url("${section.bgImage}")` : undefined;
 ---
-<section id={section.id} class:list={['gs-section', `style-${section.style}`, extraClass]}>
+<section
+  id={section.id}
+  class:list={['gs-section', image ? 'style-image' : `style-${section.style}`, { 'gs-header': section.header, 'gs-bg-image': section.bgImage, 'gs-overlay': section.overlay, 'gs-divider': divider }, extraClass]}
+  style={style}
+>
   <div class="gs-content">
+    {divider && <hr />}
     {grid.map((cells) => (
       <div class="gs-row">
         {cells.map((blocks) => (
           <div class:list={['gs-cell', { roomy: cellRoomy(blocks[0].colClass) }]} style={cellStyle(blocks[0].colClass)}>
             <div class="gs-cell-inner">
-              {blocks.map((b) => <Block block={b} />)}
+              {blocks.map((b) => <Block block={b} pageTitle={pageTitle} />)}
             </div>
           </div>
         ))}

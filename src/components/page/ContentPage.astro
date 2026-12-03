@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../section/Section.astro';
+import type { PageRecord } from '../../lib/pages';
+
+interface Props {
+  page: PageRecord;
+  theme?: string;
+  noindex?: boolean;
+}
+
+const { page, theme, noindex } = Astro.props;
+const sections = page.sections ?? [];
+---
+<BaseLayout title={page.title} path={page.path} header={!!sections[0]?.header} footer={page.footer ?? true} theme={theme} noindex={noindex}>
+  {sections.map((s) => <Section section={s} pageTitle={page.title ?? ''} />)}
+</BaseLayout>

@@ -1,1 +1,13 @@
 @import 'beercss/dist/cdn/beer.min.css' layer(beer);
+
+@font-face {
+  font-family: 'Material Symbols Local';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../node_modules/beercss/dist/cdn/material-symbols-outlined.woff2') format('woff2');
+}
+
+:root {
+  --font-icon: 'Material Symbols Local';
+}

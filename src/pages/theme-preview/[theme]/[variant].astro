@@ -1,21 +1,26 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ContentPage from '../../../components/page/ContentPage.astro';
+import EmbedPage from '../../../components/page/EmbedPage.astro';
 import ThemeDemo from '../../../components/preview/ThemeDemo.astro';
+import { pageRecord } from '../../../lib/pages';
 import { themeNames } from '../../../lib/theme';
 
+const PREVIEW_GAME = 'html5b';
+
 export function getStaticPaths() {
-  return themeNames.flatMap((theme) => ['home', 'game'].map((variant) => ({ params: { theme, variant } })));
+  return themeNames.flatMap((theme) => ['home', 'game', 'demo'].map((variant) => ({ params: { theme, variant } })));
 }
 
 const { theme, variant } = Astro.params;
-const home = variant === 'home';
+const game = (await getCollection('games', ({ data }) => data.slug === PREVIEW_GAME))[0];
+if (!game) throw new Error(`theme preview: no game with slug "${PREVIEW_GAME}"`);
 ---
-<BaseLayout
-  title={`theme preview (${theme}, ${variant})`}
-  theme={theme}
-  path={home ? '/homemenu' : '/games/html/html5b/html-5b-custom-lvls'}
-  header={home}
-  noindex
->
-  <ThemeDemo theme={theme} header={home} />
-</BaseLayout>
+{variant === 'home' && <ContentPage page={pageRecord('/homemenu')} theme={theme} noindex />}
+{variant === 'game' && <EmbedPage title={game.data.title} path={game.data.path!} embed={game.data.embed} footer={game.data.footer ?? false} theme={theme} noindex />}
+{variant === 'demo' && (
+  <BaseLayout title={`theme preview (${theme})`} theme={theme} path="/homemenu" header noindex>
+    <ThemeDemo theme={theme} />
+  </BaseLayout>
+)}

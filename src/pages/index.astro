@@ -1,15 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentPage from '../components/page/ContentPage.astro';
+import { pageRecord } from '../lib/pages';
 ---
-<BaseLayout>
-  <section class="style-1 placeholder">
-    <h3>fort.ind</h3>
-    <p>Placeholder page for the rebuild (Phase 0 scaffold).</p>
-  </section>
-</BaseLayout>
-
-<style>
-  .placeholder {
-    padding: var(--section-pad-y) var(--content-pad-x);
-  }
-</style>
+<ContentPage page={pageRecord('/homemenu')} />

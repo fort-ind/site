@@ -37,6 +37,11 @@ const isColor = (v: string) => /^(#|rgba?\(|transparent$)/.test(v);
             <div class="frame desktop">
               <iframe src={`/theme-preview/${name}/game`} title={`${name} desktop game page`} loading="lazy"></iframe>
             </div>
+            <p class="frame-label">mobile, game page</p>
+            <div class="frame mobile">
+              <iframe src={`/theme-preview/${name}/game`} title={`${name} mobile game page`} loading="lazy"></iframe>
+            </div>
+            <p class="frame-label">all section styles in the layout: <a href={`/theme-preview/${name}/demo`}>open</a></p>
           </div>
 
           {t.bannerText && t.banner && (

@@ -30,13 +30,15 @@ const games = defineCollection({
     embed,
     added: date.optional(),
     featured: z.boolean().optional(),
-    popular: z.boolean().optional(),
+    popular: z.number().int().positive().optional(),
+    popularLabel: z.string().min(1).optional(),
     order: z.number().int().nonnegative().optional(),
     hidden: z.boolean().optional(),
+    footer: z.boolean().optional(),
     kind: kind.optional(),
     raw: z.boolean().optional(),
     style: style.optional(),
-  }),
+  }).refine((g) => !g.popularLabel || g.popular !== undefined, { message: '"popularLabel" needs "popular"', path: ['popularLabel'] }),
 });
 
 const emulators = defineCollection({
@@ -49,6 +51,7 @@ const emulators = defineCollection({
     embed,
     order: z.number().int().nonnegative().optional(),
     hidden: z.boolean().optional(),
+    footer: z.boolean().optional(),
     kind: kind.optional(),
     raw: z.boolean().optional(),
     style: style.optional(),

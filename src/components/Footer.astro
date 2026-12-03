@@ -1,12 +1,10 @@
 ---
-import pages from '../data/pages.json';
 import site from '../data/site.json';
 import Section from './section/Section.astro';
 import { withVersion } from '../lib/html';
-import type { SectionData } from '../lib/sections';
+import { footerSections } from '../lib/pages';
 
-const footer = (pages as { site: { footer: { sections: SectionData[] } } }).site.footer;
-const sections = footer.sections.map((s) => ({
+const sections = footerSections.map((s) => ({
   ...s,
   blocks: s.blocks.map((b) => (b.type === 'text' && b.html ? { ...b, html: withVersion(b.html, site.version) } : b)),
 }));

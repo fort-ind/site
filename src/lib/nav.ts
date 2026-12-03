@@ -10,7 +10,7 @@ interface RawItem {
   children?: RawItem[];
 }
 
-interface Entry {
+export interface Entry {
   label: string;
   path: string;
   order: number;
@@ -51,7 +51,7 @@ export function canonicalPath(raw: string): string {
   return sameAs.get(p) ?? p;
 }
 
-function nest(entries: Entry[]): NavNode[] {
+export function nest(entries: Entry[]): NavNode[] {
   const sorted = [...entries].sort((a, b) => a.order - b.order);
   const nodes = new Map(sorted.map((e) => [e.path, { label: e.label, href: e.path, children: [], active: false, open: false } as NavNode]));
   const roots: NavNode[] = [];
