@@ -36,7 +36,7 @@
   "dependencies": {
     "@fontsource-variable/comfortaa": "^5.3.0",
     "@ruffle-rs/ruffle": "0.8.0",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "beercss": "^5.0.3",
     "pagefind": "^1.6.0"
   },
@@ -46,11 +46,11 @@
     "cheerio": "^1.2.0",
     "domhandler": "^6.0.1",
     "fastest-levenshtein": "^1.0.16",
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "wrangler": "^4.169.1"
+    "wrangler": "^4.170.0"
   }
 }
