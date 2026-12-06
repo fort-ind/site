@@ -51,6 +51,6 @@
     "prettier-plugin-astro": "1.1.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "wrangler": "^4.170.0"
+    "wrangler": "^4.171.0"
   }
 }
