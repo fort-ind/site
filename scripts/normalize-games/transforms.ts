@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+import { DomUtils, parseDocument } from 'htmlparser2';
 import { baseHref, resolveRef } from '../lib/wrapper.ts';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -32,7 +34,7 @@ export function scriptTags(html: string): ScriptTag[] {
   return out;
 }
 
-export type Change = { transform: string; url: string; detail: string };
+export type Change = { transform: string; url?: string; detail: string };
 
 export function removeApprovedScripts(html: string): { html: string; changes: Change[] } {
   const approved = new Set(DECISIONS.approvedRemovals.urls);
@@ -139,4 +141,316 @@ export function applyFixE(html: string, only?: string[]): { html: string; change
     changes.push({ transform: 'fix-e', url: rule.url, detail: `replaced with inline no-op stub ${rule.stub}` });
   }
   return { html: out, changes };
+}
+
+type Edit = { start: number; end: number; text: string; changes: Change[] };
+
+function applyEdits(html: string, edits: Edit[]): string {
+  const sorted = [...edits].sort((a, b) => a.start - b.start || b.end - a.end);
+  const kept: Edit[] = [];
+  for (const e of sorted) {
+    const last = kept[kept.length - 1];
+    if (last && e.start < last.end) continue;
+    kept.push(e);
+  }
+  let out = html;
+  for (const e of kept.reverse()) out = out.slice(0, e.start) + e.text + out.slice(e.end);
+  return out;
+}
+
+function keptChanges(edits: Edit[]): Change[] {
+  const sorted = [...edits].sort((a, b) => a.start - b.start || b.end - a.end);
+  const kept: Change[] = [];
+  let end = -1;
+  for (const e of sorted) {
+    if (e.start < end) continue;
+    kept.push(...e.changes);
+    end = e.end;
+  }
+  return kept;
+}
+
+const GADGET_TAGS: { re: RegExp; detail: string }[] = [
+  { re: /<Content\b[^>]*>\s*<!\[CDATA\[/gi, detail: 'removed <Content><![CDATA[' },
+  { re: /\]\]>\s*<\/Content\s*>/gi, detail: 'removed ]]></Content>' },
+  { re: /<\/Content\s*>/gi, detail: 'removed </Content>' },
+  { re: /<Content\b[^>]*>/gi, detail: 'removed <Content>' },
+  { re: /<ModulePrefs\b[^>]*?\/?>/gi, detail: 'removed <ModulePrefs>' },
+  { re: /<\/ModulePrefs\s*>/gi, detail: 'removed </ModulePrefs>' },
+  { re: /<Module\b[^>]*>/gi, detail: 'removed <Module>' },
+  { re: /<\/Module\s*>/gi, detail: 'removed </Module>' },
+];
+
+function gadgetWrapperEdits(html: string): Edit[] {
+  const edits: Edit[] = [];
+  for (const { re, detail } of GADGET_TAGS) {
+    for (const m of html.matchAll(re)) {
+      let end = m.index! + m[0].length;
+      if (html[end] === '\r' && html[end + 1] === '\n') end += 2;
+      else if (html[end] === '\n') end += 1;
+      edits.push({ start: m.index!, end, text: '', changes: [{ transform: 'gadget-wrapper', detail }] });
+    }
+  }
+  return edits;
+}
+
+const INLINE_SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
+
+function isJsScript(attrs: string) {
+  if (/\bsrc\s*=/i.test(attrs)) return false;
+  const type = attrs.match(/\btype\s*=\s*["']?([^"'\s>]+)/i)?.[1]?.toLowerCase();
+  return !type || /^(text|application)\/(java|ecma)script$|^module$/.test(type);
+}
+
+function parses(code: string) {
+  try {
+    new vm.Script(code);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+type CallRule = { re: RegExp; transform: string; label: string; when: (html: string) => boolean };
+
+const CALL_RULES: CallRule[] = [
+  {
+    re: /(?:window\.)?gadgets\.util\.\w+\((?:[^()]|\([^()]*\))*\)/g,
+    transform: 'gadget-calls',
+    label: 'gadgets.util call',
+    when: (html) => !/\bgadgets\s*\.\s*util\s*=|\bgadgets\s*=\s*[{(]|var\s+gadgets\s*=/.test(html),
+  },
+  {
+    re: /(?:window\.)?google\.csi\.\w+\((?:[^()]|\([^()]*\))*\)/g,
+    transform: 'gadget-calls',
+    label: 'google.csi call',
+    when: (html) => !/\bgoogle\s*\.\s*csi\s*=/.test(html),
+  },
+  {
+    re: /(?:window\.)?(?:parent|top)\.maeExportApis_\(\s*\)/g,
+    transform: 'google-sites-leftovers',
+    label: 'window.parent.maeExportApis_() call',
+    when: () => true,
+  },
+];
+
+function stripCalls(code: string, rules: CallRule[]): { code: string; removed: Change[]; skipped: Change[] } {
+  let out = code;
+  const removed: Change[] = [];
+  const skipped: Change[] = [];
+  for (const rule of rules) {
+    const re = new RegExp(`${rule.re.source}(?:[ \\t]*;)?`, 'g');
+    out = out.replace(re, (call: string, offset: number, whole: string) => {
+      const before = whole.slice(0, offset).replace(/[ \t]+$/, '');
+      const after = whole.slice(offset + call.length);
+      const statementStart = before === '' || /[;{}\n]$/.test(before);
+      const statementEnd = call.endsWith(';') || /^\s*(\n|$|})/.test(after);
+      if (!statementStart || !statementEnd) {
+        skipped.push({
+          transform: rule.transform,
+          detail: `left ${rule.label} used inside an expression: ${call.slice(0, 80)}`,
+        });
+        return call;
+      }
+      removed.push({ transform: rule.transform, detail: `removed ${rule.label}: ${call.slice(0, 80)}` });
+      return '';
+    });
+  }
+  return { code: out, removed, skipped };
+}
+
+function inlineCallEdits(html: string): { edits: Edit[]; notes: Change[] } {
+  const rules = CALL_RULES.filter((r) => r.when(html));
+  const edits: Edit[] = [];
+  const notes: Change[] = [];
+  for (const m of html.matchAll(INLINE_SCRIPT)) {
+    if (!isJsScript(m[1])) continue;
+    const code = m[2];
+    if (!rules.some((r) => new RegExp(r.re.source).test(code))) continue;
+    const res = stripCalls(code, rules);
+    notes.push(...res.skipped);
+    if (!res.removed.length) continue;
+    if (parses(code) && !parses(res.code)) {
+      notes.push({
+        transform: res.removed[0].transform,
+        detail: `kept the call(s) in one script: removing them would break its syntax (${res.removed.map((r) => r.detail).join('; ')})`,
+      });
+      continue;
+    }
+    const start = m.index! + m[0].indexOf('>') + 1;
+    edits.push({ start, end: start + code.length, text: res.code, changes: res.removed });
+  }
+  return { edits, notes };
+}
+
+const AD_ORIGIN =
+  /(^|\.)(imasdk\.googleapis\.com|doubleclick\.net|googlesyndication\.com|googleadservices\.com|googletagservices\.com|googletagmanager\.com)(:\d+)?$/i;
+
+function originTrialHost(token: string): string | null {
+  try {
+    const text = Buffer.from(token, 'base64').toString('latin1');
+    const json = text.slice(text.indexOf('{'));
+    const origin = JSON.parse(json.slice(0, json.lastIndexOf('}') + 1)).origin as string;
+    return new URL(origin).host;
+  } catch {
+    const m = Buffer.from(token, 'base64')
+      .toString('latin1')
+      .match(/"origin"\s*:\s*"https?:\/\/([^"/]+)/);
+    return m ? m[1] : null;
+  }
+}
+
+const VOID = new Set([
+  'meta',
+  'link',
+  'img',
+  'br',
+  'hr',
+  'input',
+  'source',
+  'embed',
+  'param',
+  'base',
+  'col',
+  'area',
+  'track',
+  'wbr',
+]);
+
+function elementRange(html: string, el: any): { start: number; end: number } | null {
+  const start = el.startIndex as number | null;
+  const endIdx = el.endIndex as number | null;
+  if (start == null || endIdx == null) return null;
+  const text = html.slice(start, endIdx + 1);
+  const name = String(el.name).toLowerCase();
+  if (!new RegExp(`^<${name}\\b`, 'i').test(text)) return null;
+  if (!VOID.has(name) && !new RegExp(`</${name}\\s*>$`, 'i').test(text)) return null;
+  return { start, end: endIdx + 1 };
+}
+
+function adLeftoverEdits(html: string): { edits: Edit[]; notes: Change[] } {
+  const doc = parseDocument(html, { withStartIndices: true, withEndIndices: true, lowerCaseTags: true });
+  const edits: Edit[] = [];
+  const notes: Change[] = [];
+  const pick = (el: any, detail: string) => {
+    const r = elementRange(html, el);
+    if (!r) {
+      notes.push({ transform: 'ad-leftovers', detail: `left ${detail}: could not find its exact markup` });
+      return;
+    }
+    edits.push({ ...r, text: '', changes: [{ transform: 'ad-leftovers', detail: `removed ${detail}` }] });
+  };
+  const all = DomUtils.findAll(() => true, doc.children) as any[];
+  for (const el of all) {
+    const id = el.attribs?.id ?? '';
+    const cls = el.attribs?.class ?? '';
+    const name = String(el.name).toLowerCase();
+    if (id === 'sdk__advertisement' || id === 'sdk__advertisement_slot') pick(el, `#${id} ad block`);
+    else if ((id === 'imaContainer' || id === 'imaContainer_new') && name === 'div')
+      pick(el, `#${id} IMA ad container`);
+    else if (/(^|\s)ima-ad-container(\s|$)/.test(cls)) pick(el, 'IMA ad container');
+    else if (name === 'iframe' && /imasdk\.googleapis\.com/i.test(el.attribs?.src ?? '')) pick(el, 'IMA ad iframe');
+    else if (name === 'meta' && /^origin-trial$/i.test(el.attribs?.['http-equiv'] ?? '')) {
+      const host = originTrialHost(el.attribs?.content ?? '');
+      if (host && AD_ORIGIN.test(host)) pick(el, `origin-trial <meta> for ${host}`);
+    }
+  }
+  return { edits, notes };
+}
+
+function scriptTagEdits(html: string): Edit[] {
+  const base = baseHref(html);
+  const edits: Edit[] = [];
+  for (const m of html.matchAll(SCRIPT_TAG)) {
+    const src = srcOf(m[1]);
+    if (src === null) continue;
+    const range = { start: m.index!, end: m.index! + m[0].length };
+    const url = src.trim() ? resolveRef(src, base).url : null;
+    const remove = (change: Change) => edits.push({ ...range, text: '', changes: [change] });
+    if (!src.trim()) remove({ transform: 'empty-script', detail: 'removed <script src="">' });
+    else if (/^blob:/i.test(src.trim()))
+      remove({ transform: 'blob-script', url: src.trim(), detail: 'removed <script src="blob:…">' });
+    else if (url && /^https?:\/\/www\.google\.com\/jsapi(\?|$)/i.test(url))
+      remove({ transform: 'google-sites-leftovers', url, detail: 'removed the Google jsapi <script>' });
+    else if (url && /^https?:\/\/imasdk\.googleapis\.com\//i.test(url))
+      remove({ transform: 'ad-leftovers', url, detail: 'removed the IMA ad SDK <script>' });
+  }
+  return edits;
+}
+
+export function applyFixedTransforms(html: string): { html: string; changes: Change[]; notes: Change[] } {
+  const calls = inlineCallEdits(html);
+  const ads = adLeftoverEdits(html);
+  const edits = [...gadgetWrapperEdits(html), ...calls.edits, ...ads.edits, ...scriptTagEdits(html)];
+  return { html: applyEdits(html, edits), changes: keptChanges(edits), notes: [...calls.notes, ...ads.notes] };
+}
+
+const readJson = (file: string) => JSON.parse(readFileSync(path.join(HERE, file), 'utf8'));
+
+export type FixFRepo = {
+  jsdelivr: string;
+  user: string;
+  repo: string;
+  ref: string | null;
+  repoExists: boolean;
+  commit: string | null;
+  files: string[];
+  bytes: number;
+};
+
+export function fixFPins(extra: Record<string, string> = {}): Record<string, string> {
+  const pins: Record<string, string> = {};
+  for (const r of readJson('fix-f-pins.json').repos as FixFRepo[])
+    if (r.commit) pins[`${r.user}/${r.repo}@${r.ref ?? ''}`] = r.commit;
+  return { ...pins, ...extra };
+}
+
+export function snapshotRules(): SnapshotRule[] {
+  return (readJson('mirror-snapshots.json').snapshots as SnapshotRule[]).map(({ from, to }) => ({ from, to }));
+}
+
+export function fixCRules(): { from: string; to: string }[] {
+  return (readJson('fix-c-pins.json').rules as { from: string; to: string }[]).map(({ from, to }) => ({ from, to }));
+}
+
+export type NormalizeOptions = {
+  playUrl: string;
+  kind: string;
+  raw?: boolean;
+  keepScripts?: string[];
+  extraPins?: Record<string, string>;
+};
+
+export type Normalized = { html: string; changes: Change[]; notes: Change[] };
+
+export function rewriteMirrors(text: string, playUrl: string, extraPins: Record<string, string> = {}) {
+  const f = rewriteForMirror(text, playUrl, fixFPins(extraPins));
+  const s = rewriteSnapshots(f.text, playUrl, snapshotRules());
+  return { text: s.text, fixF: f.rewrites, snapshots: s.rewrites };
+}
+
+export function normalizeWrapper(original: string, opts: NormalizeOptions): Normalized {
+  if (opts.raw) return { html: original, changes: [], notes: [{ transform: 'raw', detail: 'uploaded exactly as-is' }] };
+  const fixed = applyFixedTransforms(original);
+  const removed = removeApprovedScripts(fixed.html);
+  const changes: Change[] = [...fixed.changes, ...removed.changes];
+  if (opts.kind === 'unknown') return { html: removed.html, changes, notes: fixed.notes };
+  const stubbable = DECISIONS.fixE.scripts.map((s) => s.url).filter((u) => !(opts.keepScripts ?? []).includes(u));
+  const stubbed = applyFixE(removed.html, stubbable);
+  changes.push(...stubbed.changes);
+  const mirrored = rewriteMirrors(stubbed.html, opts.playUrl, opts.extraPins);
+  if (mirrored.fixF)
+    changes.push({
+      transform: 'fix-f',
+      detail: `${mirrored.fixF} jsDelivr URL(s) from blocked users now load from the R2 mirror`,
+    });
+  if (mirrored.snapshots)
+    changes.push({
+      transform: 'fix-f-snapshot',
+      detail: `${mirrored.snapshots} URL(s) now load from the dated snapshot mirror`,
+    });
+  const pinned = applyFixC(mirrored.text, fixCRules());
+  if (pinned.rewrites)
+    changes.push({ transform: 'fix-c', detail: `${pinned.rewrites} floating CDN ref(s) pinned to a commit` });
+  return { html: pinned.text, changes, notes: fixed.notes };
 }

@@ -4,6 +4,7 @@ import site from '../data/site.json';
 import ownOrigins from '../../workers/game-origin/games.json';
 import { builtPages, type PageRecord } from './pages';
 import { nest, type NavNode } from './nav';
+import { emulatorPath, gamePath, gameSlug } from './games';
 import type { EmbedData } from './sections';
 
 export type Route =
@@ -51,14 +52,26 @@ let cached: Promise<Route[]> | undefined;
 async function build(): Promise<Route[]> {
   const games = await getCollection('games');
   const emulators = await getCollection('emulators');
+  const gameFile = (id: string) => `src/content/games/${id}.json`;
+  const emulatorFile = (id: string) => `src/content/emulators/${id}.json`;
   checkOrigins([
-    ...games.map((g) => ({ slug: g.data.slug ?? g.id, src: g.data.embed.src, file: `src/content/games/${g.id}.json` })),
-    ...emulators.map((e) => ({
-      slug: e.data.slug ?? e.id,
-      src: e.data.embed.src,
-      file: `src/content/emulators/${e.id}.json`,
-    })),
+    ...games.map((g) => ({ slug: gameSlug(g), src: g.data.embed.src, file: gameFile(g.id) })),
+    ...emulators.map((e) => ({ slug: gameSlug(e), src: e.data.embed.src, file: emulatorFile(e.id) })),
   ]);
+  for (const [file, embed] of [
+    ...games.map((g) => [gameFile(g.id), g.data.embed] as const),
+    ...emulators.map((e) => [emulatorFile(e.id), e.data.embed] as const),
+  ])
+    if (embed.type === 'rom' || embed.type === 'html')
+      fail(
+        `${file}: embed type "${embed.type}" isn't served from the site (no game code runs on the site itself). Run pnpm add-game ${file} to host this on the play subdomain.`,
+      );
+  const groups = navGroups((navJson as { items: NavItem[] }).items);
+  for (const g of games)
+    if (!g.data.hidden && !groups.some((n) => n.category === g.data.category))
+      fail(
+        `${gameFile(g.id)}: category "${g.data.category}" has no section in src/data/nav.json, so the game would not be listed`,
+      );
 
   const routes: Route[] = [];
   for (const page of builtPages()) {
@@ -73,14 +86,26 @@ async function build(): Promise<Route[]> {
       });
     else routes.push({ path: page.path, kind: 'content', page });
   }
-  for (const { data, id } of [...games, ...emulators]) {
-    if (!data.path) fail(`${id}: no path`);
-    routes.push({ path: data.path, kind: 'embed', title: data.title, embed: data.embed, footer: data.footer ?? false });
-  }
+  for (const g of games)
+    routes.push({
+      path: gamePath(g),
+      kind: 'embed',
+      title: g.data.title,
+      embed: g.data.embed,
+      footer: g.data.footer ?? false,
+    });
+  for (const e of emulators)
+    routes.push({
+      path: emulatorPath(e),
+      kind: 'embed',
+      title: e.data.title,
+      embed: e.data.embed,
+      footer: e.data.footer ?? false,
+    });
 
-  for (const group of navGroups((navJson as { items: NavItem[] }).items)) {
-    const inCategory = games.filter((g) => g.data.category === group.category && g.data.path);
-    const folders = [...new Set(inCategory.map((g) => g.data.path!.split('/').slice(0, 3).join('/')))];
+  for (const group of groups) {
+    const inCategory = games.filter((g) => g.data.category === group.category);
+    const folders = [...new Set(inCategory.map((g) => gamePath(g).split('/').slice(0, 3).join('/')))];
     if (folders.length !== 1)
       fail(
         `category "${group.category}" has games in ${folders.length ? folders.join(', ') : 'no folder'}; expected one /games/<folder>`,
@@ -93,7 +118,7 @@ async function build(): Promise<Route[]> {
       games: nest(
         listed.map((g) => ({
           label: g.data.title,
-          path: g.data.path!,
+          path: gamePath(g),
           order: g.data.order ?? Number.MAX_SAFE_INTEGER,
         })),
       ),

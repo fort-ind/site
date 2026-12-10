@@ -812,6 +812,17 @@ body[data-fill] .site-footer {
   aspect-ratio: auto;
 }
 
+.embed-link {
+  align-items: center;
+  justify-content: center;
+  padding: var(--btn-height);
+}
+
+.embed-link .button {
+  gap: 0.5em;
+  max-inline-size: 100%;
+}
+
 .embed > iframe,
 .embed > ruffle-player {
   display: block;
@@ -838,6 +849,25 @@ body[data-fill] .site-footer {
 
 .gs-bg-image {
   background-image: var(--section-image);
+}
+
+.gs-spotlight {
+  position: relative;
+  isolation: isolate;
+  background-color: #000;
+  background-image: none;
+}
+
+@media (min-width: 768px) {
+  .gs-spotlight::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 50%;
+    z-index: -1;
+    background: var(--section-image) center / contain no-repeat;
+  }
 }
 
 .gs-overlay::before {

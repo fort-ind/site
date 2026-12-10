@@ -194,3 +194,60 @@ export function lsRemote(
     );
   });
 }
+
+const TYPES: Record<string, string> = {
+  html: 'text/html; charset=utf-8',
+  htm: 'text/html; charset=utf-8',
+  js: 'application/javascript',
+  mjs: 'application/javascript',
+  css: 'text/css',
+  json: 'application/json',
+  wasm: 'application/wasm',
+  data: 'application/octet-stream',
+  unityweb: 'application/octet-stream',
+  mem: 'application/octet-stream',
+  pck: 'application/octet-stream',
+  bundle: 'application/octet-stream',
+  swf: 'application/x-shockwave-flash',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  gif: 'image/gif',
+  svg: 'image/svg+xml',
+  webp: 'image/webp',
+  ico: 'image/x-icon',
+  mp3: 'audio/mpeg',
+  ogg: 'audio/ogg',
+  wav: 'audio/wav',
+  m4a: 'audio/mp4',
+  mp4: 'video/mp4',
+  webm: 'video/webm',
+  woff: 'font/woff',
+  woff2: 'font/woff2',
+  ttf: 'font/ttf',
+  otf: 'font/otf',
+  txt: 'text/plain; charset=utf-8',
+  xml: 'application/xml',
+  zip: 'application/zip',
+  '7z': 'application/x-7z-compressed',
+};
+
+const ENCODINGS: Record<string, string> = { gz: 'gzip', br: 'br' };
+
+export const TEXT_EXT = /\.(js|mjs|css|html?|json|txt|xml|svg)$/i;
+
+export function contentHeaders(file: string): { contentType: string; contentEncoding?: string } {
+  const parts = file.toLowerCase().split('/').pop()!.split('.');
+  const last = parts.length > 1 ? parts[parts.length - 1] : '';
+  const encoding = ENCODINGS[last];
+  if (encoding && parts.length > 2) {
+    const inner = parts[parts.length - 2];
+    return { contentType: TYPES[inner] ?? 'application/octet-stream', contentEncoding: encoding };
+  }
+  if (encoding) return { contentType: 'application/octet-stream' };
+  return { contentType: TYPES[last] ?? 'application/octet-stream' };
+}
+
+export function typeOf(file: string): string {
+  return contentHeaders(file).contentType;
+}

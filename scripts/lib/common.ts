@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { CATEGORY_FOLDER } from '../../src/lib/categories.ts';
 
 export const ROOT = process.cwd();
 export const MIRROR = 'https://www.fortind.live';
@@ -21,14 +22,18 @@ export function requireArchiveDir() {
 
 export const SITE_HOSTS = new Set(['fortind.live', 'www.fortind.live', 'fort1nd.com', 'www.fort1nd.com']);
 
-export const CATEGORY_BY_SEGMENT: Record<string, string> = {
-  html: 'html',
-  flash: 'flash',
-  'retroclassic-mostly-emulated': 'retro',
-  codepen: 'codepen',
-  minecraft: 'minecraft',
-  doodles: 'doodles',
-};
+export const CATEGORY_BY_SEGMENT: Record<string, string> = Object.fromEntries(
+  Object.entries(CATEGORY_FOLDER).map(([category, folder]) => [folder, category]),
+);
+
+export function toSlug(seg: string): string {
+  return seg
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export const sha1 = (s: string | Buffer) => createHash('sha1').update(s).digest('hex');

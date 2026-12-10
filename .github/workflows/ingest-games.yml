@@ -1,0 +1,94 @@
+name: Add games from games-inbox
+
+on:
+  push:
+    branches-ignore:
+      - main
+      - 'add-game/**'
+    paths:
+      - 'games-inbox/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: ingest-games-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Anything in games-inbox?
+        id: inbox
+        run: |
+          if [ -d games-inbox ] && find games-inbox -mindepth 1 -maxdepth 1 ! -name done ! -name '.*' ! -iname 'readme.md' | grep -q .; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "games-inbox is empty: nothing to do..."
+          fi
+
+      - uses: pnpm/action-setup@v6
+        if: steps.inbox.outputs.found == 'true'
+
+      - uses: actions/setup-node@v7
+        if: steps.inbox.outputs.found == 'true'
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - name: Install
+        if: steps.inbox.outputs.found == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+
+      - name: Add the games
+        if: steps.inbox.outputs.found == 'true'
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: pnpm add-game --ci
+
+      - name: Open a pull request
+        if: steps.inbox.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          title="$(cat .ingest/pr-title.txt 2>/dev/null || true)"
+          if [ -z "$title" ]; then
+            echo "Nothing was added :( See the summary of this run."
+            exit 0
+          fi
+          branch="add-game/$(cat .ingest/slugs.txt)-$RUN_ID"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          for p in games-inbox games-upload src/content src/data public/img/games scripts/normalize-games workers/game-origin; do
+            if [ -e "$p" ]; then git add -A -- "$p"; fi
+          done
+          git status --short
+          git commit -m "$title"
+          git push origin "$branch"
+          gh label create needs-input --color D93F0B --description "add-game wasn't sure about something" --force
+          if [ -f .ingest/needs-input ]; then
+            gh pr create --base next --head "$branch" --title "$title" --body-file .ingest/pr-body.md --label needs-input
+          else
+            gh pr create --base next --head "$branch" --title "$title" --body-file .ingest/pr-body.md
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.inbox.outputs.found == 'true'
+        with:
+          name: render-check-screenshots
+          path: .ingest/shots/
+          if-no-files-found: ignore

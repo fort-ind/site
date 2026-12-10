@@ -1,5 +1,6 @@
 ---
 import Block from './Block.astro';
+import { spotlightBlocks, spotlightGame } from '../../lib/games';
 import type { SectionData } from '../../lib/sections';
 
 interface Props {
@@ -8,8 +9,22 @@ interface Props {
   pageTitle?: string;
 }
 
-const { section, class: extraClass, pageTitle } = Astro.props;
-const image = !!section.header || !!section.bgImage;
+const { section: original, class: extraClass, pageTitle } = Astro.props;
+const featured = original.spotlight ? await spotlightGame() : null;
+const section: SectionData = featured
+  ? {
+      ...original,
+      bgImage: featured.thumbnail,
+      rows: original.rows.map((row) => ({
+        cells: row.cells.map((cell) =>
+          cell.blocks.length
+            ? { ...cell, blocks: [...spotlightBlocks(featured), ...cell.blocks.filter((b) => b.type === 'button')] }
+            : cell,
+        ),
+      })),
+    }
+  : original;
+const image = !!section.header || !!section.bgImage || !!featured;
 const classes = [
   'gs-section',
   image ? 'style-image' : `style-${section.style}`,
@@ -18,6 +33,7 @@ const classes = [
     'gs-bg-image': section.bgImage,
     'gs-overlay': section.overlay,
     'gs-divider': section.divider,
+    'gs-spotlight': featured,
   },
   extraClass,
 ];

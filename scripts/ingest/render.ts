@@ -1,0 +1,104 @@
+import { chromium, type Browser } from 'playwright';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { typeOf, probe } from '../lib/http.ts';
+import { ERROR_HOOKS, GPU_ARGS, SDK_WORDS, newGameContext, renderInHarness } from '../lib/render.ts';
+import { mirrorRoutes, newMirrorLog, type MirrorLog } from '../normalize-games/mirror.ts';
+import { rewriteMirrors } from '../normalize-games/transforms.ts';
+
+let browser: Promise<Browser> | null = null;
+
+function getBrowser() {
+  browser ??= chromium.launch({ headless: true, args: GPU_ARGS });
+  return browser;
+}
+
+export async function closeBrowser() {
+  if (browser) await (await browser).close();
+  browser = null;
+}
+
+export type RenderOutcome = {
+  ok: boolean;
+  blank: boolean | null;
+  clicked: number;
+  error: string | null;
+  frameText: string;
+  sdkErrors: string[];
+  screenshot: string;
+  mirror: MirrorLog;
+};
+
+export function waitFor(kind: string): { longWait: boolean; waitMs?: number } {
+  if (kind === 'port') return { longWait: true, waitMs: 85000 };
+  if (kind === 'loader') return { longWait: true, waitMs: 60000 };
+  if (kind === 'emulated' || kind === 'unity') return { longWait: true };
+  return { longWait: false };
+}
+
+export async function renderHosted(opts: {
+  siteUrl: string;
+  playUrl: string;
+  gameUrl: string;
+  html: string;
+  files?: Map<string, Buffer>;
+  kind: string;
+  shot: string;
+  extraPins?: Record<string, string>;
+}): Promise<RenderOutcome> {
+  await mkdir(path.dirname(opts.shot), { recursive: true });
+  const ctx = await newGameContext(await getBrowser(), ERROR_HOOKS);
+  const folder = opts.gameUrl.replace(/[^/]*$/, '');
+  await ctx.route(
+    (u) => u.href.split(/[?#]/)[0] === opts.gameUrl,
+    (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: opts.html }),
+  );
+  if (opts.files?.size)
+    await ctx.route(
+      (u) =>
+        u.href.startsWith(folder) && opts.files!.has(decodeURIComponent(u.href.split(/[?#]/)[0].slice(folder.length))),
+      (r) => {
+        const rel = decodeURIComponent(r.request().url().split(/[?#]/)[0].slice(folder.length));
+        return r.fulfill({ status: 200, contentType: typeOf(rel), body: opts.files!.get(rel)! });
+      },
+    );
+  const mirror = newMirrorLog();
+  const origins = [...new Set([opts.playUrl, new URL(opts.gameUrl).origin])];
+  await mirrorRoutes(ctx, {
+    playUrls: origins,
+    rewrite: (t) => rewriteMirrors(t, opts.playUrl, opts.extraPins).text,
+    log: mirror,
+  });
+  const consoleErrors: string[] = [];
+  const { result, page } = await renderInHarness(ctx, {
+    siteUrl: opts.siteUrl,
+    gameUrl: opts.gameUrl,
+    shot: opts.shot,
+    ...waitFor(opts.kind),
+    onPage: (pg) => pg.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text().slice(0, 300))),
+  });
+  const frameErrors: string[] = [];
+  for (const fr of page.frames())
+    if (fr !== page.mainFrame())
+      frameErrors.push(...((await fr.evaluate(() => (window as any).__errs ?? []).catch(() => [])) as string[]));
+  await ctx.close();
+  const sdkErrors = [...new Set([...frameErrors, ...consoleErrors])].filter((e) => SDK_WORDS.test(e)).slice(0, 10);
+  return {
+    ok: result.ok && sdkErrors.length === 0,
+    blank: result.blank,
+    clicked: result.clicked,
+    error: result.error,
+    frameText: result.frameText,
+    sdkErrors,
+    screenshot: result.screenshot,
+    mirror,
+  };
+}
+
+export async function checkUrl(url: string): Promise<{ ok: boolean | null; detail: string }> {
+  const p = await probe(url);
+  if (p.ok) return { ok: true, detail: `responds (HTTP ${p.status})` };
+  if (/codepen\.io/.test(url) && (p.status === 403 || /just a moment/i.test(p.reason ?? '')))
+    return { ok: null, detail: "couldn't verify: CodePen blocks automated checks so we cant do anything there grr" };
+  return { ok: false, detail: p.status ? `HTTP ${p.status}` : (p.error ?? 'no response') };
+}

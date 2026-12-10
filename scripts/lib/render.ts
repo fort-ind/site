@@ -4,6 +4,11 @@ import path from 'node:path';
 import { ROOT, sleep } from './common.ts';
 import { BROWSER_UA } from './http.ts';
 
+export const ERROR_HOOKS = `window.__errs = [];
+window.addEventListener('error', function (e) { window.__errs.push(String((e && (e.message || (e.error && e.error.message))) || 'error')); });
+window.addEventListener('unhandledrejection', function (e) { window.__errs.push('unhandled rejection: ' + String(e && e.reason && (e.reason.message || e.reason))); });`;
+export const SDK_WORDS = /\b(sdk|gdApi|SDK_|CrazyGames|CrazySDK|modloader)\b/i;
+
 export async function newGameContext(browser: Browser, initScript = ''): Promise<BrowserContext> {
   const ctx = await browser.newContext({ userAgent: BROWSER_UA, viewport: { width: 1280, height: 900 } });
   await ctx.addInitScript('if (!globalThis.__name) globalThis.__name = (t) => t;\n' + initScript);
@@ -28,6 +33,7 @@ export async function renderInHarness(
     gameUrl: string;
     shot: string;
     longWait?: boolean;
+    waitMs?: number;
     onPage?: (page: Page) => void;
     interact?: (page: Page) => Promise<void>;
   },
@@ -53,7 +59,8 @@ export async function renderInHarness(
     return n;
   };
   const clicked = await playAll();
-  await sleep(opts.longWait ? 45000 : clicked ? 12000 : 6000);
+  const wait = opts.waitMs ?? (opts.longWait ? 45000 : null);
+  await sleep(wait ?? (clicked ? 12000 : 6000));
   if (opts.interact) await opts.interact(page);
   const el = await page.$('#f');
   const grab = async () => {
@@ -64,7 +71,7 @@ export async function renderInHarness(
   let stats = await grab();
   if (!stats || stats.blank) {
     await playAll();
-    await sleep(opts.longWait ? 45000 : 30000);
+    await sleep(wait ?? 30000);
     stats = await grab();
   }
   const frameText = (
@@ -98,7 +105,7 @@ export async function renderInHarness(
 export const GPU_ARGS = [
   '--mute-audio',
   '--enable-gpu',
-  '--use-angle=d3d11',
+  ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : ['--enable-unsafe-swiftshader']),
   '--ignore-gpu-blocklist',
   '--autoplay-policy=no-user-gesture-required',
 ];
@@ -142,7 +149,7 @@ export async function clickPlay(frame: Frame): Promise<string[]> {
     for (const loc of [
       f.getByRole('button', { name: /^\s*(play|start|boot|run|click to play|start game|launch|play game)\b/i }).first(),
       f.getByText(/^\s*(play|start|click to play|press to start|play game)\s*$/i).first(),
-      f.locator('#play, .play, #start, .start-button, #playButton').first(),
+      f.locator('#play, .play, #start, .start-button, #playButton, .ejs_start_button').first(),
     ]) {
       try {
         if (await loc.isVisible({ timeout: 500 })) {

@@ -11,7 +11,7 @@
   "r2_buckets": [
     {
       "binding": "GAMES",
-      "bucket_name": "fortind-games"
+      "bucket_name": "fortind-r2"
     }
   ],
   "routes": [

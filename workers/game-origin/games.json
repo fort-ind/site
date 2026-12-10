@@ -1,6 +1,6 @@
 {
-  "note": "Games whose saves would clash with another game on the shared play origin. Each is served on its own origin (play-<key>.<domain>) by this Worker from its R2 prefix (\"prefix\", default <key>/). The add-game pipeline appends new clashing games here, then runs pnpm game-origin:sync.",
-  "bucket": "fortind-games",
+  "note": "Save-clashing games, each served on play-<key> from its R2 folder (prefix, default <key>/). pnpm add-game adds to this list.",
+  "bucket": "fortind-r2",
   "games": {
     "class-of-09": {
       "engine": "Ren'Py",

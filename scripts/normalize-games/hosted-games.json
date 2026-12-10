@@ -1,0 +1,2545 @@
+{
+  "games": {
+    "2048": {
+      "path": "/games/html/2048",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-snapshot",
+      "storage": [],
+      "assets": []
+    },
+    "007-nightfire": {
+      "path": "/games/retroclassic-mostly-emulated/007-nightfire",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@8ff27932794ebda26d8dac69967a710122a4754e/007%20-%20nightfire%20(usa%2c%20europe)%20(en%2cfr%2cde).zip"
+      ]
+    },
+    "10-bullets": {
+      "path": "/games/flash/10-bullets",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-direct-load",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/ap-math-class/exams@main/swf/10bullets.swf"
+      ]
+    },
+    "10-minutes-till-dawn": {
+      "path": "/games/html/10-minutes-till-dawn",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/10minutestilldawn",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/10minutestilldawn/build/10minutestilldawnwebgl.json"
+      ]
+    },
+    "1v1-lol": {
+      "path": "/games/html/1v1-lol",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/n-101-1/1@main/2.7.json"
+      ]
+    },
+    "2048-cupcakes": {
+      "path": "/games/html/2048-cupcakes",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [],
+      "assets": []
+    },
+    "40execsape": {
+      "path": "/games/flash/40execsape",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-direct-load",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@0594032cc69c4906965b27eb294aabb5abffc6ea/40xescape.swf"
+      ]
+    },
+    "40xescape": {
+      "path": "/games/flash/40xescape",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-direct-load",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@0594032cc69c4906965b27eb294aabb5abffc6ea/40xescape.swf"
+      ]
+    },
+    "8-ball-pool": {
+      "path": "/games/flash/8-ball-pool",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": []
+    },
+    "99-nights-in-the-forest": {
+      "path": "/games/html/99-nights-in-the-forest",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-split-parts",
+      "storage": [],
+      "assets": []
+    },
+    "a-dance-of-fire-and-ice": {
+      "path": "/games/html/a-dance-of-fire-and-ice",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/udbsite/adofai@f170efcb1b532312817e69f26ce3f84c99940238/build/adofaiii4.json"
+      ]
+    },
+    "a-date-with-death": {
+      "path": "/games/html/a-date-with-death",
+      "origin": "own",
+      "kind": "loader",
+      "variant": "loader-split-parts",
+      "storage": [
+        "emscripten-fs /home/web_user/.renpy",
+        "localStorage cacheVersion"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ports@main/a-date-with-death",
+        "cdn.jsdelivr.net/gh/bubbls/ports@main/a-date-with-death/game.zip"
+      ]
+    },
+    "abandoned": {
+      "path": "/games/flash/abandoned",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-direct-load",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/jackilyna/codemotion2015@6ed8c2fb61182b360a852e0417cc2d6370d5164e/flg/abandoned.swf"
+      ]
+    },
+    "abandoned-3": {
+      "path": "/games/flash/abandoned-3",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-direct-load",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@46ec45c16dd33c72226eb4e7f133caf871c3440d/abandoned_3_kongregate.swf"
+      ]
+    },
+    "achievement-unlocked": {
+      "path": "/games/flash/achievement-unlocked",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/asianmemeboi/aaa-fun-world@2f45ea1aca0db7f1963e694bc2034d9ea885585b/achievement-unlocked.swf"
+      ]
+    },
+    "achilles": {
+      "path": "/games/flash/achilles",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@636ec08b40ae09e9cf3ec6021128fc81cd2c6557/achilles%20(1).swf"
+      ]
+    },
+    "achillies-2": {
+      "path": "/games/flash/achillies-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-bare-embed",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@a08815dfb9bfa3a29bfc6449bbe94adb9e46d8b5/achilles2.swf"
+      ]
+    },
+    "adventure-capitalist": {
+      "path": "/games/html/adventure-capitalist",
+      "origin": "own",
+      "kind": "unity",
+      "variant": "unity-create-instance",
+      "storage": [
+        "emscripten-fs /idbfs"
+      ],
+      "assets": [
+        "rawcdn.githack.com/selenite-cc/selenite-old/9c743188888af0986c8c7b293dbac8f9e421a4ee/adventure-capitalist"
+      ]
+    },
+    "age-of-war": {
+      "path": "/games/flash/age-of-war",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/artyomriseofnations/gs-swf@6ed8a67a935c49240d2a6dc1e8d4fc8466a28aca/age%20of%20war.swf"
+      ]
+    },
+    "age-of-war-2": {
+      "path": "/games/flash/age-of-war-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-direct-load",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@9745894fc38768d5db1559edd8887c2e6808a597/age%20of%20war%202.swf"
+      ]
+    },
+    "alex-kidd-in-the-enchanted-castle": {
+      "path": "/games/retroclassic-mostly-emulated/alex-kidd-in-the-enchanted-castle",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/garrettplaysvrandpc/sega-genesis-roms@main/alex%20kidd%20in%20the%20enchanted%20castle%20(usa).md"
+      ]
+    },
+    "allocation": {
+      "path": "/games/retroclassic-mostly-emulated/allocation",
+      "origin": "own",
+      "kind": "port",
+      "variant": "port-pico8",
+      "storage": [
+        "emscripten-fs /user_data"
+      ],
+      "assets": []
+    },
+    "amoung-us": {
+      "path": "/games/html/amoung-us",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-construct",
+      "storage": [],
+      "assets": []
+    },
+    "ancient-sins": {
+      "path": "/games/html/ancient-sins",
+      "origin": "own",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [
+        "emscripten-fs /idbfs"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/stinkalistic/junk@main/ancientsins/build/framework.js",
+        "cdn.jsdelivr.net/gh/stinkalistic/junk@main/ancientsins/build/loader.js",
+        "play.unity.com/api/v1/games/game/47fd837e-02d6-4618-ba66-e3f639f5da7d/build/66ffd07c-838f-458a-8865-19b8f71582fb/streaming",
+        "raw.githubusercontent.com/stinkalistic/junk/refs/heads/main/ancientsins/build/game.data.br",
+        "raw.githubusercontent.com/stinkalistic/junk/refs/heads/main/ancientsins/build/game.wasm.wasm"
+      ]
+    },
+    "angry-birds": {
+      "path": "/games/html/angry-birds",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/gertdoro/unityexplorer@cffa09e09790018403c996d37adb6c4450e8f6c6/runtime/birds/birds.json"
+      ]
+    },
+    "angry-birds-2": {
+      "path": "/games/html/angry-birds-2",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": []
+    },
+    "animal-crossing-wild-world": {
+      "path": "/games/retroclassic-mostly-emulated/animal-crossing-wild-world",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugss@4cee1f0ea2fbd85800ca8d90804abe42ce8dfb33/animal%20crossing%20-%20wild%20world%20(usa)%20(rev%201)/animal%20crossing%20-%20wild%20world%20(usa)%20(rev%201).nds"
+      ]
+    },
+    "apple-worm": {
+      "path": "/games/flash/apple-worm",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/oldflashgames/games@b576399812887c0c1208aaa2a95f281dbb93af92/apple-worm.swf"
+      ]
+    },
+    "apps/apps-appstone-hole-io": {
+      "path": "/apps/appstone/hole-io",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/fr6ks8ab/vi9syd1rm@04ad6c2f2105a87dec4af0aba1ca38bca4946a53/9fjdsd4h/hole.json"
+      ]
+    },
+    "apps/apps-appstone-snowball-io": {
+      "path": "/apps/appstone/snowball-io",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/fr6ks8ab/vi9syd1rm@f28f51eec067dd7ecb9e4f1c4d998f96a1538554/ps94jf2/snowball-io.json"
+      ]
+    },
+    "ascent": {
+      "path": "/games/retroclassic-mostly-emulated/ascent",
+      "origin": "own",
+      "kind": "port",
+      "variant": "port-pico8",
+      "storage": [
+        "emscripten-fs /user_data"
+      ],
+      "assets": []
+    },
+    "aviamasters": {
+      "path": "/games/html/aviamasters",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/aviamaster"
+      ]
+    },
+    "backyard-baseball-09": {
+      "path": "/games/retroclassic-mostly-emulated/backyard-baseball-09",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": []
+    },
+    "baldis-basics": {
+      "path": "/games/html/baldis-basics",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/baldis-basics",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/baldis-basics/baldi.json"
+      ]
+    },
+    "battle-karts": {
+      "path": "/games/html/battle-karts",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-create-instance",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/faralong/all@main/battlekarts"
+      ]
+    },
+    "battles": {
+      "path": "/games/html/battles",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-construct",
+      "storage": [],
+      "assets": []
+    },
+    "big-neon-tower": {
+      "path": "/games/html/big-neon-tower",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [],
+      "assets": []
+    },
+    "binding-of-isaac-wrath-of-the-lamb": {
+      "path": "/games/flash/binding-of-isaac-wrath-of-the-lamb",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/robifet/cminterview@a4017231eca9f2173ad7ec0e63b01e4786b4ad6b/web/src/biwrath.swf"
+      ]
+    },
+    "bloons-tower-defense-1": {
+      "path": "/games/flash/bloons-tower-defense-1",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-direct-load",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@main/bloons-tower-defense-1.swf"
+      ]
+    },
+    "bloons-tower-defense-2": {
+      "path": "/games/flash/bloons-tower-defense-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/vjspranav/flashgames@c4afbfe9dd12f23ef93e19d7f3d298105448f349/games/bloons_tower_defense_2.swf"
+      ]
+    },
+    "bloons-tower-defense-3": {
+      "path": "/games/flash/bloons-tower-defense-3",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-direct-load",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@main/bloons_tower_defense_3.swf"
+      ]
+    },
+    "cactus-mccoy": {
+      "path": "/games/flash/cactus-mccoy",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/ap-math-class/exams@main/swf/cactusmccoy_v2_1.swf"
+      ]
+    },
+    "cactus-mccoy-2": {
+      "path": "/games/flash/cactus-mccoy-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/ap-math-class/exams@main/swf/cactusmccoy2_v2_1.swf"
+      ]
+    },
+    "castaway": {
+      "path": "/games/flash/castaway",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-inert",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/shayderrr/portsv2@main/swf_files/castaway.swf"
+      ]
+    },
+    "castlevania": {
+      "path": "/games/retroclassic-mostly-emulated/castlevania",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@1b9352b1b6cb640382ee9f938abbdf61874d2d35/castlevania%20(usa).zip"
+      ]
+    },
+    "castlevania-2": {
+      "path": "/games/retroclassic-mostly-emulated/castlevania-2",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": []
+    },
+    "castlevania-bloodlines": {
+      "path": "/games/retroclassic-mostly-emulated/castlevania-bloodlines",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/pokemonhacker@089de9f10d9c9f69d82ff286246138bd0015f31c/castlevania%20-%20bloodlines%20(usa).zip"
+      ]
+    },
+    "cats-love-cake-2": {
+      "path": "/games/html/cats-love-cake-2",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [
+        "localStorage levelId",
+        "localStorage rating"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@0f95cc77a7b2663210b37232e2e6e0d15514be62/cats%20love%20cake%202"
+      ]
+    },
+    "cave-story": {
+      "path": "/games/html/cave-story",
+      "origin": "shared",
+      "kind": "port",
+      "variant": "port-emscripten",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/stinkalistic/ugs@main/misc/cavestory"
+      ]
+    },
+    "celeste-2": {
+      "path": "/games/retroclassic-mostly-emulated/celeste-2",
+      "origin": "own",
+      "kind": "port",
+      "variant": "port-pico8",
+      "storage": [
+        "emscripten-fs /user_data"
+      ],
+      "assets": []
+    },
+    "celeste-pico-8-edtion": {
+      "path": "/games/retroclassic-mostly-emulated/celeste-pico-8-edtion",
+      "origin": "own",
+      "kind": "port",
+      "variant": "port-pico8",
+      "storage": [
+        "emscripten-fs /user_data"
+      ],
+      "assets": []
+    },
+    "cellar-door": {
+      "path": "/games/flash/cellar-door",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-bare-embed",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubblfan/braybray/cellar-door.swf"
+      ]
+    },
+    "checkers": {
+      "path": "/games/flash/checkers",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/selenite-cc/flasharchive@187e8105c2afdd4dc1c49d36c840e933bef695dc/checkers.swf"
+      ]
+    },
+    "chess": {
+      "path": "/games/html/chess",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-waflash",
+      "storage": [],
+      "assets": []
+    },
+    "chess-flash": {
+      "path": "/games/flash/chess",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-waflash",
+      "storage": [],
+      "assets": []
+    },
+    "chibi-knight": {
+      "path": "/games/flash/chibi-knight",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@4d639cefdc1880b7f274aabdda9f7523cad837db/chibi-knight-52493ca6.swf"
+      ]
+    },
+    "chips-challenge": {
+      "path": "/games/retroclassic-mostly-emulated/chips-challenge",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": []
+    },
+    "chuzzle": {
+      "path": "/games/flash/chuzzle",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-bare-embed",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/stinkalistic/ugs@main/swfs/chuzzle.swf"
+      ]
+    },
+    "class-of-09": {
+      "path": "/games/html/class-of-09",
+      "origin": "own",
+      "kind": "loader",
+      "variant": "loader-split-parts",
+      "storage": [
+        "emscripten-fs /home/web_user/.renpy",
+        "localStorage cacheVersion"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubblfan/web-port@main/class-of-09",
+        "cdn.jsdelivr.net/gh/bubblfan/web-port@main/class-of-09/game.zip"
+      ]
+    },
+    "cleanup-io": {
+      "path": "/games/html/cleanup-io",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/sk1bx/reactcasts@976b8e63cc4059a6c773da56bd47161ff0fa0181/dropdown/clio.json"
+      ]
+    },
+    "cleanup-io_1": {
+      "path": "/games/html/cleanup-io_1",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/sk1bx/reactcasts@976b8e63cc4059a6c773da56bd47161ff0fa0181/dropdown/clio.json"
+      ]
+    },
+    "columns-iii": {
+      "path": "/games/retroclassic-mostly-emulated/columns-iii",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/garrettplaysvrandpc/sega-genesis-roms@main/columns%20iii%20(usa).md"
+      ]
+    },
+    "contra": {
+      "path": "/games/retroclassic-mostly-emulated/contra",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@07dd631136afe70d5b36871e4f387bc96fa4c261/contra%20(usa).zip"
+      ]
+    },
+    "cookie-clicker": {
+      "path": "/games/html/cookie-clicker",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [
+        "localStorage CookieClickerGame",
+        "localStorage CookieClickerGameBeta",
+        "localStorage CookieClickerGameBetaDungeons",
+        "localStorage CookieClickerGameOld",
+        "localStorage CookieClickerGamev10466"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/cookieclicker"
+      ]
+    },
+    "crazy-cattle-3d": {
+      "path": "/games/html/crazy-cattle-3d",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [],
+      "assets": []
+    },
+    "crossy-road": {
+      "path": "/games/html/crossy-road",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/youtube-playables@latest/crossy-road"
+      ]
+    },
+    "ctgp-nitro": {
+      "path": "/games/retroclassic-mostly-emulated/ctgp-nitro",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugss@main/ctgp/ctgp%20nitro.nds"
+      ]
+    },
+    "cut-the-rope": {
+      "path": "/games/html/cut-the-rope",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubblfan/ctr@main/og"
+      ]
+    },
+    "dadish": {
+      "path": "/games/html/dadish",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/fork-so-the-site-i-take-wont-be-deleted/bulbasaurchat.github.io@main/games/dadish"
+      ]
+    },
+    "dead-zed": {
+      "path": "/games/flash/dead-zed",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-waflash",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@e1cccd3e42fe3830397746568f319dca4f74fe8c/game%20text%20english_text%20sound%20music%20blood%20gun%20weapon%20full_body%20key%20night%20fence%20day%20clothes%20clothed%20zombie%20deadzed3.swf"
+      ]
+    },
+    "deepest-sword": {
+      "path": "/games/html/deepest-sword",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-create-instance",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@8b3b8522e7e0c3f94588a5d2364f49e7829f993e/deepest%20sword",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@8b3b8522e7e0c3f94588a5d2364f49e7829f993e/deepest%20sword/build/webbuilds.data",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@8b3b8522e7e0c3f94588a5d2364f49e7829f993e/deepest%20sword/build/webbuilds.framework.js",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@8b3b8522e7e0c3f94588a5d2364f49e7829f993e/deepest%20sword/build/webbuilds.wasm",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@8b3b8522e7e0c3f94588a5d2364f49e7829f993e/deepest%20sword/streamingassets"
+      ]
+    },
+    "defend-your-castle": {
+      "path": "/games/flash/defend-your-castle",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@c55704653f892c67e5aff65c0d69deee4873f040/102209_castle202c.swf"
+      ]
+    },
+    "deltarune": {
+      "path": "/games/html/deltarune",
+      "origin": "shared",
+      "kind": "loader",
+      "variant": "loader-fetch-inject",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/regedit-sys/web-port@main/deltarune/free.html"
+      ]
+    },
+    "doge-miner": {
+      "path": "/games/html/doge-miner",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [
+        "localStorage achis",
+        "localStorage dogeminer",
+        "localStorage dogeminer-level",
+        "localStorage dogeminer-level1",
+        "localStorage dogeminer-level2",
+        "localStorage dogeminer-level3",
+        "localStorage dogeminer-tutorial",
+        "localStorage dogeminer2015"
+      ],
+      "assets": []
+    },
+    "doge-miner-2": {
+      "path": "/games/html/doge-miner-2",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [
+        "localStorage DOGECLOUD",
+        "sessionStorage IsThisFirstTime_Log_From_LiveServer",
+        "sessionStorage dogeminerlanding",
+        "sessionStorage dogetimer",
+        "sessionStorage portal"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@bba3c3c4e71662c9d41dea31e564fa9952c123af/doge%20miner%202"
+      ]
+    },
+    "doom": {
+      "path": "/games/html/doom",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/clsm64@48fcd80e1ddb6d0f8103392a62df8cb98c645b6c/doom%20(world).zip"
+      ]
+    },
+    "doom-2": {
+      "path": "/games/retroclassic-mostly-emulated/doom-2",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@08b3a56443901bdf5bce8ec22ab0e11162f845d6/doom%20ii%20(usa).zip"
+      ]
+    },
+    "doom-64": {
+      "path": "/games/retroclassic-mostly-emulated/doom-64",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/a456pur/seraph@ae2fcc6d6a9cd051654fcc0519080db1f79cf2a7/games/doom64/doom%2064%20(usa)%20(rev%20a).zip"
+      ]
+    },
+    "doom-atari-port": {
+      "path": "/games/retroclassic-mostly-emulated/doom-atari-port",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/clsm64@48fcd80e1ddb6d0f8103392a62df8cb98c645b6c/doom%20(world).zip"
+      ]
+    },
+    "doom-retro": {
+      "path": "/games/retroclassic-mostly-emulated/doom",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/clsm64@48fcd80e1ddb6d0f8103392a62df8cb98c645b6c/doom%20(world).zip"
+      ]
+    },
+    "dragon-ball-z": {
+      "path": "/games/flash/dragon-ball-z",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-bare-embed",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@981ebd3e56eea17bc9c1d54a83b458c7d739bd52/dragonballzdevolution.swf"
+      ]
+    },
+    "duck-life": {
+      "path": "/games/flash/duck-life",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/markrosenbaum/some-repo@aeb3030a3fb90987658ff4ee1063c64f6206152f/dl/duck-life.swf"
+      ]
+    },
+    "duck-life-2": {
+      "path": "/games/flash/duck-life-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/markrosenbaum/some-repo@aeb3030a3fb90987658ff4ee1063c64f6206152f/dl2/ducklife2worldchampion.swf"
+      ]
+    },
+    "duck-life-3": {
+      "path": "/games/flash/duck-life-3",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/markrosenbaum/some-repo@aeb3030a3fb90987658ff4ee1063c64f6206152f/dl3/ducklife3game.swf"
+      ]
+    },
+    "duck-life-4": {
+      "path": "/games/flash/duck-life-4",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/supaub/interstellar-3@8a13c735e7df6d86602b354e45c090405f21f45a/play/flash/swf/ducklife4.swf"
+      ]
+    },
+    "duck-life-5": {
+      "path": "/games/flash/duck-life-5",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/jackilyna/web-flash@eeca0ee340c64e455095970004dfce5a9c6e791a/webfl/dlife.swf"
+      ]
+    },
+    "dunk-shot": {
+      "path": "/games/html/dunk-shot",
+      "origin": "own",
+      "kind": "html5",
+      "variant": "html5-snapshot",
+      "storage": [
+        "indexedDB _C2SaveStates",
+        "localStorage __c2save_"
+      ],
+      "assets": []
+    },
+    "earn-to-die": {
+      "path": "/games/flash/earn-to-die",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@9e29c3a4a4b81220a0cbe5fea1e60608be6f14b4/dvie6h3vf1r85m.swf"
+      ]
+    },
+    "earth-taken": {
+      "path": "/games/flash/earth-taken",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@a626954cb7a4d11bbe028717e5c067ad0f739662/earth-taken-15598.swf"
+      ]
+    },
+    "eggy-car": {
+      "path": "/games/html/eggy-car",
+      "origin": "own",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [
+        "indexedDB _C2SaveStates",
+        "localStorage __c2save_"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/eggy%20car"
+      ]
+    },
+    "emulators/dos-wasm": {
+      "path": "/emulators/dos-wasm",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/stinkalistic/swaggames@main/doswasmx"
+      ]
+    },
+    "emulators/emulatorjs": {
+      "path": "/emulators/emulatorjs",
+      "origin": "own",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [
+        "localStorage pwa",
+        "localStorage version"
+      ],
+      "assets": []
+    },
+    "emulators/pico-8": {
+      "path": "/emulators/pico-8",
+      "origin": "shared",
+      "kind": "port",
+      "variant": "port-pico8",
+      "storage": [],
+      "assets": []
+    },
+    "escape-road": {
+      "path": "/games/html/escape-road",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-create-instance",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/abisdbest/classroom.google.com@45b2d69c626dc365753f6922d2c48c4075683ef5/drive.google.com/escape%20road",
+        "cdn.jsdelivr.net/gh/abisdbest/classroom.google.com@45b2d69c626dc365753f6922d2c48c4075683ef5/drive.google.com/escape%20road/streamingassets"
+      ]
+    },
+    "fall-guys": {
+      "path": "/games/html/fall-guys",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-construct",
+      "storage": [
+        "localforage c3-localstorage-",
+        "localforage c3-savegames-"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/fall-guys"
+      ]
+    },
+    "fancy-pants-adventure": {
+      "path": "/games/flash/fancy-pants-adventure",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/supaub/interstellar-3@8a13c735e7df6d86602b354e45c090405f21f45a/play/flash/swf/fancypantsadventure.swf"
+      ]
+    },
+    "fancy-pants-adventure-2": {
+      "path": "/games/flash/fancy-pants-adventure-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/universeexploits/flash-games@8a30ea684498b868a7b1cd188bd860ba2042eb56/fancy-pants-adventure-2.swf"
+      ]
+    },
+    "fifa-07": {
+      "path": "/games/retroclassic-mostly-emulated/fifa-07",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/far0ffgames/test222@5d4b205c5db5e2bd75e4f0508488617273a965bb/fifa%202007%20%23%20gba.gba"
+      ]
+    },
+    "final-fantasy-ii": {
+      "path": "/games/retroclassic-mostly-emulated/final-fantasy-ii",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@7877be182b378ee0e56cd8d51753e13f6138366b/final%20fantasy%20ii%20(usa).zip"
+      ]
+    },
+    "fireboy-and-watergirl-2": {
+      "path": "/games/html/fireboy-and-watergirl-2",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [],
+      "assets": []
+    },
+    "fireboy-and-watergirl-3": {
+      "path": "/games/html/fireboy-and-watergirl-3",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [],
+      "assets": []
+    },
+    "flash-player": {
+      "path": "/games/flash/flash-player",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/gn-math/assets@main/113"
+      ]
+    },
+    "fluid": {
+      "path": "/games/html/fluid",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-snapshot",
+      "storage": [],
+      "assets": []
+    },
+    "fnaf": {
+      "path": "/games/flash/fnaf",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-bare-embed",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/jackilyna/wally@ffbf8a876599477ea67301b22649f40d8c88958a/dist/example/five.swf"
+      ]
+    },
+    "fnaf-2": {
+      "path": "/games/html/fnaf-2",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubblfan/fnaf@latest/2"
+      ]
+    },
+    "fnaf-3": {
+      "path": "/games/html/fnaf-3",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubblfan/fnaf@latest/3"
+      ]
+    },
+    "fnaf-4": {
+      "path": "/games/html/fnaf-4",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubblfan/fnaf@latest/4"
+      ]
+    },
+    "freegemas": {
+      "path": "/games/html/freegemas",
+      "origin": "shared",
+      "kind": "port",
+      "variant": "port-emscripten",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/stinkalistic/ugs@main/misc/freegemas"
+      ]
+    },
+    "geometry-dash-lite": {
+      "path": "/games/html/geometry-dash-lite",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/gdlite",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/gdlite/build/geometrydashlite.json"
+      ]
+    },
+    "geometry-dash-subzero-html5": {
+      "path": "/games/html/geometry-dash-subzero-html5",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/marty-games/mga-unity@main/geometry-dash-subzero",
+        "cdn.jsdelivr.net/gh/marty-games/mga-unity@main/geometry-dash-subzero/build/geometrydash-subzero.json"
+      ]
+    },
+    "glover": {
+      "path": "/games/retroclassic-mostly-emulated/glover",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@a5636f3fc4cced4928e0298dd54f1dc371080c85/glover%20(usa).zip"
+      ]
+    },
+    "grand-theft-auto": {
+      "path": "/games/retroclassic-mostly-emulated/grand-theft-auto",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "bbcdn.githack.com/helloitadmin/smart/raw/main/grand%20theft%20auto%20(usa).zip"
+      ]
+    },
+    "gta-2": {
+      "path": "/games/retroclassic-mostly-emulated/gta-2",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "bbcdn.githack.com/helloitadmin/smart/raw/main/grand%20theft%20auto%202%20(usa).zip"
+      ]
+    },
+    "gun-mayham-2": {
+      "path": "/games/html/gun-mayham-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-bare-embed",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/supaub/interstellar-3@8a13c735e7df6d86602b354e45c090405f21f45a/play/flash/swf/gmayhem2.swf"
+      ]
+    },
+    "gun-mayhan-redux": {
+      "path": "/games/flash/gun-mayhan-redux",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-direct-load",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/hollow1109/gun-mayhem-redux@bf3a170839d90148930ecddd7c47c617f5a84efd/gun_mayhem_redux.swf"
+      ]
+    },
+    "hacx": {
+      "path": "/games/retroclassic-mostly-emulated/hacx",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-emularity-dosbox",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/stinkalistic/ugs@main/roms/dos",
+        "cdn.jsdelivr.net/gh/stinkalistic/ugs@main/roms/dos/js/font.zip",
+        "cdn.jsdelivr.net/gh/stinkalistic/ugs@main/roms/dos/softs/hacx.zip"
+      ]
+    },
+    "heit": {
+      "path": "/games/html/heit",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/stinkalistic/ugs@main/unity/hei%24t",
+        "cdn.jsdelivr.net/gh/stinkalistic/ugs@main/unity/hei%24t/build/0.9.1.json"
+      ]
+    },
+    "hellron": {
+      "path": "/games/html/hellron",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.statically.io/gh/stinkalistic/ugs/main/misc/hellron"
+      ]
+    },
+    "henry-stickmin-breaking-the-bank": {
+      "path": "/games/flash/henry-stickmin-breaking-the-bank",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-waflash",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/selenite-cc/flasharchive@187e8105c2afdd4dc1c49d36c840e933bef695dc/henry%20stickmin%20-%20breaking%20the%20bank.swf"
+      ]
+    },
+    "hipster-kickball": {
+      "path": "/games/flash/hipster-kickball",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@ffeade74b8927f0b8aff631569b41f497fca932f/4675-c17-800-600-hipster-kickball.swf"
+      ]
+    },
+    "hit8ox": {
+      "path": "/games/html/hit8ox",
+      "origin": "own",
+      "kind": "port",
+      "variant": "port-pico8",
+      "storage": [
+        "emscripten-fs /user_data"
+      ],
+      "assets": []
+    },
+    "hole-io": {
+      "path": "/games/html/hole-io",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/gertdoro/toolkit@80a659a20b7bb0f4e3141cc82c64286b22bb12cc/tcl/hole.json"
+      ]
+    },
+    "icy-purple-head": {
+      "path": "/games/html/icy-purple-head",
+      "origin": "own",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [
+        "indexedDB _C2SaveStates",
+        "localStorage __c2save_"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@bac2e6521a5833190712906cc2dc2bf7d9193672/icy%20purple%20head"
+      ]
+    },
+    "idle-breakout": {
+      "path": "/games/html/idle-breakout",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [],
+      "assets": []
+    },
+    "idle-dice": {
+      "path": "/games/html/idle-dice",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/luts91/luts91.github.io@master/idle-dices"
+      ]
+    },
+    "impossible-quiz": {
+      "path": "/games/flash/impossible-quiz",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/help@0215416323f94dbf06664f094efd7b83a3d2936c/theimpossiblequiz.swf"
+      ]
+    },
+    "insomniary": {
+      "path": "/games/html/insomniary",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/insomniary"
+      ]
+    },
+    "it-gets-so-lonely-here": {
+      "path": "/games/html/it-gets-so-lonely-here",
+      "origin": "own",
+      "kind": "loader",
+      "variant": "loader-split-parts",
+      "storage": [
+        "emscripten-fs /home/web_user/.renpy",
+        "localStorage cacheVersion"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ports@main/it-gets-so-lonely-here",
+        "cdn.jsdelivr.net/gh/bubbls/ports@main/it-gets-so-lonely-here/game.zip"
+      ]
+    },
+    "jacksmith": {
+      "path": "/games/flash/jacksmith",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/dadsstash/swf-files@93b7a945ccbd0b0dd9ae1028df26f13928020dfa/jacksmith.swf"
+      ]
+    },
+    "jetpack-joyride": {
+      "path": "/games/html/jetpack-joyride",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [
+        "localStorage \\x67\\x65\\x74\\x49\\x74\\x65\\x6d"
+      ],
+      "assets": []
+    },
+    "just-hit-the-button": {
+      "path": "/games/html/just-hit-the-button",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/faralong/all@main/hitbutton"
+      ]
+    },
+    "kirby-64": {
+      "path": "/games/retroclassic-mostly-emulated/kirby-64",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/a456pur/seraph@ae2fcc6d6a9cd051654fcc0519080db1f79cf2a7/games/kirby64/kirby64.zip"
+      ]
+    },
+    "kirby-and-the-amazing-mirror": {
+      "path": "/games/html/kirby-and-the-amazing-mirror",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/vbaemulator/gba-roms@83fce514f0e75f92e594509ba96987bf57f14058/kirby%20%26%20the%20amazing%20mirror%20(usa).zip"
+      ]
+    },
+    "kirbys-dream-land": {
+      "path": "/games/html/kirbys-dream-land",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": []
+    },
+    "kirbys-super-star": {
+      "path": "/games/retroclassic-mostly-emulated/kirbys-super-star",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/clsm64@5304b3b3aaaabe55418db18b80379d09e443d4db/kirby%20super%20star.zip"
+      ]
+    },
+    "laceys-flash-games": {
+      "path": "/games/flash/laceys-flash-games",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubblfan/web-port@main/lacysflashgames"
+      ]
+    },
+    "last-horizion": {
+      "path": "/games/html/last-horizion",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [],
+      "assets": []
+    },
+    "learn-to-fly-2": {
+      "path": "/games/flash/learn-to-fly-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-direct-load",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@2ac4fd0d582862a91904e93acb916c53b8df1653/learn%20to%20fly%202%20(cracked).swf"
+      ]
+    },
+    "learn-to-fly-3": {
+      "path": "/games/flash/learn-to-fly-3",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-inert",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/magixxz/embeds@a9ae99acf7e9feb974b973c9331282ae025754ce/learn-to-fly-3.swf"
+      ]
+    },
+    "learn-to-fly-idle": {
+      "path": "/games/flash/learn-to-fly-idle",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-direct-load",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/ap-math-class/exams@main/swf/learn%20to%20fly%20idle%20(ads%20removed%2c%20upgrade%20limit%20bypassed)%20(1).swf"
+      ]
+    },
+    "legend-of-zelda-majoras-mask": {
+      "path": "/games/retroclassic-mostly-emulated/legend-of-zelda-majoras-mask",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugss@1406dbc5f74cfd6bac77c56cd83784a184b986a5/majora/legend%20of%20zelda%2c%20the%20-%20majora's%20mask%20(europe)%20(en%2cfr%2cde%2ces).z64"
+      ]
+    },
+    "legend-of-zelda-the-oracle-of-seasons": {
+      "path": "/games/retroclassic-mostly-emulated/legend-of-zelda-the-oracle-of-seasons",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@1ca795b68102608efdc913f2cdb287bb7e574243/legend%20of%20zelda%2c%20the%20-%20oracle%20of%20seasons%20(usa%2c%20australia).zip"
+      ]
+    },
+    "little-alchemy-2": {
+      "path": "/games/html/little-alchemy-2",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/multiverseg/littlealchemy2@main"
+      ]
+    },
+    "lock-the-door": {
+      "path": "/games/html/lock-the-door",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [
+        "emscripten-fs /userfs"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@027a7fc4b20820dc401547a74cf4f2ee875cd3e2/lock%20the%20door"
+      ]
+    },
+    "madalin-stunt-cars-2": {
+      "path": "/games/html/madalin-stunt-cars-2",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-create-instance",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@79091a3feb921044b3597bd32cea7357b43e2d9c/madalin-stunt-cars-2-main",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@79091a3feb921044b3597bd32cea7357b43e2d9c/madalin-stunt-cars-2-main/streamingassets"
+      ]
+    },
+    "madalin-stunt-cars-multiplayer": {
+      "path": "/games/html/madalin-stunt-cars-multiplayer",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-create-instance",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@79091a3feb921044b3597bd32cea7357b43e2d9c/madalincarmulti",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@79091a3feb921044b3597bd32cea7357b43e2d9c/madalincarmulti/streamingassets"
+      ]
+    },
+    "madden-nfl-2001": {
+      "path": "/games/retroclassic-mostly-emulated/madden-nfl-2001",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@30884886205950003acc451da53cbb940cbda522/madden%20nfl%202001%20(usa).zip"
+      ]
+    },
+    "mario-kart-ds": {
+      "path": "/games/retroclassic-mostly-emulated/mario-kart-ds",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@822fd2a01b715b00d0617e376e8510437fc9abfd/mario%20kart%20ds%20(usa%2c%20australia)%20(en%2cfr%2cde%2ces%2cit).zip"
+      ]
+    },
+    "mario-party-2": {
+      "path": "/games/retroclassic-mostly-emulated/mario-party-2",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugss@c88fc400f04b77c4cceab3e82b81bb3999abb450/mario%20party%202%20(usa)/mario%20party%202%20(usa).z64"
+      ]
+    },
+    "mario-party-ds": {
+      "path": "/games/retroclassic-mostly-emulated/mario-party-ds",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@064b29dbf9641c9eb521dfa693b06fc81f9dfffe/mario%20party%20ds%20(usa).zip"
+      ]
+    },
+    "minecaves": {
+      "path": "/games/flash/minecaves",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-inert",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/shayderrr/portsv2@main/swf_files/uashobgac0v9ab.swf"
+      ]
+    },
+    "minecraft-1-8-8-fixed": {
+      "path": "/games/minecraft/minecraft-1-8-8-fixed",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [],
+      "assets": []
+    },
+    "moto3xm": {
+      "path": "/games/html/moto3xm",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-snapshot",
+      "storage": [],
+      "assets": []
+    },
+    "net-attack": {
+      "path": "/games/html/net-attack",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-create-instance",
+      "storage": [],
+      "assets": [
+        "bitbucket.org/epicgaming/gamesepic/raw/99d0730aa66eeb2cf4b9405479ec95d0a563ee34/unity/net.attackwebgl.data",
+        "raw.githubusercontent.com/stinkalistic/junk/refs/heads/main/net.attack/build/net.attackwebgl.wasm"
+      ]
+    },
+    "nfs-mw": {
+      "path": "/games/retroclassic-mostly-emulated/nfs-mw",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@e1e36e64e4eacc7d3d3cf0986eccffb6e50f4e02/need%20for%20speed%20-%20most%20wanted%20(usa%2c%20europe)%20(en%2cfr%2cde%2cit).zip"
+      ]
+    },
+    "nintendogs-lab-friends": {
+      "path": "/games/retroclassic-mostly-emulated/nintendogs-lab-friends",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@34d83d70ac983bf3856d47ef5f97859c224463e0/nintendogs%20-%20lab%20%26%20friends%20(usa%2c%20australia).zip"
+      ]
+    },
+    "not-your-pawn": {
+      "path": "/games/html/not-your-pawn",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-create-instance",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/not%20your%20pawn",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/not%20your%20pawn/build/webbuild1.data",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/not%20your%20pawn/build/webbuild1.framework.js",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/not%20your%20pawn/build/webbuild1.wasm",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/not%20your%20pawn/streamingassets"
+      ]
+    },
+    "one-piece-fighting": {
+      "path": "/games/flash/one-piece-fighting",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/krmattsson/atom-shell@cb4640e91cdbabb4c16b6536db4bbb1c33dc4df5/lib/oncepiecefighting.swf"
+      ]
+    },
+    "oneshot": {
+      "path": "/games/html/oneshot",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [
+        "emscripten-fs /home/web_user/.config"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/67-factory/oneshotthing@main"
+      ]
+    },
+    "osu": {
+      "path": "/games/html/osu",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [
+        "localStorage osugamesettings"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubblfan/osu"
+      ]
+    },
+    "ovo": {
+      "path": "/games/html/ovo",
+      "origin": "own",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [
+        "indexedDB _C2SaveStates",
+        "localStorage __c2save_"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/ovomod"
+      ]
+    },
+    "pages/homemenu-0": {
+      "path": "/homemenu#0",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [],
+      "assets": []
+    },
+    "pages/homemenu-1": {
+      "path": "/homemenu#1",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [],
+      "assets": []
+    },
+    "pages/homemenu-2": {
+      "path": "/homemenu#2",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [],
+      "assets": []
+    },
+    "papa-louie-night-hunt-2": {
+      "path": "/games/flash/papa-louie-night-hunt-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/jackilyna/nakamalab@279d6e0cd90ee876b4cca7e79851e01273a739ba/server/l33318.swf"
+      ]
+    },
+    "papa-louie-when-burgers-attack": {
+      "path": "/games/flash/papa-louie-when-burgers-attack",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/supaub/interstellar-3@8a13c735e7df6d86602b354e45c090405f21f45a/play/flash/swf/papalouie2.swf"
+      ]
+    },
+    "papa-louie-when-pizzas-attack": {
+      "path": "/games/flash/papa-louie-when-pizzas-attack",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/supaub/interstellar-3@8a13c735e7df6d86602b354e45c090405f21f45a/play/flash/swf/papalouie.swf"
+      ]
+    },
+    "papa-louie-when-sundaes-attack": {
+      "path": "/games/flash/papa-louie-when-sundaes-attack",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/elpatoranceo/papalouie3@a43394e1bb269ac958784d70a252a2328946893d/papalouie3.swf"
+      ]
+    },
+    "papas-bakeria": {
+      "path": "/games/flash/papas-bakeria",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/joshmerlino/shsg-pfile@82bf749f1807f294a619dc5c7b686bcdbdc35540/games/papas-bakeria.swf"
+      ]
+    },
+    "papas-burgeria": {
+      "path": "/games/flash/papas-burgeria",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-inert",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/ubg89/papasburgeria@gh-pages/yhiamnblkitevi.swf"
+      ]
+    },
+    "papas-cheeseeria": {
+      "path": "/games/flash/papas-cheeseeria",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bescr01/swf@e2ab9deab96c02aaa67e56334d34ccea3bbb8a3e/papa's%20cheeseria.swf"
+      ]
+    },
+    "papas-cupcakeira": {
+      "path": "/games/flash/papas-cupcakeira",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bescr01/swf@e2ab9deab96c02aaa67e56334d34ccea3bbb8a3e/papa's%20cupcakeria.swf"
+      ]
+    },
+    "papas-donuteria": {
+      "path": "/games/flash/papas-donuteria",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bcat1023/webprx@b2f2d5d966ed6d99734ea61c5a6a15c83140a93c/ffiles/p/d/papasdonuteria.swf"
+      ]
+    },
+    "papas-freezeria": {
+      "path": "/games/flash/papas-freezeria",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/loloniz/freezeria@9a00da26caa0977a3c0d068015611aa87eea5b35/papa_s_freezeria.swf"
+      ]
+    },
+    "papas-hot-doggeria": {
+      "path": "/games/flash/papas-hot-doggeria",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bescr01/swf@e2ab9deab96c02aaa67e56334d34ccea3bbb8a3e/papa's%20hot%20doggeria.swf"
+      ]
+    },
+    "papas-pancakeria": {
+      "path": "/games/flash/papas-pancakeria",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/teamnitrous/projectplatinum@bbdbab4e5ecae1bd832ce9cba0b23205a3ba5c8c/storage/swf/papas%20pancakeria.swf"
+      ]
+    },
+    "papas-pastaria": {
+      "path": "/games/flash/papas-pastaria",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/teamnitrous/projectplatinum@bbdbab4e5ecae1bd832ce9cba0b23205a3ba5c8c/storage/swf/papas%20pasteria.swf"
+      ]
+    },
+    "papas-pizzeria": {
+      "path": "/games/flash/papas-pizzeria",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/loloniz/pizzeria@25bdd5a9a06bf15786d3299b5a8f29555ca21491/papaspizzeria_v2.swf"
+      ]
+    },
+    "papas-scooperia": {
+      "path": "/games/flash/papas-scooperia",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bescr01/swf@e2ab9deab96c02aaa67e56334d34ccea3bbb8a3e/papa's%20scooperia.swf"
+      ]
+    },
+    "papas-sushiria": {
+      "path": "/games/flash/papas-sushiria",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bescr01/swf@e2ab9deab96c02aaa67e56334d34ccea3bbb8a3e/papa's%20sushiria.swf"
+      ]
+    },
+    "papas-wingeria": {
+      "path": "/games/flash/papas-wingeria",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bescr01/swf@e2ab9deab96c02aaa67e56334d34ccea3bbb8a3e/papa's%20wingeria.swf"
+      ]
+    },
+    "paper-io-2": {
+      "path": "/games/html/paper-io-2",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-snapshot",
+      "storage": [],
+      "assets": []
+    },
+    "paper-mario": {
+      "path": "/games/retroclassic-mostly-emulated/paper-mario",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugss@69e5df0bdfad91580779ec98ca18841e753145fd/paper%20mario%20(usa)%20(2)/paper%20mario%20(usa).z64"
+      ]
+    },
+    "pcli-mc": {
+      "path": "/games/minecraft/pcli-mc",
+      "origin": "shared",
+      "kind": "loader",
+      "variant": "loader-split-parts",
+      "storage": [],
+      "assets": []
+    },
+    "peacekeeper": {
+      "path": "/games/flash/peacekeeper",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/stinkalistic/flash-games@main/621239_lb_a10.swf"
+      ]
+    },
+    "peggle": {
+      "path": "/games/flash/peggle",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-other",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/stinkalistic/ugs@main/swfs/peggle",
+        "cdn.jsdelivr.net/gh/stinkalistic/ugs@main/swfs/peggle/peggle.swf"
+      ]
+    },
+    "pico-life": {
+      "path": "/games/retroclassic-mostly-emulated/pico-life",
+      "origin": "own",
+      "kind": "port",
+      "variant": "port-pico8",
+      "storage": [
+        "emscripten-fs /user_data"
+      ],
+      "assets": []
+    },
+    "plants-vs-zombies": {
+      "path": "/games/flash/plants-vs-zombies",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/sasa24s/sphere-compile@95d1d98dc38a920d02e6bbcf61620501b2bacfcb/tables/pvz_9_15.swf"
+      ]
+    },
+    "pokeclassic": {
+      "path": "/games/retroclassic-mostly-emulated/pokéclassic",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/pokemonhacker@main/cgzyuw.zip"
+      ]
+    },
+    "pokemon-crystal": {
+      "path": "/games/retroclassic-mostly-emulated/pokemon-crystal",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@13a9d8a407ade461b08ed56b0a683f22ae1aef96/pokemon%20-%20crystal%20version%20(usa).zip"
+      ]
+    },
+    "pokemon-sapphire": {
+      "path": "/games/retroclassic-mostly-emulated/pokemon-sapphire",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/dagggerrr/gba-host@8bc58eb70656d9ac3f4754be955df568ad11a273/gba-alt/pokemonsapphire.gba"
+      ]
+    },
+    "portal-flash": {
+      "path": "/games/flash/portal-flash",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/evansaurusrex/portal-flash@main/portal_wcs2.swf",
+        "cdn.jsdelivr.net/gh/supaub/interstellar-3@8a13c735e7df6d86602b354e45c090405f21f45a/play/flash/swf/portal.swf"
+      ]
+    },
+    "pullfrog": {
+      "path": "/games/retroclassic-mostly-emulated/pullfrog",
+      "origin": "own",
+      "kind": "port",
+      "variant": "port-pico8",
+      "storage": [
+        "emscripten-fs /user_data"
+      ],
+      "assets": []
+    },
+    "qwop": {
+      "path": "/games/flash/qwop",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/krmattsson/atom-shell@42ac61e5fd3b1dcf9dae92a4231fd3ceb75f6b29/docs/qwop.swf"
+      ]
+    },
+    "raft-wars": {
+      "path": "/games/flash/raft-wars",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/supaub/interstellar-3@8a13c735e7df6d86602b354e45c090405f21f45a/play/flash/swf/raftwars.swf"
+      ]
+    },
+    "raft-wars-2": {
+      "path": "/games/flash/raft-wars-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@03ae5a340e20d61038bf2b7bb749d8ae702183f1/raft-wars-2-14853.swf"
+      ]
+    },
+    "ragdoll-io": {
+      "path": "/games/html/ragdoll-io",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/gertdoro/kubeflow@cae221a7618ee671ab5f8aa8403f0e9921e4d1ab/releasing/ragdoll-io.json"
+      ]
+    },
+    "raze": {
+      "path": "/games/flash/raze",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@e5c199cdc7682e13d48bafb18b82425e25490c27/raze-5395.swf"
+      ]
+    },
+    "raze-2": {
+      "path": "/games/flash/raze-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/stinkalistic/flash-games@main/584983_raze_2__.swf"
+      ]
+    },
+    "reach-the-core": {
+      "path": "/games/flash/reach-the-core",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-direct-load",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/jackilyna/reshade@8909216e53040b9b8facf8fe7a58d202a0dcd628/res/core.swf"
+      ]
+    },
+    "red-ball": {
+      "path": "/games/flash/red-ball",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@083a486880746c027bc1c62d685c7b3052a90bc5/red%20ball%20-%20definitive%20edition.swf"
+      ]
+    },
+    "red-ball-2": {
+      "path": "/games/flash/red-ball-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@083a486880746c027bc1c62d685c7b3052a90bc5/red%20ball%202%20-%20definitive%20edition.swf"
+      ]
+    },
+    "resident-evil-3": {
+      "path": "/games/retroclassic-mostly-emulated/resident-evil-3",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/stinkalistic/ugs@main/roms/re3_/re3.chd"
+      ]
+    },
+    "retro-bowl": {
+      "path": "/games/retroclassic-mostly-emulated/retro-bowl",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/selenite-cc/selenite-old@9c743188888af0986c8c7b293dbac8f9e421a4ee/retrobowl"
+      ]
+    },
+    "return-man": {
+      "path": "/games/flash/return-man",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@dde02504e70ee58decf4d80f5443dd0463d1ee55/returnman1.swf"
+      ]
+    },
+    "rolling-sky": {
+      "path": "/games/html/rolling-sky",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/rolling-sky",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/rolling-sky/build/webgl.json"
+      ]
+    },
+    "run": {
+      "path": "/games/flash/run",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@ac4c12101769d255671f8c92fb2008d9459efb45/run_1.swf"
+      ]
+    },
+    "run-2": {
+      "path": "/games/flash/run-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-direct-load",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@f69cc42a2ca577ff18acdf1158d3dc6940afd3d3/run2.swf"
+      ]
+    },
+    "run-3": {
+      "path": "/games/html/run-3",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/vinmannie/run_3@gh-pages"
+      ]
+    },
+    "serving-up-madness": {
+      "path": "/games/flash/serving-up-madness",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "raw.githubusercontent.com/stinkalistic/ugs/refs/heads/main/swfs/servingupmadness.swf"
+      ]
+    },
+    "silk": {
+      "path": "/games/html/silk",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@c81e0934c16b6abe6c47b36b862ed26ce3a132a5/silk"
+      ]
+    },
+    "six-ways-to-die": {
+      "path": "/games/html/six-ways-to-die",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/six-ways-to-suffer-lolol"
+      ]
+    },
+    "slope": {
+      "path": "/games/html/slope",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/gn-math/assets@51462750d29b68ac1e33887c1bf13d9c478d5ead/198"
+      ]
+    },
+    "slope-2-player": {
+      "path": "/games/html/slope-2-player",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-create-instance",
+      "storage": [],
+      "assets": []
+    },
+    "sonic-3d-blast": {
+      "path": "/games/retroclassic-mostly-emulated/sonic-3d-blast",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugss@main/3d-blast/sonic%203d%20blast%20(usa).zip"
+      ]
+    },
+    "spacebar-clicker": {
+      "path": "/games/html/spacebar-clicker",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-snapshot",
+      "storage": [
+        "localStorage spacebar_clicker_game"
+      ],
+      "assets": []
+    },
+    "stack": {
+      "path": "/games/html/stack",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "codepen-snippet",
+      "storage": [],
+      "assets": []
+    },
+    "starlikecli": {
+      "path": "/games/minecraft/starlikecli",
+      "origin": "shared",
+      "kind": "loader",
+      "variant": "loader-split-parts",
+      "storage": [],
+      "assets": []
+    },
+    "street-fighters-3": {
+      "path": "/games/retroclassic-mostly-emulated/street-fighters-3",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@a3b0ea52357b0aa94b7acf145c52494035722022/street%20fighter%20alpha%203%20(usa).zip"
+      ]
+    },
+    "super-mario-64": {
+      "path": "/games/retroclassic-mostly-emulated/super-mario-64",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/clsm64@139e09e38eb3e7783095eee30fdf75b18ee59e02/super%20mario%2064%20(usa).zip"
+      ]
+    },
+    "super-mario-bros-c64": {
+      "path": "/games/retroclassic-mostly-emulated/super-mario-bros-c64",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/ap-math-class/exams@main/c64/super_mario_bros_64_-_zeropaige.crt"
+      ]
+    },
+    "super-smash-flash": {
+      "path": "/games/flash/super-smash-flash",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/a456pur/seraph@ae2fcc6d6a9cd051654fcc0519080db1f79cf2a7/games/supersmashflash/supersmash.swf"
+      ]
+    },
+    "super-smash-flash-2": {
+      "path": "/games/flash/super-smash-flash-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/krmattsson/azurenaming@0d162ac92aa303b9fe7c30988877cb5025c7183a/pages/ssf2-0.4a.swf"
+      ]
+    },
+    "sushi-cat": {
+      "path": "/games/flash/sushi-cat",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@e0b7a03ba148ad1d6791ceedd4a0dca2947a77d8/sushicat.swf"
+      ]
+    },
+    "taco-stand": {
+      "path": "/games/html/taco-stand",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-split-parts",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/netclassroom/998800@main/n/streamingassets"
+      ]
+    },
+    "takeover": {
+      "path": "/games/flash/takeover",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@2da7b502177918d24f9d7bff08f94a20a81a1ba0/takeover-138805661.swf"
+      ]
+    },
+    "tetris-retro": {
+      "path": "/games/retroclassic-mostly-emulated/tetris",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@35728ab339fe19751152ee79e06fe3b419bd8b59/tetris%20(usa).zip"
+      ]
+    },
+    "the-impossible-game": {
+      "path": "/games/flash/the-impossible-game",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/mmtrucefacts/whitespider@64d398118cd6d83f82b111af4972f8a6d07fc167/games/flash/the-impossible-game-lite.swf"
+      ]
+    },
+    "the-oregon-trail": {
+      "path": "/games/retroclassic-mostly-emulated/the-oregon-trail",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-emularity-dosbox",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/dosbox",
+        "cdn.jsdelivr.net/gh/bubbls/dosbox/js/font.zip",
+        "cdn.jsdelivr.net/gh/bubbls/dosbox/softs/oregon.zip"
+      ]
+    },
+    "there-is-no-game": {
+      "path": "/games/html/there-is-no-game",
+      "origin": "own",
+      "kind": "html5",
+      "variant": "html5-snapshot",
+      "storage": [
+        "indexedDB _C2SaveStates",
+        "localStorage __c2save_"
+      ],
+      "assets": []
+    },
+    "tony-hawks-pro-skater": {
+      "path": "/games/retroclassic-mostly-emulated/tony-hawks-pro-skater",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/abdess/retroarch_system@5f96368f6dbad5851cdb16a5041fefec4bdcd305/sony%20-%20playstation/scph5501.bin",
+        "cdn.jsdelivr.net/gh/bubbls/ugss@2fc3907ff86a6758296508c4ecafe087a2ccd96e/tony%20hawk%20pro%20skater/tony%20hawk's%20pro%20skater%20(usa).chd"
+      ]
+    },
+    "totm": {
+      "path": "/games/html/totm",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/tomb",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/tomb/totm.json"
+      ]
+    },
+    "touhou-1": {
+      "path": "/games/retroclassic-mostly-emulated/touhou-1",
+      "origin": "shared",
+      "kind": "port",
+      "variant": "port-emscripten",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/yksoft1/yksoft1.github.io@master/dosboxxem-demo"
+      ]
+    },
+    "touhou-2": {
+      "path": "/games/retroclassic-mostly-emulated/touhou-2",
+      "origin": "shared",
+      "kind": "port",
+      "variant": "port-emscripten",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/yksoft1/yksoft1.github.io@master/dosboxxem-demo"
+      ]
+    },
+    "touhou-3": {
+      "path": "/games/retroclassic-mostly-emulated/touhou-3",
+      "origin": "shared",
+      "kind": "port",
+      "variant": "port-emscripten",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/yksoft1/yksoft1.github.io@master/dosboxxem-demo"
+      ]
+    },
+    "touhou-4": {
+      "path": "/games/retroclassic-mostly-emulated/touhou-4",
+      "origin": "shared",
+      "kind": "port",
+      "variant": "port-emscripten",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/yksoft1/yksoft1.github.io@master/dosboxxem-demo"
+      ]
+    },
+    "touhou-5": {
+      "path": "/games/retroclassic-mostly-emulated/touhou-5",
+      "origin": "shared",
+      "kind": "port",
+      "variant": "port-emscripten",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/yksoft1/yksoft1.github.io@master/dosboxxem-demo"
+      ]
+    },
+    "ultima-i-the-first-age-of-darkness": {
+      "path": "/games/retroclassic-mostly-emulated/ultima-i-the-first-age-of-darkness",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-emularity-dosbox",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/dosbox@main",
+        "cdn.jsdelivr.net/gh/bubbls/dosbox@main/js/font.zip",
+        "cdn.jsdelivr.net/gh/bubbls/dosbox@main/softs/ultima1.zip"
+      ]
+    },
+    "vex": {
+      "path": "/games/flash/vex",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/susorodni/swfgalaxy@a8aa0dc864c6e9b964ab966bc49f9b077401b8fb/games/vex.swf"
+      ]
+    },
+    "vex-2": {
+      "path": "/games/flash/vex-2",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-bare-embed",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubblfan/vex@0a8c9667e3ca81b70d82b388130fb75c65ad6699/2/vex2.swf"
+      ]
+    },
+    "vex-3-xmas-edition": {
+      "path": "/games/html/vex-3-xmas-edition",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubblfan/vex/3-xmas"
+      ]
+    },
+    "vex-4": {
+      "path": "/games/html/vex-4",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-snapshot",
+      "storage": [],
+      "assets": []
+    },
+    "waterworks": {
+      "path": "/games/html/waterworks",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [
+        "localStorage options",
+        "localStorage save",
+        "localStorage scriptwelder_waterworks_options",
+        "localStorage scriptwelder_waterworks_save",
+        "localStorage scriptwelder_waterworks_state",
+        "localStorage state"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubblfan/google-class@main/waterworks"
+      ]
+    },
+    "webfishing": {
+      "path": "/games/html/webfishing",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubblfan/web-port@main/web-fishing"
+      ]
+    },
+    "whack-the-thief": {
+      "path": "/games/flash/whack-the-thief",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-dollar1-active",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@ee4beef9317f825b9281b99aa74b28a28e6a2451/whack-the-thief-2016urlfix2.swf"
+      ]
+    },
+    "winter-falling": {
+      "path": "/games/html/winter-falling",
+      "origin": "shared",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@54a510a80184f0d5fe1865ddddede69de1df1ef6/winter%20falling",
+        "cdn.jsdelivr.net/gh/bubbls/ugs-assets@54a510a80184f0d5fe1865ddddede69de1df1ef6/winter%20falling/build/new%20folder.json"
+      ]
+    },
+    "wordle": {
+      "path": "/games/html/wordle",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-snapshot",
+      "storage": [
+        "localStorage mode",
+        "localStorage settings",
+        "localStorage state-${e}",
+        "localStorage state-${e}-h",
+        "localStorage state-${t}",
+        "localStorage state-${t}-h",
+        "localStorage stats-${e}",
+        "localStorage stats-${t}",
+        "localStorage version"
+      ],
+      "assets": []
+    },
+    "zelda-2-the-legend-of-link": {
+      "path": "/games/retroclassic-mostly-emulated/zelda-2-the-legend-of-link",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@d9b4b1c202fd481690d67373ea7c7b91bddff189/zelda%20ii%20-%20the%20adventure%20of%20link%20(usa).zip"
+      ]
+    },
+    "zen-word": {
+      "path": "/games/html/zen-word",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-base-tag",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubblfan/braybray/zen-word"
+      ]
+    },
+    "zrist": {
+      "path": "/games/html/zrist",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-snapshot",
+      "storage": [],
+      "assets": []
+    }
+  }
+}

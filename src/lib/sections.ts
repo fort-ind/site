@@ -53,5 +53,6 @@ export interface SectionData {
   overlay?: boolean;
   bgImage?: string;
   divider?: boolean;
+  spotlight?: boolean;
   rows: SectionRow[];
 }

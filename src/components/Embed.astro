@@ -9,8 +9,10 @@ interface Props {
 }
 
 const { embed, title, mode, aspect } = Astro.props;
-if (!['hosted', 'iframe', 'swf'].includes(embed.type))
-  throw new Error(`embed type "${embed.type}" (${embed.src}) is not supported yet`);
+if (embed.type === 'rom' || embed.type === 'html')
+  throw new Error(
+    `embed type "${embed.type}" (${embed.src.slice(0, 80)}) isn't served from the site; host it on the play origin with pnpm add-game and use a "hosted" embed`,
+  );
 const height = mode === 'block' && !aspect ? embed.height : undefined;
 const vars = [
   height ? `--embed-height:${height}px` : '',
@@ -20,7 +22,14 @@ const vars = [
   .join(';');
 ---
 
-{embed.type === 'swf' ? (
+{embed.type === 'link' ? (
+  <div class="embed embed-link style-1" data-mode={mode}>
+    <a class="button" href={embed.src} target="_blank" rel="noopener">
+      <span class="gs-btn-label">{title}</span>
+      <i aria-hidden="true">open_in_new</i>
+    </a>
+  </div>
+) : embed.type === 'swf' ? (
   <>
     <div
       class="embed embed-swf"

@@ -2,13 +2,9 @@ import { chromium, type Browser } from 'playwright';
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ARCHIVE_DIR, ROOT, SCRAPE, flags, log, readJson, readJsonOr, sleep, writeJson } from '../lib/common.ts';
-import { GPU_ARGS, newGameContext, renderInHarness } from '../lib/render.ts';
+import { ERROR_HOOKS, GPU_ARGS, SDK_WORDS, newGameContext, renderInHarness } from '../lib/render.ts';
 import { DECISIONS, applyFixE, removeApprovedScripts, scriptTags } from './transforms.ts';
 
-const ERROR_HOOKS = `window.__errs = [];
-window.addEventListener('error', function (e) { window.__errs.push(String((e && (e.message || (e.error && e.error.message))) || 'error')); });
-window.addEventListener('unhandledrejection', function (e) { window.__errs.push('unhandled rejection: ' + String(e && e.reason && (e.reason.message || e.reason))); });`;
-const SDK_WORDS = /\b(sdk|gdApi|SDK_|CrazyGames|CrazySDK|modloader)\b/i;
 const AD_HOSTS =
   /imasdk|doubleclick|googlesyndication|gamemonetize|crazygames|2mdn\.net|google-analytics|googletagmanager/;
 
@@ -170,7 +166,7 @@ async function main() {
   const site = await readJson<any>(path.join(ROOT, 'src', 'data', 'site.json'));
   if (!f['fix-e'] && typeof f.pairs !== 'string')
     throw new Error(
-      'Usage: pnpm games:render-check --fix-e [--only=slug,slug]  |  pnpm games:render-check "--pairs=<slug>=<archive file or .swf URL>;..."',
+      'Usage: pnpm tsx scripts/normalize-games/render-check.ts --fix-e [--only=slug,slug]  |  pnpm tsx scripts/normalize-games/render-check.ts "--pairs=<slug>=<archive file or .swf URL>;..."',
     );
   const browser = await chromium.launch({ headless: true, args: GPU_ARGS });
   if (f['fix-e']) await fixE(browser, site, typeof f.only === 'string' ? f.only.split(',') : null);

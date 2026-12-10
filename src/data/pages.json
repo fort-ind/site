@@ -502,6 +502,7 @@
           "id": "h.36cbf6700daf785e_10",
           "style": 1,
           "bgImage": "/img/83ada8ce8882.png",
+          "spotlight": true,
           "rows": [
             {
               "cells": [
@@ -5415,7 +5416,7 @@
                   "blocks": [
                     {
                       "type": "text",
-                      "html": "<h2 style=\"text-align: center\"><span style=\"color: #1c4587\">Features/Games added</span></h2><p>and here we are once again.. close to the end of the year :D&nbsp;</p><p>added Serving Up Madness</p><p>added Peacekeeper</p><p>added Learn to Fly Idle&nbsp;</p><p>added MineCaves</p><p>added Fancy Pants Adventure</p><p>added Fancy Pants Adventure 2</p><p>added 10 Minutes Till Dawn&nbsp;</p><p>added 12 Mini Battles</p><p>added 10 Bullets</p><p>added Binding of Isaac Wrath of The Lamb</p><h2 style=\"text-align: center\"><span style=\"color: #1c4587\">Fixed</span></h2><p>fixed fort.social getting stuck on a login loop</p><p>fixed fort.desktop crashing during a bio update</p><p>improve JSON handling in the html runner</p><p>setup dependeincy injection for fort.ind on the web</p>"
+                      "html": "<h2 style=\"text-align: center\"><span style=\"color: #1c4587\">Features/Games added</span></h2><p>and here we are once again.. close to the end of the year :D&nbsp;</p><new-games></new-games><p>added Serving Up Madness</p><p>added Peacekeeper</p><p>added Learn to Fly Idle&nbsp;</p><p>added MineCaves</p><p>added Fancy Pants Adventure</p><p>added Fancy Pants Adventure 2</p><p>added 10 Minutes Till Dawn&nbsp;</p><p>added 12 Mini Battles</p><p>added 10 Bullets</p><p>added Binding of Isaac Wrath of The Lamb</p><h2 style=\"text-align: center\"><span style=\"color: #1c4587\">Fixed</span></h2><p>fixed fort.social getting stuck on a login loop</p><p>fixed fort.desktop crashing during a bio update</p><p>improve JSON handling in the html runner</p><p>setup dependeincy injection for fort.ind on the web</p>"
                     }
                   ]
                 }

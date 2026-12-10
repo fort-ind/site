@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { emulatorPath, gamePath } from './games';
 import navJson from '../data/nav.json';
 import pagesJson from '../data/pages.json';
 
@@ -52,7 +53,7 @@ export function canonicalPath(raw: string): string {
 }
 
 export function nest(entries: Entry[]): NavNode[] {
-  const sorted = [...entries].sort((a, b) => a.order - b.order);
+  const sorted = [...entries].sort((a, b) => a.order - b.order || a.label.localeCompare(b.label));
   const nodes = new Map(
     sorted.map((e) => [e.path, { label: e.label, href: e.path, children: [], active: false, open: false } as NavNode]),
   );
@@ -70,31 +71,28 @@ async function resolve(items: RawItem[]): Promise<NavNode[]> {
   const out: NavNode[] = [];
   for (const item of items) {
     if (item.kind === 'games') {
-      const games = await getCollection(
-        'games',
-        ({ data }) => data.category === item.category && !data.hidden && !!data.path,
-      );
+      const games = await getCollection('games', ({ data }) => data.category === item.category && !data.hidden);
       out.push({
         label: item.label,
         children: nest(
-          games.map(({ data }) => ({
-            label: data.title,
-            path: data.path!,
-            order: data.order ?? Number.MAX_SAFE_INTEGER,
+          games.map((g) => ({
+            label: g.data.title,
+            path: gamePath(g),
+            order: g.data.order ?? Number.MAX_SAFE_INTEGER,
           })),
         ),
         active: false,
         open: false,
       });
     } else if (item.kind === 'emulators') {
-      const emulators = await getCollection('emulators', ({ data }) => !data.hidden && !!data.path);
+      const emulators = await getCollection('emulators', ({ data }) => !data.hidden);
       out.push({
         label: item.label,
         children: nest(
-          emulators.map(({ data }) => ({
-            label: data.title,
-            path: data.path!,
-            order: data.order ?? Number.MAX_SAFE_INTEGER,
+          emulators.map((e) => ({
+            label: e.data.title,
+            path: emulatorPath(e),
+            order: e.data.order ?? Number.MAX_SAFE_INTEGER,
           })),
         ),
         active: false,

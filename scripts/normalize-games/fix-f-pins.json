@@ -1,6 +1,5 @@
 {
   "generatedAt": "2026-12-01T23:24:18.343Z",
-  "note": "",
   "mirrorPrefix": "/_mirror/gh",
   "repos": [
     {
@@ -10,7 +9,6 @@
       "ref": "9a23fbb2373d743a564873251cbb57736ebc1f73",
       "repoExists": false,
       "commit": null,
-      "resolvedFrom": "GitHub repo not found",
       "files": [],
       "bytes": 0
     },
@@ -21,7 +19,6 @@
       "ref": "main",
       "repoExists": true,
       "commit": "2f539ec798e96ce80f472cc85a89dc172ace4893",
-      "resolvedFrom": "main → 2f539ec (git ls-remote)",
       "files": [
         "113/assets/S6uyw4BMUTPHjx4wXg-BEhtfm5r.woff2",
         "113/assets/index-Tc6MTS1z.js",
@@ -42,7 +39,6 @@
       "ref": "main",
       "repoExists": true,
       "commit": "38f40924ae70b843f3d4d0a5dc3d6ba13ca3a461",
-      "resolvedFrom": "main → 38f4092 (git ls-remote)",
       "files": [
         "assets.epk",
         "classes.min.js",
@@ -57,7 +53,6 @@
       "ref": "29a37461f0f89719e57624d8c3d22dca4c4d6229",
       "repoExists": false,
       "commit": null,
-      "resolvedFrom": "GitHub repo not found",
       "files": [],
       "bytes": 0
     },
@@ -68,7 +63,6 @@
       "ref": "f28f51eec067dd7ecb9e4f1c4d998f96a1538554",
       "repoExists": false,
       "commit": null,
-      "resolvedFrom": "GitHub repo not found",
       "files": [],
       "bytes": 0
     },
@@ -79,7 +73,6 @@
       "ref": "04ad6c2f2105a87dec4af0aba1ca38bca4946a53",
       "repoExists": false,
       "commit": null,
-      "resolvedFrom": "GitHub repo not found",
       "files": [],
       "bytes": 0
     },
@@ -90,7 +83,6 @@
       "ref": "51462750d29b68ac1e33887c1bf13d9c478d5ead",
       "repoExists": true,
       "commit": "51462750d29b68ac1e33887c1bf13d9c478d5ead",
-      "resolvedFrom": "pinned commit in the game file",
       "files": [
         "198/Build/UnityLoader.js",
         "198/Build/WEB1.2.1.data.unityweb.part1",

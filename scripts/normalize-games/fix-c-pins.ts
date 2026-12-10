@@ -41,7 +41,6 @@ async function main() {
       continue;
     }
     if (BLOCKED_JSDELIVR_USERS.some((u) => u.toLowerCase() === m[2].toLowerCase()) && f.provider === 'jsdelivr-gh') {
-      skipped.push({ url: f.url, reason: 'jsDelivr-blocked user: handled by Fix F' });
       continue;
     }
     const from = m[0].replace(/\/$/, '');
@@ -54,7 +53,6 @@ async function main() {
   }
   const out = {
     generatedAt: new Date().toISOString(),
-    note: '',
     rules: [...rules.values()]
       .sort((a, b) => a.from.localeCompare(b.from))
       .map((r) => ({ from: r.from, to: r.to, provider: r.provider, files: r.users.size })),

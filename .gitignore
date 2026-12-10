@@ -16,6 +16,7 @@ docs/
 test-results/
 playwright-report/
 games-inbox/done/
+/.ingest/
 TODO.md
 todo.md
 /scripts/scrape/

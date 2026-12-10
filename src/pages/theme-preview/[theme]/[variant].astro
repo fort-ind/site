@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ContentPage from '../../../components/page/ContentPage.astro';
 import EmbedPage from '../../../components/page/EmbedPage.astro';
 import ThemeDemo from '../../../components/preview/ThemeDemo.astro';
+import { gamePath } from '../../../lib/games';
 import { pageRecord } from '../../../lib/pages';
 import { themeNames } from '../../../lib/theme';
 
@@ -22,7 +23,7 @@ if (!game) throw new Error(`theme preview: no game with slug "${PREVIEW_GAME}"`)
 {variant === 'game' && (
   <EmbedPage
     title={game.data.title}
-    path={game.data.path!}
+    path={gamePath(game)}
     embed={game.data.embed}
     footer={game.data.footer ?? false}
     theme={theme}

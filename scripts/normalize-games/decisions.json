@@ -40,22 +40,22 @@
     "scripts": [
       {
         "url": "https://cdn.jsdelivr.net/gh/st39/sdk@main/sdkjs.js",
-        "name": "st39/sdk sdk.js: GameMonetize ad SDK (loads DoubleClick / Google IMA video ads)",
+        "name": "GameMonetize ad SDK",
         "stub": "stubs/gamemonetize-sdk.js"
       },
       {
         "url": "https://cdn.jsdelivr.net/gh/st39/sdk@main/sdk.js",
-        "name": "st39/sdk sdk.js: GameMonetize ad SDK (loads DoubleClick / Google IMA video ads)",
+        "name": "GameMonetize ad SDK",
         "stub": "stubs/gamemonetize-sdk.js"
       },
       {
         "url": "https://cdn.jsdelivr.net/gh/Arjun99ab/ovo@main/src/modloaders/modloader.js",
-        "name": "OvO mod loader from Arjun99ab/ovo@main (floating): adds a mod menu and loads third-party mod code",
+        "name": "OvO mod loader",
         "stub": "stubs/ovo-modloader.js"
       },
       {
         "url": "https://sdk.crazygames.com/crazygames-sdk-v1.js",
-        "name": "CrazyGames SDK (ads/analytics SDK of the original portal)",
+        "name": "CrazyGames ad SDK",
         "stub": "stubs/crazygames-sdk-v1.js"
       }
     ]

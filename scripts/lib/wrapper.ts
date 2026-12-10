@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
 import vm from 'node:vm';
+import { getText } from './http.ts';
 
 export type RefKind =
   | 'base'
@@ -296,6 +297,14 @@ export function pinning(url: string): Pinning {
 
 const GENERIC_TITLES =
   /^(really cool flash game|game|games|untitled|document|index|play|loading|html5 game|unity webgl player.*|emulatorjs|slider)$/i;
+
+export function ugsConfig(html: string): { name: string | null; url: string | null; core: string | null } | null {
+  const block = html.match(/window\.gameconfig\s*=\s*\{([\s\S]*?)\}/)?.[1];
+  if (!block) return null;
+  const field = (name: string) =>
+    block.match(new RegExp(`\\b${name}\\s*:\\s*(["'])((?:\\\\.|(?!\\1)[^\\\\])*)\\1`))?.[2] ?? null;
+  return { name: field('name'), url: field('url'), core: field('core') };
+}
 
 export function metaInfo(html: string) {
   const $ = cheerio.load(html);
@@ -731,4 +740,167 @@ export function assetUrlSet(html: string): Set<string> {
     set.add(u.split('#')[0]);
   }
   return set;
+}
+
+export type ScriptCat =
+  | 'ruffle'
+  | 'emulator'
+  | 'unity'
+  | 'codepen-embed'
+  | 'tracker'
+  | 'google-leftover'
+  | 'library'
+  | 'game'
+  | 'known-extra'
+  | 'extra'
+  | 'blob'
+  | 'unknown';
+
+export const KNOWN_EXTRA: { re: RegExp; name: string; note: string; recommendation: string }[] = [
+  {
+    re: /\/cloak\.js(\?|$)/i,
+    name: 'cloak.js',
+    note: 'Tab-cloak + panic-key helper from another games site (a456pur/seraph). Reads a tabCloakPreset cookie and panicKey/panicUrl from localStorage, changes title/favicon, and on panic empties the page and navigates to panicUrl. Inside our game iframe nothing ever sets those values, and an iframe cannot change the tab title/favicon or navigate the tab.',
+    recommendation: 'recommended: remove (does nothing useful inside the game iframe)',
+  },
+  {
+    re: /s3\.amazonaws\.com\/.*scr\.js|\/scr\.js(\?|$)/i,
+    name: 'scr.js (S3)',
+    note: 'Script on an S3 bucket; purpose unknown. The bucket no longer exists (S3 answers NoSuchBucket), so anyone could re-register the bucket name and serve any script on play.fort1nd.com.',
+    recommendation: 'recommended: remove (dead URL, bucket-takeover risk)',
+  },
+];
+
+export function host(u: string) {
+  try {
+    return new URL(u).hostname.toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+export function ownerRepo(u: string): string | null {
+  const p = pinning(u);
+  if (p.owner && p.repo) return `${p.owner}/${p.repo}`.toLowerCase();
+  if (p.pkg) return `npm:${p.pkg}`;
+  if (p.provider === 'github-pages' && p.owner) return `${p.owner}.github.io`;
+  return null;
+}
+
+export function scriptCategory(url: string): ScriptCat {
+  const u = url.toLowerCase();
+  if (u.startsWith('blob:')) return 'blob';
+  if (KNOWN_EXTRA.some((k) => k.re.test(url))) return 'known-extra';
+  if (TRACKERS.some((t) => t.re.test(url))) return /jsapi/.test(u) ? 'google-leftover' : 'tracker';
+  if (EXTRA_PATTERNS.some((x) => x.re.test(url))) return 'extra';
+  if (/@ruffle-rs|ruffle-rs\/|\/ruffle(\.min)?\.js(\?|$)/.test(u)) return 'ruffle';
+  if (/emulatorjs|\/emu@|\/data\/loader\.js|emulator\.min\.js|browserfs|dosbox|emularity|\/js\/loader\.js/.test(u))
+    return 'emulator';
+  if (/unityloader|unityprogress|unityconfig|\.loader\.js|\.framework\.js|unityframework|templatedata/.test(u))
+    return 'unity';
+  if (/cpwebassets\.codepen\.io/.test(u)) return 'codepen-embed';
+  if (KNOWN_LIBS.test(u)) return 'library';
+  return 'game';
+}
+
+export const ENGINE_NOTES = {
+  ejs: 'EmulatorJS engine storage; shared by every EmulatorJS game on the origin, entries keyed per game/ROM',
+  ruffle: 'Ruffle stores Flash SharedObjects in localStorage keyed by the SWF path + object name',
+  unityIdbfs:
+    'Unity PlayerPrefs/saves; shared DB name for every Unity game on the origin, keyed by a hash of the build URL',
+  unityCache: 'Unity asset cache; shared DB, keyed by URL',
+};
+
+export function engineUses(kind: string): StorageUse[] {
+  if (kind === 'unity')
+    return [
+      { type: 'indexedDB', name: '/idbfs', where: 'Unity engine (known)', note: ENGINE_NOTES.unityIdbfs },
+      { type: 'indexedDB', name: 'UnityCache', where: 'Unity engine (known)', note: ENGINE_NOTES.unityCache },
+    ];
+  if (kind === 'flash')
+    return [
+      { type: 'localStorage', name: '<ruffle SharedObjects>', where: 'Ruffle (known)', note: ENGINE_NOTES.ruffle },
+    ];
+  return [];
+}
+
+const TEST_KEYS = /^(test|testingLocalStorage|__test__|_test|storageTest|localStorageTest|ls_test)$/i;
+
+export function isEngineWide(u: StorageUse) {
+  return !!u.note && /engine|shared|keyed/i.test(u.note);
+}
+
+export function clashKey(u: StorageUse, opts: { serviceWorkers?: boolean } = {}): string | null {
+  if (isEngineWide(u)) return null;
+  if (u.type === 'service-worker' && !opts.serviceWorkers) return null;
+  if (u.name.startsWith('<dynamic')) return null;
+  if (/^(getItem|setItem|removeItem|clear|key|length)$/.test(u.name) || u.name === 'EM_FS_') return null;
+  if (TEST_KEYS.test(u.name)) return null;
+  return `${u.type} ${u.name}`;
+}
+
+export function clashNames(uses: StorageUse[]): string[] {
+  return [...new Set(uses.map((u) => clashKey(u)).filter((k): k is string => !!k))].sort();
+}
+
+function merge(into: StorageUse[], more: StorageUse[]) {
+  for (const x of more) if (!into.some((y) => y.type === x.type && y.name === x.name)) into.push(x);
+}
+
+export async function scanStorage(html: string): Promise<{ uses: StorageUse[]; scanned: string[]; failed: string[] }> {
+  const cl = classify(html);
+  const uses = storageUses(html, 'wrapper');
+  const scanned: string[] = [];
+  const failed: string[] = [];
+  let refs = extractRefs(html).filter((r) => r.kind !== 'link');
+  if (cl.kind === 'loader') {
+    for (const r of refs.filter((x) => x.kind === 'fetch' && x.url && /^https?:/.test(x.url))) {
+      const res = await getText(r.url!);
+      if (!res.text) {
+        failed.push(r.url!);
+        continue;
+      }
+      scanned.push(r.url!);
+      merge(uses, storageUses(res.text, r.url!));
+      if (/<html|<script|<body/i.test(res.text))
+        for (const inner of extractRefs(res.text)) {
+          if (inner.kind === 'link') continue;
+          const abs = inner.relative ? safeUrl(inner.raw, r.url!) : inner.url;
+          if (abs) refs.push({ ...inner, url: abs, relative: false });
+        }
+    }
+  }
+  const ejsData = (cl.details as { pathtodata?: string | null }).pathtodata;
+  for (const r of refs) {
+    if (r.kind !== 'script' || !r.url || !/^https?:/.test(r.url)) continue;
+    if (scriptCategory(r.url) !== 'game') continue;
+    const res = await getText(r.url, 15 * 1024 * 1024);
+    if (!res.text) {
+      failed.push(r.url);
+      continue;
+    }
+    scanned.push(r.url);
+    merge(uses, storageUses(res.text, r.url));
+  }
+  if (cl.variant === 'emulated-ejs' && ejsData) {
+    for (const f of ['loader.js', 'emulator.min.js', 'src/storage.js', 'src/emulator.js']) {
+      const url = ejsData.replace(/\/?$/, '/') + f;
+      const res = await getText(url, 15 * 1024 * 1024);
+      if (!res.text || !res.status || res.status >= 400) continue;
+      merge(
+        uses,
+        storageUses(res.text, `EmulatorJS ${f} (${ejsData})`).map((u) => ({ ...u, note: ENGINE_NOTES.ejs })),
+      );
+    }
+  }
+  merge(uses, engineUses(cl.kind));
+  return { uses, scanned, failed };
+}
+
+function safeUrl(raw: string, base: string) {
+  try {
+    return new URL(raw, base).toString();
+  } catch {
+    return null;
+  }
 }

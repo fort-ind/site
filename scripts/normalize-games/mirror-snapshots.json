@@ -1,11 +1,9 @@
 {
   "generatedAt": "2026-12-01T23:24:18.345Z",
-  "note": "",
   "snapshots": [
     {
       "from": "https://cdn.jsdelivr.net/gh/bubblfan/emu@master",
       "to": "_mirror/gh/bubblfan/emu@master-2026-12-01",
-      "capturedFrom": "what the CDN served on 2026-12-01",
       "files": [
         "compression/extract7z.js",
         "compression/extractzip.js",
@@ -41,7 +39,6 @@
     {
       "from": "https://cdn.jsdelivr.net/gh/ap-math-class/emu@master",
       "to": "_mirror/gh/ap-math-class/emu@master-2026-12-01",
-      "capturedFrom": "what the CDN served on 2026-12-01",
       "files": [
         "compression/extract7z.js",
         "compression/extractzip.js",
@@ -57,7 +54,6 @@
     {
       "from": "https://cdnjs.cloudflare.com/ajax/libs/gsap/latest",
       "to": "_mirror/cdnjs/gsap@latest-2026-12-01",
-      "capturedFrom": "what the CDN served on 2026-12-01",
       "files": [
         "TweenMax.min.js"
       ]
@@ -65,7 +61,6 @@
     {
       "from": "https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest",
       "to": "_mirror/cdnjs/toastr.js@latest-2026-12-01",
-      "capturedFrom": "what the CDN served on 2026-12-01",
       "files": [
         "css/toastr.min.css",
         "toastr.min.js"
