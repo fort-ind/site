@@ -118,6 +118,13 @@
       "clash": [
         "localStorage version (vs wordle)"
       ]
+    },
+    "ancient-sins-html": {
+      "engine": "unity",
+      "clash": [
+        "emscripten-fs /idbfs (vs adventure-capitalist)",
+        "emscripten-fs /idbfs (vs ancient-sins)"
+      ]
     }
   }
 }

@@ -243,6 +243,22 @@
         "raw.githubusercontent.com/stinkalistic/junk/refs/heads/main/ancientsins/build/game.wasm.wasm"
       ]
     },
+    "ancient-sins-html": {
+      "path": "/games/html/ancient-sins-html",
+      "origin": "own",
+      "kind": "unity",
+      "variant": "unity-loader-snapshot",
+      "storage": [
+        "emscripten-fs /idbfs"
+      ],
+      "assets": [
+        "cdn.jsdelivr.net/gh/stinkalistic/junk@main/ancientsins/build/framework.js",
+        "cdn.jsdelivr.net/gh/stinkalistic/junk@main/ancientsins/build/loader.js",
+        "play.unity.com/api/v1/games/game/47fd837e-02d6-4618-ba66-e3f639f5da7d/build/66ffd07c-838f-458a-8865-19b8f71582fb/streaming",
+        "raw.githubusercontent.com/stinkalistic/junk/refs/heads/main/ancientsins/build/game.data.br",
+        "raw.githubusercontent.com/stinkalistic/junk/refs/heads/main/ancientsins/build/game.wasm.wasm"
+      ]
+    },
     "angry-birds": {
       "path": "/games/html/angry-birds",
       "origin": "shared",

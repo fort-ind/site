@@ -32,6 +32,10 @@
       "custom_domain": true
     },
     {
+      "pattern": "play-ancient-sins-html.fort1nd.com",
+      "custom_domain": true
+    },
+    {
       "pattern": "play-ascent.fort1nd.com",
       "custom_domain": true
     },

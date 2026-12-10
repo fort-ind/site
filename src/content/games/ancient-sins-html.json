@@ -1,0 +1,12 @@
+{
+  "title": "Ancient Sins",
+  "category": "html",
+  "slug": "ancient-sins-html",
+  "path": "/games/html/ancient-sins-html",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play-ancient-sins-html.fort1nd.com/index.html"
+  },
+  "added": "2026-12-10",
+  "kind": "unity"
+}
