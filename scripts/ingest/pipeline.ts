@@ -646,7 +646,9 @@ export async function finish(draft: Draft, data: SiteData, o: FinishOptions): Pr
             normalized = alt;
             r = r2;
             res.fixEStep = 2;
-            draft.notes.push('kept the original ad SDK script for this game: the game broke with the no-op stub (gotta love that pos)');
+            draft.notes.push(
+              'kept the original ad SDK script for this game: the game broke with the no-op stub (gotta love that pos)',
+            );
           } else {
             res.fixEStep = 3;
             r = await renderHosted({

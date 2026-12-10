@@ -24,7 +24,7 @@ The game area stays empty in `pnpm dev` until your pull request is merged and th
 
 | Way | Command |
 |---|---|
-| Ask me :D | `pnpm add-game` (with an empty `games-inbox/`) |
+| Ask me :D | `pnpm add-game` (with an empty `games-inbox/`). When it asks for the file, you can drag it into the terminal. |
 | One line | `pnpm add-game path/to/game.html --title "really cool Game" --category html` |
 | A URL | `pnpm add-game https://example.com/game/`: iframe. A CodePen pen becomes a CodePen embed, a `.swf` URL a Flash game, and a ROM URL (`.nes`, `.gba`, `.z64`, …) a hosted EmulatorJS page. |
 | Inbox | put files in `games-inbox/`, then `pnpm add-game`.|

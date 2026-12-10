@@ -289,14 +289,27 @@ async function main() {
         console.log(ci ? 'games-inbox/ is empty: nothing to do.' : USAGE);
         return;
       }
-      const answer = await p.ask('Game .html file, folder, game .json or URL');
-      if (!answer) return;
-      items.push({
-        input: inputFrom(answer.replace(/^["']|["']$/g, '')),
-        overrides: flags,
-        moveAfter: [],
-        label: answer,
-      });
+      for (;;) {
+        const answer = cleanPath(
+          await p.ask('Game .html file, folder, game .json or URL (drag the file here, or Enter to stop)'),
+        );
+        if (!answer) {
+          p.close();
+          return;
+        }
+        try {
+          const input = inputFrom(answer);
+          console.log(`  using ${input.type === 'url' ? input.url : input.path}`);
+          items.push({ input, overrides: flags, moveAfter: [], label: answer });
+          break;
+        } catch (e) {
+          console.log(`  ${(e as Error).message}. Try again.`);
+          if (p.ended) {
+            p.close();
+            return;
+          }
+        }
+      }
       full = true;
     }
   }
@@ -390,51 +403,88 @@ class Prompter {
   private rl: Interface | null = null;
   private lines: string[] = [];
   private waiting: ((line: string | null) => void) | null = null;
-  private closed = false;
+  ended = false;
 
-  private open() {
-    if (this.rl) return;
-    this.rl = createInterface({ input: process.stdin, terminal: !!process.stdin.isTTY });
-    this.rl.on('line', (line) => {
-      if (this.waiting) {
-        const w = this.waiting;
+  constructor(
+    private input: NodeJS.ReadableStream & { isTTY?: boolean } = process.stdin,
+    private output: NodeJS.WritableStream = process.stdout,
+  ) {}
+
+  private readTty(prompt: string): Promise<string | null> {
+    return new Promise((resolve) => {
+      const rl = createInterface({ input: this.input, output: this.output, terminal: true });
+      let done = false;
+      rl.on('SIGINT', () => {
+        rl.close();
+        this.output.write('\n');
+        process.exit(130);
+      });
+      rl.on('close', () => {
+        if (done) return;
+        done = true;
+        this.output.write('\n');
+        resolve(null);
+      });
+      rl.question(prompt, (answer) => {
+        done = true;
+        rl.close();
+        resolve(answer);
+      });
+    });
+  }
+
+  private readPiped(prompt: string): Promise<string | null> {
+    if (!this.rl) {
+      this.rl = createInterface({ input: this.input, terminal: false });
+      this.rl.on('line', (line) => {
+        if (this.waiting) {
+          const w = this.waiting;
+          this.waiting = null;
+          w(line);
+        } else this.lines.push(line);
+      });
+      this.rl.on('close', () => {
+        this.ended = true;
+        this.waiting?.(null);
         this.waiting = null;
-        w(line);
-      } else this.lines.push(line);
-    });
-    this.rl.on('close', () => {
-      this.closed = true;
-      this.waiting?.(null);
-      this.waiting = null;
+      });
+    }
+    this.output.write(prompt);
+    const next: Promise<string | null> = this.lines.length
+      ? Promise.resolve(this.lines.shift()!)
+      : this.ended
+        ? Promise.resolve(null)
+        : new Promise((resolve) => (this.waiting = resolve));
+    return next.then((line) => {
+      this.output.write(`${line ?? ''}\n`);
+      return line;
     });
   }
 
-  private next(): Promise<string | null> {
-    this.open();
-    if (this.lines.length) return Promise.resolve(this.lines.shift()!);
-    if (this.closed) return Promise.resolve(null);
-    return new Promise((resolve) => (this.waiting = resolve));
-  }
-
-  async ask(question: string, fallback = ''): Promise<string> {
-    process.stdout.write(`${question}${fallback ? ` [${fallback}]` : ''}: `);
-    const line = await this.next();
-    if (line === null) process.stdout.write('\n');
-    else if (!process.stdin.isTTY) process.stdout.write(`${line}\n`);
+  private async read(question: string, fallback: string): Promise<string> {
+    if (this.ended) return fallback;
+    const prompt = `${question}${fallback ? ` [${fallback}]` : ''}: `;
+    const line = this.input.isTTY ? await this.readTty(prompt) : await this.readPiped(prompt);
+    if (line === null) this.ended = true;
     return line?.trim() || fallback;
   }
 
+  async ask(question: string, fallback = ''): Promise<string> {
+    this.output.write('\n');
+    return this.read(question, fallback);
+  }
+
   async choose<T extends string>(question: string, options: T[], fallback: T): Promise<T> {
-    console.log(question);
-    options.forEach((o, i) => console.log(`  ${i + 1}) ${o}${o === fallback ? '  (guess)' : ''}`));
+    this.output.write(`\n${question}\n`);
+    options.forEach((o, i) => this.output.write(`  ${i + 1}) ${o}${o === fallback ? '  (guess)' : ''}\n`));
     for (;;) {
-      const a = await this.ask('pick a number, or press Enter for the guess', String(options.indexOf(fallback) + 1));
+      const a = await this.read('pick a number, or press Enter for the guess', String(options.indexOf(fallback) + 1));
       const n = Number(a);
       if (Number.isInteger(n) && n >= 1 && n <= options.length) return options[n - 1];
       const byName = options.find((o) => o.toLowerCase() === a.toLowerCase());
       if (byName) return byName;
-      if (this.closed) return fallback;
-      console.log(`  "${a}" isn't one of the choices`);
+      if (this.ended) return fallback;
+      this.output.write(`  "${a}" isn't one of the choices\n`);
     }
   }
 
@@ -446,6 +496,15 @@ class Prompter {
   close() {
     this.rl?.close();
   }
+}
+
+function cleanPath(answer: string) {
+  const p = answer
+    .trim()
+    .replace(/^&\s*/, '')
+    .replace(/^["']|["']$/g, '')
+    .trim();
+  return process.platform === 'win32' ? p.replace(/^\/([a-zA-Z])\//, '$1:/') : p;
 }
 
 const rel = (f: string | null) => (f ? path.relative(ROOT, f).replace(/\\/g, '/') : '');
@@ -521,7 +580,7 @@ function details(r: Result): Line[] {
     if (r.uploaded.length)
       lines.push([
         'uploaded',
-        `${sent} file(s) to R2, read back and checked${already ? ` (${already} shared mirror file(s) were already there)` : ''}`,
+        `${sent} file(s) to R2, ${already ? ` (${already} shared mirror file(s) were already there)` : ''}`,
       ]);
     if (r.staged.length)
       lines.push([
