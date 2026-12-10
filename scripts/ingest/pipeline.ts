@@ -1,85 +1,65 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { getText } from '../lib/http.ts';
 import {
-  clashNames,
-  scanStorage,
   classify,
+  clashNames,
+  extractRefs,
   metaInfo,
   normName,
   pinning,
-  extractRefs,
+  scanStorage,
   type Classification,
 } from '../lib/wrapper.ts';
-import { hostnameSafe, ownOriginUrl, GAME_ORIGIN_DIR, type OwnOriginConfig } from '../game-origin/lib.ts';
+import { OWN_ORIGIN_FILE, WRANGLER_FILE, hostnameSafe, ownOriginUrl, wranglerConfig } from '../game-origin/lib.ts';
+import { HOSTED_INDEX, normUrl, signalAssets, writeHostedIndex, type HostedIndex } from '../normalize-games/hosted.ts';
+import { GH_MIRROR_KEY, repoInfo, resolveCommit } from '../normalize-games/mirror.ts';
 import {
-  normUrl,
-  signalAssets,
-  writeHostedIndex,
-  type HostedEntry,
-  type HostedIndex,
-} from '../normalize-games/hosted.ts';
-import { repoInfo, resolveCommit } from '../normalize-games/mirror.ts';
-import {
+  FIX_F_PINS,
+  blockedGhRefs,
   fixFPins,
   normalizeWrapper,
-  type FixFRepo,
-  blockedGhRefs,
   type Change,
+  type FixFRepo,
+  type Normalized,
 } from '../normalize-games/transforms.ts';
 import { defaultGamePath, type Category } from '../../src/lib/categories.ts';
-import { gameSchema, KINDS, type GameData, type Kind } from '../../src/lib/game-schema.ts';
+import { KINDS, gameSchema, type GameData, type Kind } from '../../src/lib/game-schema.ts';
 import {
-  inferCategory,
-  inferTitle,
-  makeSlug,
-  titleFromUrl,
-  uniqueSlug,
   NAV_CATEGORIES,
-  type Guess,
   ROM_EXT,
   coreForRom,
   htmlWrapper,
+  inferCategory,
+  inferTitle,
+  makeSlug,
   romWrapper,
+  titleFromUrl,
+  uniqueSlug,
+  type Guess,
 } from './infer.ts';
-import { type R2, stageGame, uploadMirror, type Uploaded } from './r2.ts';
+import { SERVICE_WORKER, stageGame, uploadGame, type R2, type Uploaded } from './r2.ts';
 import { checkUrl, renderHosted, type RenderOutcome } from './render.ts';
 import {
   GAMES_DIR,
-  ROOT,
-  gameSlug,
-  takenPaths,
+  GAMES_IMG_DIR,
+  SLUG_RE,
+  entrySlug,
+  findGame,
+  listFiles,
+  relPath,
+  takenNames,
   takenSlugs,
   type GameFile,
   type SiteData,
   type Tx,
 } from './site-data.ts';
-import { execFileSync } from 'node:child_process';
 
 export type Input =
   | { type: 'file'; path: string }
   | { type: 'folder'; path: string }
   | { type: 'url'; url: string }
   | { type: 'json'; path: string };
-
-export const OVERRIDE_FIELDS = [
-  'title',
-  'category',
-  'subcategory',
-  'slug',
-  'thumbnail',
-  'description',
-  'featured',
-  'popular',
-  'popularLabel',
-  'order',
-  'hidden',
-  'footer',
-  'kind',
-  'raw',
-  'renderCheck',
-  'core',
-] as const;
 
 export type Overrides = Partial<{
   title: string;
@@ -103,8 +83,6 @@ export type Overrides = Partial<{
 export type Flag = { field: string; reason: string };
 
 export type Draft = {
-  input: Input;
-  label: string;
   embedType: 'hosted' | 'iframe' | 'swf' | 'link';
   html: string | null;
   files: Map<string, Buffer>;
@@ -130,6 +108,8 @@ export type Draft = {
   overrides: Overrides;
 };
 
+export type FixE = 'stub-works' | 'kept-original' | 'both-failed';
+
 export type Result = {
   draft: Draft;
   game: GameData | null;
@@ -139,39 +119,77 @@ export type Result = {
   changes: Change[];
   render: RenderOutcome | null;
   urlCheck: { ok: boolean | null; detail: string } | null;
-  fixEStep: 1 | 2 | 3 | null;
+  fixE: FixE | null;
   moves: OriginMove[];
   clashes: { path: string; names: string[] }[];
   uploaded: Uploaded[];
   staged: string[];
   stagedMirror: number;
   floating: string[];
-  error: string | null;
 };
 
-function titleKey(title: string) {
-  return normName(title.replace(/\b(the|game)\b/gi, ' ')) || normName(title);
+export type FinishOptions = {
+  tx: Tx;
+  r2: R2 | null;
+  prefix: string;
+  dryRun: boolean;
+  ci: boolean;
+  shotsDir: string;
+  today: string;
+};
+
+type FieldRule = 'text' | 'yes-no' | 'rank' | 'order' | 'kind' | 'category' | 'slug';
+
+const OVERRIDE_RULES: Record<keyof Overrides, FieldRule> = {
+  title: 'text',
+  category: 'category',
+  subcategory: 'text',
+  slug: 'slug',
+  thumbnail: 'text',
+  description: 'text',
+  featured: 'yes-no',
+  popular: 'rank',
+  popularLabel: 'text',
+  order: 'order',
+  hidden: 'yes-no',
+  footer: 'yes-no',
+  kind: 'kind',
+  raw: 'yes-no',
+  renderCheck: 'yes-no',
+  core: 'text',
+};
+
+export function validateOverrides(raw: Record<string, unknown>, where: string): Overrides {
+  const unknown = Object.keys(raw).filter((k) => !Object.hasOwn(OVERRIDE_RULES, k));
+  if (unknown.length)
+    throw new Error(
+      `${where}: unknown field(s) ${unknown.map((k) => `"${k}"`).join(', ')}. Allowed: ${Object.keys(OVERRIDE_RULES).join(', ')}`,
+    );
+  const given = Object.entries(raw).filter(([, v]) => v !== undefined);
+  for (const [k, v] of given) {
+    const problem = fieldProblem(OVERRIDE_RULES[k as keyof Overrides], k, v);
+    if (problem) throw new Error(`${where}: ${problem}`);
+  }
+  return Object.fromEntries(given) as Overrides;
 }
 
-function fileOf(url: string) {
-  const last = url.split(/[?#]/)[0].split('/').filter(Boolean).pop() ?? url;
-  try {
-    return decodeURIComponent(last);
-  } catch {
-    return last;
+function fieldProblem(rule: FieldRule, key: string, v: unknown): string | null {
+  switch (rule) {
+    case 'yes-no':
+      return typeof v === 'boolean' ? null : `"${key}" must be true or false`;
+    case 'rank':
+      return Number.isInteger(v) && (v as number) >= 1 ? null : `"${key}" must be a whole number from 1`;
+    case 'order':
+      return Number.isInteger(v) && (v as number) >= 0 ? null : `"${key}" must be a whole number`;
+    case 'kind':
+      return KINDS.includes(v as Kind) ? null : `"kind" must be one of ${KINDS.join(', ')}`;
+    case 'category':
+      return NAV_CATEGORIES.includes(v as Category) ? null : `"category" must be one of ${NAV_CATEGORIES.join(', ')}`;
+    case 'slug':
+      return typeof v === 'string' && SLUG_RE.test(v) ? null : '"slug" must be lowercase letters and digits';
+    case 'text':
+      return typeof v === 'string' && v.trim() ? null : `"${key}" must be text`;
   }
-}
-
-const HOSTNAME_SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const SW_FILE = /(^|\/)(sw|service-worker|serviceworker)\.js$/i;
-
-function walk(dir: string, base = dir, out: string[] = []) {
-  for (const e of readdirSync(dir, { withFileTypes: true })) {
-    const abs = path.join(dir, e.name);
-    if (e.isDirectory()) walk(abs, base, out);
-    else out.push(path.relative(base, abs).replace(/\\/g, '/'));
-  }
-  return out;
 }
 
 export function inputFrom(arg: string): Input {
@@ -187,203 +205,20 @@ export function inputFrom(arg: string): Input {
   throw new Error(`"${arg}" is not an .html file, a folder, a game .json file or a URL`);
 }
 
-export function validateOverrides(raw: Record<string, unknown>, where: string): Overrides {
-  const out: Record<string, unknown> = {};
-  const bad = Object.keys(raw).filter((k) => !(OVERRIDE_FIELDS as readonly string[]).includes(k));
-  if (bad.length)
-    throw new Error(
-      `${where}: unknown field(s) ${bad.map((b) => `"${b}"`).join(', ')}. Allowed: ${OVERRIDE_FIELDS.join(', ')}`,
-    );
-  for (const [k, v] of Object.entries(raw)) {
-    if (v === undefined) continue;
-    if (['featured', 'hidden', 'footer', 'raw', 'renderCheck'].includes(k) && typeof v !== 'boolean')
-      throw new Error(`${where}: "${k}" must be true or false`);
-    if (['popular', 'order'].includes(k) && (!Number.isInteger(v) || (v as number) < (k === 'order' ? 0 : 1)))
-      throw new Error(`${where}: "${k}" must be a whole number${k === 'popular' ? ' from 1' : ''}`);
-    if (k === 'kind' && !(KINDS as readonly string[]).includes(v as string))
-      throw new Error(`${where}: "kind" must be one of ${KINDS.join(', ')}`);
-    if (k === 'category' && !NAV_CATEGORIES.includes(v as Category))
-      throw new Error(`${where}: "category" must be one of ${NAV_CATEGORIES.join(', ')}`);
-    if (k === 'slug' && !HOSTNAME_SLUG.test(v as string))
-      throw new Error(`${where}: "slug" must be lowercase letters and digits`);
-    if (
-      ['title', 'thumbnail', 'description', 'subcategory', 'popularLabel', 'core'].includes(k) &&
-      (typeof v !== 'string' || !v.trim())
-    )
-      throw new Error(`${where}: "${k}" must be text`);
-    out[k] = v;
-  }
-  return out as Overrides;
-}
-
-function codepenEmbed(user: string, hash: string) {
-  return `https://codepen.io/${user}/embed/${hash}?default-tab=result`;
-}
-
-function given<T>(value: T, from = 'you'): Guess<T> {
-  return { value, confidence: 'given', from };
-}
-
 export async function analyze(input: Input, ov: Overrides, data: SiteData, opts: { replace: boolean }): Promise<Draft> {
-  let html: string | null = null;
-  let embedType: Draft['embedType'] = 'hosted';
-  let src: string | null = null;
-  let height: number | undefined;
-  let cl: Classification | null = null;
-  let fileName: string | null = null;
-  let pageHtml = '';
-  const files = new Map<string, Buffer>();
-  const skippedFiles: string[] = [];
-  const notes: string[] = [];
-  let stored: Partial<GameData> = {};
-  let storedFile: string | null = null;
-  let label: string;
-  let urlTitle: Guess<string> | null = null;
-  let kind: Kind | null = null;
+  let s = withRomPage(await readInput(input), ov);
+  const cl = s.html ? classify(s.html) : null;
+  s = withCodepenSnippet(s, cl, input);
 
-  if (input.type === 'url') {
-    label = input.url;
-    const pen = input.url.match(/^https?:\/\/codepen\.io\/([^/]+)\/(?:pen|full|details|embed)\/([A-Za-z0-9]+)/i);
-    if (pen) {
-      embedType = 'iframe';
-      src = codepenEmbed(pen[1], pen[2]);
-    } else if (/\.swf(\?|#|$)/i.test(input.url)) {
-      embedType = 'swf';
-      src = input.url;
-      kind = 'flash';
-    } else if (ROM_EXT.test(input.url.split(/[?#]/)[0])) {
-      kind = 'emulated';
-      src = input.url;
-    } else {
-      embedType = 'iframe';
-      src = input.url;
-      const page = await getText(input.url, 2 * 1024 * 1024, 20000);
-      if (page.text && /<html|<head|<title/i.test(page.text)) {
-        pageHtml = page.text;
-        const meta = metaInfo(page.text);
-        const t = meta.ogTitle ?? (meta.titleGeneric ? null : meta.title);
-        if (t) urlTitle = { value: t, confidence: 'medium', from: 'the page title at that URL' };
-      }
-    }
-    urlTitle ??= titleFromUrl(input.url);
-  } else if (input.type === 'json') {
-    label = path.relative(ROOT, input.path).replace(/\\/g, '/');
-    const raw = JSON.parse(readFileSync(input.path, 'utf8'));
-    const { embed, path: p, added, ...rest } = raw;
-    if (!embed?.type || !embed?.src) throw new Error(`${label}: needs an "embed" with "type" and "src"`);
-    stored = { ...rest, ...(p ? { path: p } : {}), ...(added ? { added } : {}) };
-    if (path.dirname(input.path) === GAMES_DIR) storedFile = input.path;
-    if (embed.type === 'rom') {
-      kind = 'emulated';
-      src = embed.src;
-      if (embed.core && !ov.core) ov = { ...ov, core: embed.core };
-    } else if (embed.type === 'html') {
-      html = htmlWrapper({ title: raw.title ?? 'game', code: embed.src });
-      notes.push('wrapped the embed code into a page of its own');
-    } else if (embed.type === 'hosted') {
-      throw new Error(
-        `${label} is already hosted (${embed.src}); to re-upload a game, run pnpm add-game with its .html file and --replace`,
-      );
-    } else {
-      embedType = embed.type;
-      src = embed.src;
-      if (embed.height) height = embed.height;
-    }
-  } else {
-    const file = input.type === 'folder' ? path.join(input.path, 'index.html') : input.path;
-    label = path.relative(ROOT, input.path).replace(/\\/g, '/') || input.path;
-    fileName = path.basename(input.type === 'folder' ? input.path : input.path);
-    html = readFileSync(file, 'utf8');
-    if (input.type === 'folder') {
-      const sw = (classify(html).details as { serviceWorker?: string[] }).serviceWorker ?? [];
-      for (const rel of walk(input.path)) {
-        if (rel === 'index.html') continue;
-        if (SW_FILE.test(rel) || sw.some((s) => rel === s.replace(/^\.?\//, ''))) {
-          skippedFiles.push(rel);
-          continue;
-        }
-        files.set(rel, readFileSync(path.join(input.path, rel)));
-      }
-    }
-  }
-
-  if (kind === 'emulated' && src && !html) {
-    const core = ov.core ?? coreForRom(src);
-    if (!core) throw new Error(`can't tell which emulator core "${src}" needs; give it with --core (e.g. --core=nes)`);
-    const title = ov.title ?? stored.title ?? urlTitle?.value ?? 'game';
-    html = romWrapper({ title, rom: src, core });
-    notes.push(`made an EmulatorJS page for the ROM (core "${core}")`);
-    src = null;
-    embedType = 'hosted';
-  }
-
-  if (html) {
-    cl = classify(html);
-    if (cl.variant === 'codepen-snippet' && input.type === 'file') {
-      const d = cl.details as { user?: string | null; slugHash?: string | null; height?: string | null };
-      if (d.user && d.slugHash) {
-        embedType = 'iframe';
-        src = codepenEmbed(d.user, d.slugHash);
-        if (d.height && Number(d.height) > 0) height = Number(d.height);
-        notes.push('turned the CodePen snippet into a plain CodePen iframe (nothing to host here- phew!)');
-      }
-    }
-  }
-
-  let kindFrom = 'the classifier';
-  if (ov.kind) {
-    kind = ov.kind;
-    kindFrom = 'you';
-  } else if (stored.kind) {
-    kind = stored.kind;
-    kindFrom = 'the game file';
-  } else kind ??= (cl?.kind as Kind) ?? 'html5';
-
-  let title: Guess<string> = ov.title
-    ? given(ov.title)
-    : stored.title
-      ? given(stored.title, 'the game file')
-      : (urlTitle ?? (html ? inferTitle(html, fileName, cl!) : { value: 'game', confidence: 'low', from: 'nothing' }));
-  let category: Guess<Category> = ov.category
-    ? given(ov.category)
-    : stored.category
-      ? given(stored.category as Category, 'the game file')
-      : embedType === 'swf'
-        ? { value: 'flash', confidence: 'high', from: 'it is a Flash file' }
-        : inferCategory(kind, cl, html ?? pageHtml, src);
+  let { kind, kindFrom } = pickKind(ov, s, cl);
+  let title = pickTitle(ov, s, cl);
+  let category = pickCategory(ov, s, kind, cl);
   if (!NAV_CATEGORIES.includes(category.value))
     throw new Error(`category "${category.value}" has no section in the nav; use one of ${NAV_CATEGORIES.join(', ')}`);
 
-  const slugs = takenSlugs(data);
-  const paths = takenPaths(data);
-  let existing: GameFile | null = null;
-  let slug: string;
-  let slugFrom: string;
-  const guessedSlug = makeSlug(title.value);
-  const wanted =
-    ov.slug ??
-    stored.slug ??
-    (storedFile ? path.basename(storedFile, '.json') : null) ??
-    (opts.replace && data.games.some((g) => gameSlug(g) === guessedSlug) ? guessedSlug : null);
-  if (wanted) {
-    existing = data.games.find((g) => gameSlug(g) === wanted) ?? null;
-    if (existing && !opts.replace && existing.file !== storedFile)
-      throw new Error(
-        `the slug "${wanted}" is already used by ${path.relative(ROOT, existing.file)}; add --replace to update that game, or pick another --slug`,
-      );
-    if (!existing && slugs.has(wanted)) throw new Error(`the slug "${wanted}" is already taken; pick another --slug`);
-    slug = wanted;
-    slugFrom = ov.slug
-      ? 'you'
-      : stored.slug || storedFile
-        ? 'the game file'
-        : 'the title (matches the game being replaced)';
-  } else {
-    const u = uniqueSlug(guessedSlug, category.value, slugs, (s) => defaultGamePath(category.value, s), paths);
-    slug = u.slug;
-    slugFrom = u.changed ? 'the title; a game with that name already exists, so it got a suffix' : 'the title';
-  }
-  if (existing && existing.file !== storedFile) {
+  const { slug, slugFrom, existing } = pickSlug(title, category, ov, s, data, opts.replace);
+  let stored = s.stored;
+  if (existing && existing.file !== s.storedFile) {
     const e = existing.data;
     stored = { ...e, ...stored };
     if (!ov.kind && e.kind) {
@@ -391,67 +226,24 @@ export async function analyze(input: Input, ov: Overrides, data: SiteData, opts:
       kindFrom = 'the existing game file';
     }
     if (!ov.title) title = given(e.title, 'the existing game file');
-    if (!ov.category) category = given(e.category as Category, 'the existing game file');
+    if (!ov.category) category = given(e.category, 'the existing game file');
   }
-  if (opts.replace && !existing && !storedFile)
+
+  const notes = [...s.notes];
+  if (opts.replace && !existing && !s.storedFile)
     notes.push(
       `--replace: no existing game has the slug "${slug}", so this is added as a new game (give --slug to pick the one to replace)`,
     );
-  const gamePath = stored.path ?? existing?.data.path ?? defaultGamePath(category.value, slug);
-  if (!existing && !storedFile && paths.has(gamePath)) throw new Error(`the page ${gamePath} already exists`);
+  const fixedPath = stored.path ?? existing?.data.path;
+  const gamePath = fixedPath ?? defaultGamePath(category.value, slug);
+  if (!existing && !s.storedFile && takenNames(data).paths.has(gamePath))
+    throw new Error(`the page ${gamePath} already exists`);
 
-  const extra: Partial<GameData> = {};
-  for (const k of [
-    'subcategory',
-    'thumbnail',
-    'description',
-    'featured',
-    'popular',
-    'popularLabel',
-    'order',
-    'hidden',
-    'footer',
-    'added',
-  ] as const) {
-    const v = (ov as Record<string, unknown>)[k] ?? (stored as Record<string, unknown>)[k];
-    if (v !== undefined) (extra as Record<string, unknown>)[k] = v;
-  }
-
-  const flags: Flag[] = [];
-  const duplicates: string[] = [];
-  const others = data.games.filter((g) => g !== existing && g.file !== storedFile);
-  if (src && embedType !== 'hosted')
-    for (const g of others)
-      if (normUrl(g.data.embed.src) === normUrl(src)) duplicates.push(`${g.data.path} uses the same URL`);
-  if (html && embedType === 'hosted') {
-    const assets = signalAssets(html);
-    for (const [key, entry] of Object.entries(data.hosted.games)) {
-      if (key === slug || (existing && entry.path === existing.data.path)) continue;
-      const same = entry.assets.filter((a) => assets.includes(a));
-      if (same.length) duplicates.push(`${entry.path} loads the same game file (${fileOf(same[0])})`);
-    }
-  }
-  for (const g of others)
-    if (titleKey(g.data.title) === titleKey(title.value) && !duplicates.some((d) => d.startsWith(`${g.data.path} `)))
-      duplicates.push(`${g.data.path} has the same title`);
-  if (duplicates.length)
-    flags.push({ field: 'duplicate', reason: `this may already be on the site: ${duplicates.join('; ')}` });
-  if (embedType === 'hosted' && kind === 'unknown')
-    flags.push({
-      field: 'kind',
-      reason: "kind unknown, please check!: the game type wasn't recognised, so only the generic clean-up was done",
-    });
-  if (title.confidence === 'low') flags.push({ field: 'title', reason: `title guessed from ${title.from}` });
-  if (category.confidence === 'low') flags.push({ field: 'category', reason: `category is ${category.from}` });
-
-  const raw = ov.raw ?? stored.raw ?? false;
-  return {
-    input,
-    label,
-    embedType,
-    html,
-    files,
-    skippedFiles,
+  const draft: Draft = {
+    embedType: s.embedType,
+    html: s.html,
+    files: s.files,
+    skippedFiles: s.skippedFiles,
     cl,
     kind,
     kindFrom,
@@ -460,68 +252,504 @@ export async function analyze(input: Input, ov: Overrides, data: SiteData, opts:
     slug,
     slugFrom,
     path: gamePath,
-    pathFixed: !!(stored.path ?? existing?.data.path),
-    src,
-    height,
-    extra,
-    existing: existing ?? (storedFile ? (data.games.find((g) => g.file === storedFile) ?? null) : null),
-    raw,
+    pathFixed: !!fixedPath,
+    src: s.src,
+    height: s.height,
+    extra: extraFields(ov, stored),
+    existing: existing ?? (s.storedFile ? (data.games.find((g) => g.file === s.storedFile) ?? null) : null),
+    raw: ov.raw ?? stored.raw ?? false,
     renderCheck: ov.renderCheck ?? true,
-    flags,
+    flags: [],
     notes,
-    duplicates,
+    duplicates: [],
     overrides: ov,
+  };
+  draft.duplicates = findDuplicates(draft, data, existing, s.storedFile);
+  draft.flags = guessFlags(draft);
+  return draft;
+}
+
+type Source = {
+  embedType: Draft['embedType'];
+  html: string | null;
+  files: Map<string, Buffer>;
+  skippedFiles: string[];
+  src: string | null;
+  height?: number;
+  kind: Kind | null;
+  core?: string;
+  fileName: string | null;
+  pageHtml: string;
+  urlTitle: Guess<string> | null;
+  stored: Partial<GameData>;
+  storedFile: string | null;
+  notes: string[];
+};
+
+function source(fields: Partial<Source>): Source {
+  return {
+    embedType: 'hosted',
+    html: null,
+    files: new Map(),
+    skippedFiles: [],
+    src: null,
+    kind: null,
+    fileName: null,
+    pageHtml: '',
+    urlTitle: null,
+    stored: {},
+    storedFile: null,
+    notes: [],
+    ...fields,
   };
 }
 
+async function readInput(input: Input): Promise<Source> {
+  if (input.type === 'url') return readUrl(input.url);
+  if (input.type === 'json') return readGameJson(input.path);
+  return readHtml(input);
+}
+
+const CODEPEN_PEN = /^https?:\/\/codepen\.io\/([^/]+)\/(?:pen|full|details|embed)\/([A-Za-z0-9]+)/i;
+const SWF_URL = /\.swf(\?|#|$)/i;
+
+async function readUrl(url: string): Promise<Source> {
+  const urlTitle = titleFromUrl(url);
+  const pen = url.match(CODEPEN_PEN);
+  if (pen) return source({ embedType: 'iframe', src: codepenEmbed(pen[1], pen[2]), urlTitle });
+  if (SWF_URL.test(url)) return source({ embedType: 'swf', src: url, kind: 'flash', urlTitle });
+  if (ROM_EXT.test(url.split(/[?#]/)[0])) return source({ src: url, kind: 'emulated', urlTitle });
+  const page = await getText(url, 2 * 1024 * 1024, 20000);
+  const pageHtml = page.text && /<html|<head|<title/i.test(page.text) ? page.text : '';
+  const fromPage = pageHtml ? pageTitle(pageHtml) : null;
+  return source({ embedType: 'iframe', src: url, pageHtml, urlTitle: fromPage ?? urlTitle });
+}
+
+function codepenEmbed(user: string, hash: string) {
+  return `https://codepen.io/${user}/embed/${hash}?default-tab=result`;
+}
+
+function pageTitle(html: string): Guess<string> | null {
+  const meta = metaInfo(html);
+  const title = meta.ogTitle ?? (meta.titleGeneric ? null : meta.title);
+  return title ? { value: title, confidence: 'medium', from: 'the page title at that URL' } : null;
+}
+
+function readGameJson(file: string): Source {
+  const label = relPath(file);
+  const json = JSON.parse(readFileSync(file, 'utf8'));
+  const { embed, path: gamePath, added, ...rest } = json;
+  if (!embed?.type || !embed?.src) throw new Error(`${label}: needs an "embed" with "type" and "src"`);
+  if (embed.type === 'hosted')
+    throw new Error(
+      `${label} is already hosted (${embed.src}); to re-upload a game, run pnpm add-game with its .html file and --replace`,
+    );
+  const known = {
+    stored: { ...rest, ...(gamePath ? { path: gamePath } : {}), ...(added ? { added } : {}) },
+    storedFile: path.dirname(file) === GAMES_DIR ? file : null,
+  };
+  if (embed.type === 'rom')
+    return source({ ...known, kind: 'emulated', src: embed.src, core: embed.core || undefined });
+  if (embed.type === 'html')
+    return source({
+      ...known,
+      html: htmlWrapper({ title: json.title ?? 'game', code: embed.src }),
+      notes: ['wrapped the embed code into a page of its own'],
+    });
+  return source({ ...known, embedType: embed.type, src: embed.src, height: embed.height || undefined });
+}
+
+function readHtml(input: { type: 'file' | 'folder'; path: string }): Source {
+  const folder = input.type === 'folder';
+  const html = readFileSync(folder ? path.join(input.path, 'index.html') : input.path, 'utf8');
+  return source({ html, fileName: path.basename(input.path), ...(folder ? folderFiles(input.path, html) : {}) });
+}
+
+function folderFiles(dir: string, html: string): Pick<Source, 'files' | 'skippedFiles'> {
+  const registered = ((classify(html).details as { serviceWorker?: string[] }).serviceWorker ?? []).map((s) =>
+    s.replace(/^\.?\//, ''),
+  );
+  const files = new Map<string, Buffer>();
+  const skippedFiles: string[] = [];
+  for (const rel of listFiles(dir)) {
+    if (rel === 'index.html') continue;
+    if (SERVICE_WORKER.test(rel) || registered.includes(rel)) skippedFiles.push(rel);
+    else files.set(rel, readFileSync(path.join(dir, rel)));
+  }
+  return { files, skippedFiles };
+}
+
+function withRomPage(s: Source, ov: Overrides): Source {
+  if (s.kind !== 'emulated' || !s.src || s.html) return s;
+  const core = ov.core ?? s.core ?? coreForRom(s.src);
+  if (!core) throw new Error(`can't tell which emulator core "${s.src}" needs; give it with --core (e.g. --core=nes)`);
+  const title = ov.title ?? s.stored.title ?? s.urlTitle?.value ?? 'game';
+  return {
+    ...s,
+    embedType: 'hosted',
+    src: null,
+    html: romWrapper({ title, rom: s.src, core }),
+    notes: [...s.notes, `made an EmulatorJS page for the ROM (core "${core}")`],
+  };
+}
+
+function withCodepenSnippet(s: Source, cl: Classification | null, input: Input): Source {
+  if (cl?.variant !== 'codepen-snippet' || input.type !== 'file') return s;
+  const d = cl.details as { user?: string | null; slugHash?: string | null; height?: string | null };
+  if (!d.user || !d.slugHash) return s;
+  return {
+    ...s,
+    embedType: 'iframe',
+    src: codepenEmbed(d.user, d.slugHash),
+    height: Number(d.height) > 0 ? Number(d.height) : s.height,
+    notes: [...s.notes, 'turned the CodePen snippet into a plain CodePen iframe (nothing to host here- phew!)'],
+  };
+}
+
+function given<T>(value: T, from = 'you'): Guess<T> {
+  return { value, confidence: 'given', from };
+}
+
+function pickKind(ov: Overrides, s: Source, cl: Classification | null): { kind: Kind; kindFrom: string } {
+  if (ov.kind) return { kind: ov.kind, kindFrom: 'you' };
+  if (s.stored.kind) return { kind: s.stored.kind, kindFrom: 'the game file' };
+  return { kind: s.kind ?? (cl?.kind as Kind | undefined) ?? 'html5', kindFrom: 'the classifier' };
+}
+
+function pickTitle(ov: Overrides, s: Source, cl: Classification | null): Guess<string> {
+  if (ov.title) return given(ov.title);
+  if (s.stored.title) return given(s.stored.title, 'the game file');
+  if (s.urlTitle) return s.urlTitle;
+  if (s.html && cl) return inferTitle(s.html, s.fileName, cl);
+  return { value: 'game', confidence: 'low', from: 'nothing' };
+}
+
+function pickCategory(ov: Overrides, s: Source, kind: Kind, cl: Classification | null): Guess<Category> {
+  if (ov.category) return given(ov.category);
+  if (s.stored.category) return given(s.stored.category, 'the game file');
+  if (s.embedType === 'swf') return { value: 'flash', confidence: 'high', from: 'it is a Flash file' };
+  return inferCategory(kind, cl, s.html ?? s.pageHtml, s.src);
+}
+
+function pickSlug(
+  title: Guess<string>,
+  category: Guess<Category>,
+  ov: Overrides,
+  s: Source,
+  data: SiteData,
+  replace: boolean,
+): { slug: string; slugFrom: string; existing: GameFile | null } {
+  const guessed = makeSlug(title.value);
+  const fromFile = s.storedFile ? path.basename(s.storedFile, '.json') : null;
+  const wanted = ov.slug ?? s.stored.slug ?? fromFile ?? (replace && findGame(data, guessed) ? guessed : null);
+  if (!wanted) {
+    const u = uniqueSlug(guessed, category.value, takenNames(data));
+    const slugFrom = u.changed ? 'the title; a game with that name already exists, so it got a suffix' : 'the title';
+    return { slug: u.slug, slugFrom, existing: null };
+  }
+  const existing = findGame(data, wanted);
+  if (existing && !replace && existing.file !== s.storedFile)
+    throw new Error(
+      `the slug "${wanted}" is already used by ${relPath(existing.file)}; add --replace to update that game, or pick another --slug`,
+    );
+  if (!existing && takenSlugs(data).has(wanted))
+    throw new Error(`the slug "${wanted}" is already taken; pick another --slug`);
+  const slugFrom = ov.slug
+    ? 'you'
+    : s.stored.slug || s.storedFile
+      ? 'the game file'
+      : 'the title (matches the game being replaced)';
+  return { slug: wanted, slugFrom, existing };
+}
+
+const EXTRA_FIELDS = [
+  'subcategory',
+  'thumbnail',
+  'description',
+  'featured',
+  'popular',
+  'popularLabel',
+  'order',
+  'hidden',
+  'footer',
+  'added',
+] as const;
+
+function extraFields(ov: Overrides, stored: Partial<GameData>): Partial<GameData> {
+  const extra: Record<string, unknown> = {};
+  for (const k of EXTRA_FIELDS) {
+    const v = (ov as Record<string, unknown>)[k] ?? stored[k];
+    if (v !== undefined) extra[k] = v;
+  }
+  return extra as Partial<GameData>;
+}
+
+function findDuplicates(draft: Draft, data: SiteData, existing: GameFile | null, storedFile: string | null): string[] {
+  const found: string[] = [];
+  const others = data.games.filter((g) => g !== existing && g.file !== storedFile);
+  if (draft.src && draft.embedType !== 'hosted')
+    for (const g of others)
+      if (normUrl(g.data.embed.src) === normUrl(draft.src)) found.push(`${g.data.path} uses the same URL`);
+  if (draft.html && draft.embedType === 'hosted') {
+    const assets = signalAssets(draft.html);
+    for (const [key, entry] of Object.entries(data.hosted.games)) {
+      if (key === draft.slug || (existing && entry.path === existing.data.path)) continue;
+      const same = entry.assets.filter((a) => assets.includes(a));
+      if (same.length) found.push(`${entry.path} loads the same game file (${fileOf(same[0])})`);
+    }
+  }
+  for (const g of others)
+    if (titleKey(g.data.title) === titleKey(draft.title.value) && !found.some((d) => d.startsWith(`${g.data.path} `)))
+      found.push(`${g.data.path} has the same title`);
+  return found;
+}
+
+function titleKey(title: string) {
+  return normName(title.replace(/\b(the|game)\b/gi, ' ')) || normName(title);
+}
+
+function fileOf(url: string) {
+  const last = url.split(/[?#]/)[0].split('/').filter(Boolean).pop() ?? url;
+  try {
+    return decodeURIComponent(last);
+  } catch {
+    return last;
+  }
+}
+
+function guessFlags(draft: Draft): Flag[] {
+  const flags: Flag[] = [];
+  if (draft.duplicates.length)
+    flags.push({ field: 'duplicate', reason: `this may already be on the site: ${draft.duplicates.join('; ')}` });
+  if (draft.embedType === 'hosted' && draft.kind === 'unknown')
+    flags.push({
+      field: 'kind',
+      reason: "kind unknown, please check!: the game type wasn't recognised, so only the generic clean-up was done",
+    });
+  if (draft.title.confidence === 'low')
+    flags.push({ field: 'title', reason: `title guessed from ${draft.title.from}` });
+  if (draft.category.confidence === 'low')
+    flags.push({ field: 'category', reason: `category is ${draft.category.from}` });
+  return flags;
+}
+
 export function applyAnswers(draft: Draft, data: SiteData, answers: Overrides) {
+  const unflag = (field: string) => (draft.flags = draft.flags.filter((f) => f.field !== field));
   if (answers.kind) {
     draft.kind = answers.kind;
     draft.kindFrom = 'you';
-    draft.flags = draft.flags.filter((f) => f.field !== 'kind');
+    unflag('kind');
     if (!draft.overrides.category && draft.category.confidence !== 'given')
       draft.category = inferCategory(answers.kind, draft.cl, draft.html ?? '', draft.src);
   }
   if (answers.title) {
     draft.title = given(answers.title);
-    draft.flags = draft.flags.filter((f) => f.field !== 'title');
+    unflag('title');
   }
   if (answers.category) {
     draft.category = given(answers.category);
-    draft.flags = draft.flags.filter((f) => f.field !== 'category');
+    unflag('category');
   }
   if (answers.slug) {
     draft.slug = answers.slug;
     draft.slugFrom = 'you';
-  } else if ((answers.title || answers.category) && draft.slugFrom.startsWith('the title') && !draft.existing) {
-    const u = uniqueSlug(
-      makeSlug(draft.title.value),
-      draft.category.value,
-      takenSlugs(data),
-      (s) => defaultGamePath(draft.category.value, s),
-      takenPaths(data),
-    );
-    draft.slug = u.slug;
-  }
+  } else if ((answers.title || answers.category) && draft.slugFrom.startsWith('the title') && !draft.existing)
+    draft.slug = uniqueSlug(makeSlug(draft.title.value), draft.category.value, takenNames(data)).slug;
   if (!draft.pathFixed) draft.path = defaultGamePath(draft.category.value, draft.slug);
   for (const k of ['thumbnail', 'description', 'featured', 'popular'] as const)
     if (answers[k] !== undefined) (draft.extra as Record<string, unknown>)[k] = answers[k];
 }
 
-function floatingRefs(html: string): string[] {
-  const out = new Set<string>();
-  for (const r of extractRefs(html)) {
-    if (!r.url || !/^https?:/.test(r.url) || r.kind === 'link') continue;
-    const p = pinning(r.url);
-    if (
-      !p.pinned &&
-      ['branch', 'latest', 'none'].includes(p.how) &&
-      p.provider !== 'github-pages' &&
-      (p.owner || p.pkg)
-    )
-      out.add(`${p.owner ? `${p.owner}/${p.repo}` : p.pkg}@${p.ref ?? '(no version)'}`);
+type HostedPlan = {
+  url: string;
+  own: boolean;
+  wasOwn: boolean;
+  html: string;
+  clashes: Clash[];
+  storage: string[];
+  newRepos: FixFRepo[];
+};
+
+export async function finish(draft: Draft, data: SiteData, o: FinishOptions): Promise<Result> {
+  const res = emptyResult(draft);
+  const plan = draft.embedType === 'hosted' ? await prepareHosted(draft, data, o, res) : null;
+  if (!plan) await checkLink(draft, res);
+  const embed: GameData['embed'] = plan
+    ? { type: 'hosted', src: plan.url }
+    : { type: draft.embedType, src: draft.src!, ...(draft.height ? { height: draft.height } : {}) };
+  const game = validGame(gameJson(draft, embed, o.today));
+  const file = draft.existing?.file ?? path.join(GAMES_DIR, `${draft.slug}.json`);
+  res.game = game;
+  res.file = file;
+  if (o.dryRun) return res;
+
+  if (plan) {
+    await uploadOrStage(draft, o, res, plan.html);
+    if (plan.own) claimOwnOrigin(draft, data, o, res, plan);
   }
-  return [...out];
+  if (draft.extra.thumbnail) game.thumbnail = await saveThumbnail(o.tx, draft.extra.thumbnail, draft.slug);
+  if (draft.extra.popular) shiftPopular(o.tx, data, draft.extra.popular, file);
+  o.tx.writeJson(file, game);
+  if (plan) {
+    await updateHostedIndex(o.tx, data.hosted, draft, plan);
+    if (plan.newRepos.length || res.render?.mirror.used.size) updateFixF(o.tx, draft, res.render, plan.newRepos);
+  }
+  data.games = data.games.filter((g) => g.file !== file);
+  data.games.push({ id: path.basename(file, '.json'), file, data: game });
+  return res;
+}
+
+function emptyResult(draft: Draft): Result {
+  return {
+    draft,
+    game: null,
+    file: null,
+    hostedUrl: null,
+    origin: null,
+    changes: [],
+    render: null,
+    urlCheck: null,
+    fixE: null,
+    moves: [],
+    clashes: [],
+    uploaded: [],
+    staged: [],
+    stagedMirror: 0,
+    floating: [],
+  };
+}
+
+async function prepareHosted(draft: Draft, data: SiteData, o: FinishOptions, res: Result): Promise<HostedPlan> {
+  const playUrl = data.site.playUrl;
+  const fixF = await newFixFPins(draft);
+  const normalize = (keepScripts: string[] = []) =>
+    normalizeWrapper(draft.html!, { playUrl, kind: draft.kind, raw: draft.raw, keepScripts, extraPins: fixF.pins });
+  let normalized = normalize();
+
+  const storage = clashNames((await scanStorage(normalized.html)).uses);
+  const clashes = findClashes(storage, data.hosted, hostedKey(data, draft) ?? draft.slug);
+  const wasOwn = !!data.ownOrigin.games[draft.slug];
+  const own = clashes.length > 0 || wasOwn;
+  if (own && !hostnameSafe(playUrl, draft.slug))
+    throw new Error(
+      `"${draft.slug}" must go on its own origin (play-${draft.slug}…), but it can't be used as a hostname; pick a shorter --slug with only a-z, 0-9 and "-"`,
+    );
+  const url = own ? ownOriginUrl(playUrl, draft.slug) : `${playUrl}/${o.prefix}${draft.slug}/index.html`;
+  res.clashes = clashes.map((c) => ({ path: c.path, names: c.names }));
+  res.origin = own ? 'own' : 'shared';
+  res.hostedUrl = url;
+
+  if (draft.renderCheck) {
+    const render = (html: string) =>
+      renderHosted({
+        siteUrl: data.site.siteUrl,
+        playUrl,
+        gameUrl: url,
+        html,
+        files: draft.files,
+        kind: draft.kind,
+        shot: path.join(o.shotsDir, `${draft.slug}.png`),
+        extraPins: fixF.pins,
+      });
+    normalized = await renderCheck(draft, res, normalized, normalize, render);
+  } else
+    draft.flags.push({ field: 'render', reason: 'render check skipped (--no-render-check / "renderCheck": false)' });
+
+  res.changes = normalized.changes;
+  res.floating = floatingRefs(normalized.html);
+  return { url, own, wasOwn, html: normalized.html, clashes, storage, newRepos: fixF.repos };
+}
+
+async function newFixFPins(draft: Draft): Promise<{ pins: Record<string, string>; repos: FixFRepo[] }> {
+  const known = fixFPins();
+  const pins: Record<string, string> = {};
+  const repos: FixFRepo[] = [];
+  for (const ref of blockedGhRefs(draft.html!)) {
+    const key = `${ref.user}/${ref.repo}@${ref.ref}`;
+    if (known[key] || pins[key]) continue;
+    const info = await repoInfo(ref.user, ref.repo);
+    const { commit, resolvedFrom } = info.exists
+      ? resolveCommit(info.refs, ref.ref)
+      : { commit: null, resolvedFrom: 'GitHub repo not found' };
+    if (commit) pins[key] = commit;
+    if (commit && /no longer exists|no version/.test(resolvedFrom)) draft.notes.push(`${key}: ${resolvedFrom}`);
+    if (!commit)
+      draft.flags.push({
+        field: 'files',
+        reason: `it loads files from ${ref.user}/${ref.repo}, annd jsDelivr blocks that and GitHub no longer has that aswell; parts of the game may be missing :(`,
+      });
+    repos.push({
+      jsdelivr: `gh/${key}`,
+      user: ref.user,
+      repo: ref.repo,
+      ref: ref.ref || null,
+      repoExists: info.exists,
+      commit,
+      files: [],
+      bytes: 0,
+    });
+  }
+  return { pins, repos };
+}
+
+function hostedKey(data: SiteData, draft: Draft): string | null {
+  const existingPath = draft.existing?.data.path;
+  if (!existingPath) return null;
+  return Object.keys(data.hosted.games).find((k) => data.hosted.games[k].path === existingPath) ?? null;
+}
+
+type Clash = { key: string; path: string; names: string[]; origin: 'shared' | 'own' };
+
+function findClashes(names: string[], hosted: HostedIndex, exceptKey: string): Clash[] {
+  const out: Clash[] = [];
+  for (const [key, entry] of Object.entries(hosted.games)) {
+    if (key === exceptKey) continue;
+    const shared = entry.storage.filter((n) => names.includes(n));
+    if (shared.length) out.push({ key, path: entry.path, names: shared, origin: entry.origin });
+  }
+  return out;
+}
+
+async function renderCheck(
+  draft: Draft,
+  res: Result,
+  normalized: Normalized,
+  normalize: (keepScripts?: string[]) => Normalized,
+  render: (html: string) => Promise<RenderOutcome>,
+): Promise<Normalized> {
+  let outcome = await render(normalized.html);
+  const stubbed = normalized.changes.filter((c) => c.transform === 'fix-e').map((c) => c.url!);
+  if (stubbed.length) {
+    res.fixE = 'stub-works';
+    if (!outcome.ok) {
+      const original = normalize(stubbed);
+      const withSdk = await render(original.html);
+      if (withSdk.ok) {
+        normalized = original;
+        outcome = withSdk;
+        res.fixE = 'kept-original';
+        draft.notes.push(
+          'kept the original ad SDK script for this game: the game broke with the no-op stub (gotta love that pos)',
+        );
+      } else {
+        res.fixE = 'both-failed';
+        outcome = await render(normalized.html);
+      }
+    }
+  }
+  res.render = outcome;
+  if (!outcome.ok) draft.flags.push({ field: 'render', reason: renderProblem(outcome, res.fixE, draft.cl) });
+  return normalized;
+}
+
+function renderProblem(r: RenderOutcome, fixE: FixE | null, cl: Classification | null): string {
+  const what = r.blank
+    ? 'the game area stayed blank oh no :('
+    : r.sdkErrors.length
+      ? `ad-SDK errors (${r.sdkErrors[0]})`
+      : (r.error ?? 'it showed an error');
+  const both = fixE === 'both-failed' ? ' (with the ad-SDK stub and with the original SDK)' : '';
+  return `render check: ${what}${both}.${fixSuggestion(cl)}`;
 }
 
 function fixSuggestion(cl: Classification | null): string {
@@ -532,293 +760,147 @@ function fixSuggestion(cl: Classification | null): string {
   return '';
 }
 
-export type FinishOptions = {
-  tx: Tx;
-  r2: R2 | null;
-  prefix: string;
-  dryRun: boolean;
-  ci: boolean;
-  shotsDir: string;
-  today: string;
-};
-
-export async function finish(draft: Draft, data: SiteData, o: FinishOptions): Promise<Result> {
-  const res: Result = {
-    draft,
-    game: null,
-    file: null,
-    hostedUrl: null,
-    origin: null,
-    changes: [],
-    render: null,
-    urlCheck: null,
-    fixEStep: null,
-    moves: [],
-    clashes: [],
-    uploaded: [],
-    staged: [],
-    stagedMirror: 0,
-    floating: [],
-    error: null,
-  };
-  const playUrl = data.site.playUrl;
-  let embed: GameData['embed'];
-  let indexEntry: [string, HostedEntry] | null = null;
-  const newPins: Record<string, string> = {};
-  const newRepos: FixFRepo[] = [];
-
-  if (draft.embedType === 'hosted') {
-    const html = draft.html!;
-    const known = fixFPins();
-    for (const ref of blockedGhRefs(html)) {
-      const key = `${ref.user}/${ref.repo}@${ref.ref}`;
-      if (known[key] || newPins[key]) continue;
-      const info = await repoInfo(ref.user, ref.repo);
-      const r = info.exists
-        ? resolveCommit(info.refs, ref.ref)
-        : { commit: null, resolvedFrom: 'GitHub repo not found' };
-      if (r.commit) newPins[key] = r.commit;
-      if (r.commit && /no longer exists|no version/.test(r.resolvedFrom)) draft.notes.push(`${key}: ${r.resolvedFrom}`);
-      if (!r.commit)
-        draft.flags.push({
-          field: 'files',
-          reason: `it loads files from ${ref.user}/${ref.repo}, annd jsDelivr blocks that and GitHub no longer has that aswell; parts of the game may be missing :(`,
-        });
-      newRepos.push({
-        jsdelivr: `gh/${key}`,
-        user: ref.user,
-        repo: ref.repo,
-        ref: ref.ref || null,
-        repoExists: info.exists,
-        commit: r.commit,
-        files: [],
-        bytes: 0,
-      });
-    }
-    const norm = (keep: string[]) =>
-      normalizeWrapper(html, { playUrl, kind: draft.kind, raw: draft.raw, keepScripts: keep, extraPins: newPins });
-    let normalized = norm([]);
-    const scan = await scanStorage(normalized.html);
-    const names = clashNames(scan.uses);
-    const existingKey = draft.existing
-      ? (Object.keys(data.hosted.games).find((k) => data.hosted.games[k].path === draft.existing!.data.path) ?? null)
-      : null;
-    const clashes = findClashes(names, data.hosted, existingKey ?? draft.slug);
-    res.clashes = clashes.map((c) => ({ path: c.path, names: c.names }));
-    const wasOwn = !!data.ownOrigin.games[draft.slug];
-    const own = clashes.length > 0 || wasOwn;
-    if (own && !hostnameSafe(playUrl, draft.slug))
-      throw new Error(
-        `"${draft.slug}" must go on its own origin (play-${draft.slug}…), but it can't be used as a hostname; pick a shorter --slug with only a-z, 0-9 and "-"`,
-      );
-    const gameUrl = own ? ownOriginUrl(playUrl, draft.slug) : `${playUrl}/${o.prefix}${draft.slug}/index.html`;
-    res.origin = own ? 'own' : 'shared';
-    res.hostedUrl = gameUrl;
-
-    if (draft.renderCheck) {
-      const shot = path.join(o.shotsDir, `${draft.slug}.png`);
-      let r = await renderHosted({
-        siteUrl: data.site.siteUrl,
-        playUrl,
-        gameUrl,
-        html: normalized.html,
-        files: draft.files,
-        kind: draft.kind,
-        shot,
-        extraPins: newPins,
-      });
-      const stubbed = normalized.changes.filter((c) => c.transform === 'fix-e').map((c) => c.url!);
-      if (stubbed.length) {
-        res.fixEStep = 1;
-        if (!r.ok) {
-          const alt = norm(stubbed);
-          const r2 = await renderHosted({
-            siteUrl: data.site.siteUrl,
-            playUrl,
-            gameUrl,
-            html: alt.html,
-            files: draft.files,
-            kind: draft.kind,
-            shot,
-            extraPins: newPins,
-          });
-          if (r2.ok) {
-            normalized = alt;
-            r = r2;
-            res.fixEStep = 2;
-            draft.notes.push(
-              'kept the original ad SDK script for this game: the game broke with the no-op stub (gotta love that pos)',
-            );
-          } else {
-            res.fixEStep = 3;
-            r = await renderHosted({
-              siteUrl: data.site.siteUrl,
-              playUrl,
-              gameUrl,
-              html: normalized.html,
-              files: draft.files,
-              kind: draft.kind,
-              shot,
-              extraPins: newPins,
-            });
-          }
-        }
-      }
-      res.render = r;
-      if (!r.ok)
-        draft.flags.push({
-          field: 'render',
-          reason: `render check: ${r.blank ? 'the game area stayed blank oh no :(' : r.sdkErrors.length ? `ad-SDK errors (${r.sdkErrors[0]})` : (r.error ?? 'it showed an error')}${res.fixEStep === 3 ? ' (with the ad-SDK stub and with the original SDK)' : ''}.${fixSuggestion(draft.cl)}`,
-        });
-    } else
-      draft.flags.push({ field: 'render', reason: 'render check skipped (--no-render-check / "renderCheck": false)' });
-
-    res.changes = normalized.changes;
-    res.floating = floatingRefs(normalized.html);
-
-    if (!o.dryRun) {
-      const mirrorKeys = [...(res.render?.mirror.used ?? [])];
-      if (!o.r2) {
-        res.staged = stageGame(o.tx, draft.slug, normalized.html, draft.files, mirrorKeys);
-        res.stagedMirror = mirrorKeys.length;
-        if (!draft.renderCheck && /_mirror\//.test(normalized.html))
-          draft.flags.push({
-            field: 'upload',
-            reason:
-              'it loads files from the db mirror, but without a render check nobody knows which ones; they may be missing after upload just fyi',
-          });
-      } else {
-        try {
-          const base = `${o.prefix}${draft.slug}/`;
-          res.uploaded.push(await o.r2.put(`${base}index.html`, Buffer.from(normalized.html, 'utf8')));
-          for (const [rel, body] of draft.files) res.uploaded.push(await o.r2.put(`${base}${rel}`, body));
-          for (const key of mirrorKeys) res.uploaded.push(await uploadMirror(o.r2, o.prefix, key));
-          const bad = res.uploaded.filter((u) => !u.verified);
-          if (bad.length) throw new Error(`the uploaded copy of ${bad[0].key} doesn't match`);
-        } catch (e) {
-          const msg = `upload failed: ${(e as Error).message}`;
-          if (!o.ci) throw new Error(msg);
-          draft.flags.push({ field: 'upload', reason: msg });
-        }
-      }
-      if (own) {
-        const cfg = data.ownOrigin;
-        if (!wasOwn)
-          cfg.games[draft.slug] = {
-            engine: String((draft.cl?.details as { engine?: string | null })?.engine ?? draft.kind),
-            clash: clashes.flatMap((c) => c.names.map((n) => `${n} (vs ${c.key})`)),
-          };
-        if (o.prefix) cfg.games[draft.slug].prefix = `${o.prefix}${draft.slug}/`;
-        for (const c of clashes.filter((x) => x.origin === 'shared')) {
-          const move = moveToOwnOrigin(o.tx, data, c, draft.slug, cfg);
-          res.moves.push(move);
-          if (move.problem)
-            draft.flags.push({
-              field: 'origin',
-              reason: `${c.path} shares storage with this game but ${move.problem}`,
-            });
-        }
-        syncGameOrigin(o.tx, cfg);
-      }
-    }
-    indexEntry = [
-      draft.slug,
-      {
-        path: draft.path,
-        origin: own ? 'own' : 'shared',
-        kind: draft.kind,
-        variant: draft.cl?.variant ?? 'unknown',
-        storage: names,
-        assets: signalAssets(draft.html!),
-      },
-    ];
-    embed = { type: 'hosted', src: gameUrl };
-  } else {
-    if (draft.renderCheck) {
-      res.urlCheck = await checkUrl(draft.src!);
-      if (res.urlCheck.ok === false)
-        draft.flags.push({ field: 'render', reason: `the URL doesn't respond: ${res.urlCheck.detail}` });
-    }
-    embed = { type: draft.embedType, src: draft.src!, ...(draft.height ? { height: draft.height } : {}) };
+function floatingRefs(html: string): string[] {
+  const out = new Set<string>();
+  for (const r of extractRefs(html)) {
+    if (!r.url || !/^https?:/.test(r.url) || r.kind === 'link') continue;
+    const p = pinning(r.url);
+    const floating = !p.pinned && ['branch', 'latest', 'none'].includes(p.how) && p.provider !== 'github-pages';
+    if (floating && (p.owner || p.pkg))
+      out.add(`${p.owner ? `${p.owner}/${p.repo}` : p.pkg}@${p.ref ?? '(no version)'}`);
   }
+  return [...out];
+}
 
-  const game: Record<string, unknown> = {
+async function checkLink(draft: Draft, res: Result) {
+  if (!draft.renderCheck) return;
+  res.urlCheck = await checkUrl(draft.src!);
+  if (res.urlCheck.ok === false)
+    draft.flags.push({ field: 'render', reason: `the URL doesn't respond: ${res.urlCheck.detail}` });
+}
+
+function gameJson(draft: Draft, embed: GameData['embed'], today: string): Record<string, unknown> {
+  const x = draft.extra;
+  const fields: Record<string, unknown> = {
     title: draft.title.value,
     category: draft.category.value,
-    ...(draft.extra.subcategory ? { subcategory: draft.extra.subcategory } : {}),
+    subcategory: x.subcategory,
     slug: draft.slug,
     path: draft.path,
-    ...(draft.extra.thumbnail ? { thumbnail: draft.extra.thumbnail } : {}),
-    ...(draft.extra.description ? { description: draft.extra.description } : {}),
+    thumbnail: x.thumbnail,
+    description: x.description,
     embed,
-    added: draft.extra.added ?? o.today,
-    ...(draft.extra.featured ? { featured: true } : {}),
-    ...(draft.extra.popular ? { popular: draft.extra.popular } : {}),
-    ...(draft.extra.popularLabel ? { popularLabel: draft.extra.popularLabel } : {}),
-    ...(draft.extra.order !== undefined ? { order: draft.extra.order } : {}),
-    ...(draft.extra.hidden ? { hidden: true } : {}),
-    ...(draft.extra.footer ? { footer: true } : {}),
-    ...(draft.embedType === 'hosted' ? { kind: draft.kind } : {}),
-    ...(draft.raw ? { raw: true } : {}),
+    added: x.added ?? today,
+    featured: x.featured,
+    popular: x.popular,
+    popularLabel: x.popularLabel,
+    order: x.order,
+    hidden: x.hidden,
+    footer: x.footer,
+    kind: draft.embedType === 'hosted' ? draft.kind : undefined,
+    raw: draft.raw,
   };
-  const parsed = gameSchema.safeParse(game);
-  if (!parsed.success)
-    throw new Error(
-      `the game file would be invalid: ${parsed.error.issues.map((i) => `${i.path.join('.') || 'file'}: ${i.message}`).join('; ')}`,
-    );
-  res.game = parsed.data;
-  res.file = draft.existing?.file ?? path.join(GAMES_DIR, `${draft.slug}.json`);
-
-  if (!o.dryRun) {
-    if (draft.extra.thumbnail)
-      res.game.thumbnail = game.thumbnail = await saveThumbnail(o.tx, draft.extra.thumbnail, draft.slug);
-    if (draft.extra.popular) shiftPopular(o.tx, data, draft.extra.popular, res.file);
-    o.tx.writeJson(res.file, game);
-    if (indexEntry) {
-      o.tx.remember(path.join(ROOT, 'scripts', 'normalize-games', 'hosted-games.json'));
-      if (draft.existing)
-        for (const [k, v] of Object.entries(data.hosted.games))
-          if (v.path === draft.path && k !== indexEntry[0]) delete data.hosted.games[k];
-      data.hosted.games[indexEntry[0]] = indexEntry[1];
-      await writeHostedIndex(data.hosted);
-    }
-    if (newRepos.length || res.render?.mirror.used.size) updateFixF(o.tx, draft, res, newRepos);
-    data.games = data.games.filter((g) => g.file !== res.file);
-    data.games.push({ id: path.basename(res.file, '.json'), file: res.file, data: res.game });
-  }
-  return res;
+  return Object.fromEntries(
+    Object.entries(fields).filter(([, v]) => v !== undefined && v !== null && v !== false && v !== ''),
+  );
 }
+
+function validGame(game: Record<string, unknown>): GameData {
+  const parsed = gameSchema.safeParse(game);
+  if (parsed.success) return parsed.data;
+  const issues = parsed.error.issues.map((i) => `${i.path.join('.') || 'file'}: ${i.message}`);
+  throw new Error(`the game file would be invalid: ${issues.join('; ')}`);
+}
+
+async function uploadOrStage(draft: Draft, o: FinishOptions, res: Result, html: string) {
+  const mirrorKeys = [...(res.render?.mirror.used ?? [])];
+  if (!o.r2) {
+    res.staged = stageGame(o.tx, draft.slug, html, draft.files, mirrorKeys);
+    res.stagedMirror = mirrorKeys.length;
+    if (!draft.renderCheck && /_mirror\//.test(html))
+      draft.flags.push({
+        field: 'upload',
+        reason:
+          'it loads files from the db mirror, but without a render check nobody knows which ones; they may be missing after upload just fyi',
+      });
+    return;
+  }
+  try {
+    const files = new Map([['index.html', Buffer.from(html, 'utf8')], ...draft.files]);
+    await uploadGame(o.r2, o.prefix, draft.slug, files, mirrorKeys, res.uploaded);
+  } catch (e) {
+    const message = `upload failed: ${(e as Error).message}`;
+    if (!o.ci) throw new Error(message);
+    draft.flags.push({ field: 'upload', reason: message });
+  }
+}
+
+export type OriginMove = { key: string; path: string; file: string | null; src: string | null; problem?: string };
+
+function claimOwnOrigin(draft: Draft, data: SiteData, o: FinishOptions, res: Result, plan: HostedPlan) {
+  const games = data.ownOrigin.games;
+  if (!plan.wasOwn) {
+    const engine = (draft.cl?.details as { engine?: string | null } | undefined)?.engine;
+    games[draft.slug] = {
+      engine: engine ?? draft.kind,
+      clash: plan.clashes.flatMap((c) => c.names.map((n) => `${n} (vs ${c.key})`)),
+    };
+  }
+  if (o.prefix) games[draft.slug].prefix = `${o.prefix}${draft.slug}/`;
+  for (const clash of plan.clashes.filter((c) => c.origin === 'shared')) {
+    const move = moveToOwnOrigin(o.tx, data, clash, draft.slug);
+    res.moves.push(move);
+    if (move.problem)
+      draft.flags.push({ field: 'origin', reason: `${clash.path} shares storage with this game but ${move.problem}` });
+  }
+  o.tx.writeJson(OWN_ORIGIN_FILE, data.ownOrigin);
+  o.tx.writeJson(WRANGLER_FILE, wranglerConfig(data.ownOrigin, data.site.playUrl));
+}
+
+function moveToOwnOrigin(tx: Tx, data: SiteData, clash: Clash, newSlug: string): OriginMove {
+  const slug = clash.key.split('/').pop()!;
+  const move: OriginMove = { key: clash.key, path: clash.path, file: null, src: null };
+  if (!hostnameSafe(data.site.playUrl, slug)) return { ...move, problem: `"${slug}" can't be used as a hostname!` };
+  const sameGame = (e: { id: string; data: { slug?: string; path?: string } }) =>
+    entrySlug(e) === slug && e.data.path === clash.path;
+  const target = data.games.find(sameGame) ?? data.emulators.find(sameGame);
+  if (!target) return { ...move, problem: 'it is embedded in a page (pages.json), so it has to be moved by hand :(' };
+  const src = ownOriginUrl(data.site.playUrl, slug);
+  const json = JSON.parse(readFileSync(target.file, 'utf8'));
+  json.embed.src = src;
+  tx.writeJson(target.file, json);
+  data.ownOrigin.games[slug] = {
+    engine: data.hosted.games[clash.key]?.kind ?? 'unknown',
+    clash: clash.names.map((n) => `${n} (vs ${newSlug})`),
+    ...(clash.key !== slug ? { prefix: `${clash.key}/` } : {}),
+  };
+  data.hosted.games[clash.key] = { ...data.hosted.games[clash.key], origin: 'own' };
+  return { ...move, file: relPath(target.file), src };
+}
+
+const IMAGE_TYPES = ['png', 'gif', 'webp', 'svg'];
 
 async function saveThumbnail(tx: Tx, value: string, slug: string): Promise<string> {
   if (value.startsWith('/')) return value;
-  const dir = path.join(ROOT, 'public', 'img', 'games');
+  const save = (ext: string, body: Buffer) => {
+    tx.write(path.join(GAMES_IMG_DIR, `${slug}.${ext}`), body);
+    return `/img/games/${slug}.${ext}`;
+  };
   if (/^https?:\/\//i.test(value)) {
     const r = await fetch(value);
     if (!r.ok) throw new Error(`couldn't download the thumbnail aww  (HTTP ${r.status})`);
     const type = r.headers.get('content-type') ?? '';
-    const ext = type.includes('png')
-      ? 'png'
-      : type.includes('gif')
-        ? 'gif'
-        : type.includes('webp')
-          ? 'webp'
-          : type.includes('svg')
-            ? 'svg'
-            : 'jpg';
-    tx.write(path.join(dir, `${slug}.${ext}`), Buffer.from(await r.arrayBuffer()));
-    return `/img/games/${slug}.${ext}`;
+    return save(IMAGE_TYPES.find((t) => type.includes(t)) ?? 'jpg', Buffer.from(await r.arrayBuffer()));
   }
   const abs = path.resolve(value);
   if (!existsSync(abs)) throw new Error(`can't find the thumbnail "${value}"`);
-  const ext = path.extname(abs).slice(1).toLowerCase() || 'png';
-  tx.write(path.join(dir, `${slug}.${ext}`), readFileSync(abs));
-  return `/img/games/${slug}.${ext}`;
+  return save(path.extname(abs).slice(1).toLowerCase() || 'png', readFileSync(abs));
 }
 
 function shiftPopular(tx: Tx, data: SiteData, rank: number, self: string) {
-  const taken = data.games.filter((g) => g.file !== self && g.data.popular !== undefined);
-  if (!taken.some((g) => g.data.popular === rank)) return;
-  for (const g of taken) {
+  const ranked = data.games.filter((g) => g.file !== self && g.data.popular !== undefined);
+  if (!ranked.some((g) => g.data.popular === rank)) return;
+  for (const g of ranked) {
     if (g.data.popular! < rank) continue;
     const json = JSON.parse(readFileSync(g.file, 'utf8'));
     json.popular += 1;
@@ -827,99 +909,49 @@ function shiftPopular(tx: Tx, data: SiteData, rank: number, self: string) {
   }
 }
 
-function updateFixF(tx: Tx, draft: Draft, res: Result, newRepos: FixFRepo[]) {
-  const file = path.join(ROOT, 'scripts', 'normalize-games', 'fix-f-pins.json');
-  const pins = JSON.parse(readFileSync(file, 'utf8'));
-  for (const r of newRepos) if (!pins.repos.some((x: FixFRepo) => x.jsdelivr === r.jsdelivr)) pins.repos.push(r);
-  for (const used of res.render?.mirror.used ?? []) {
-    const m = used.match(/^_mirror\/gh\/([^/]+)\/([^/@]+)@([0-9a-f]{40})\/(.+)$/);
+async function updateHostedIndex(tx: Tx, hosted: HostedIndex, draft: Draft, plan: HostedPlan) {
+  tx.remember(HOSTED_INDEX);
+  if (draft.existing)
+    for (const [key, entry] of Object.entries(hosted.games))
+      if (entry.path === draft.path && key !== draft.slug) delete hosted.games[key];
+  hosted.games[draft.slug] = {
+    path: draft.path,
+    origin: plan.own ? 'own' : 'shared',
+    kind: draft.kind,
+    variant: draft.cl?.variant ?? 'unknown',
+    storage: plan.storage,
+    assets: signalAssets(draft.html!),
+  };
+  await writeHostedIndex(hosted);
+}
+
+type FixFPinsFile = {
+  repos: FixFRepo[];
+  games: { slug: string; path: string; refs: string[]; reposGone: string[]; renders: boolean }[];
+};
+
+function updateFixF(tx: Tx, draft: Draft, render: RenderOutcome | null, newRepos: FixFRepo[]) {
+  const pins = JSON.parse(readFileSync(FIX_F_PINS, 'utf8')) as FixFPinsFile;
+  for (const r of newRepos) if (!pins.repos.some((x) => x.jsdelivr === r.jsdelivr)) pins.repos.push(r);
+  for (const used of render?.mirror.used ?? []) {
+    const m = used.match(GH_MIRROR_KEY);
     if (!m) continue;
-    const repo = pins.repos.find((x: FixFRepo) => x.user === m[1] && x.repo === m[2] && x.commit === m[3]);
-    if (repo && !repo.files.includes(m[4])) {
-      repo.files = [...repo.files, m[4]].sort();
-      repo.bytes += res.render!.mirror.files.get(used)?.bytes ?? 0;
-    }
+    const [, user, repoName, commit, file] = m;
+    const repo = pins.repos.find((x) => x.user === user && x.repo === repoName && x.commit === commit);
+    if (!repo || repo.files.includes(file)) continue;
+    repo.files = [...repo.files, file].sort();
+    repo.bytes += render!.mirror.files.get(used)?.bytes ?? 0;
   }
   const refs = blockedGhRefs(draft.html!).map((r) => `${r.user}/${r.repo}@${r.ref}`);
   if (refs.length) {
-    pins.games = pins.games.filter((g: { slug: string }) => g.slug !== draft.slug);
+    pins.games = pins.games.filter((g) => g.slug !== draft.slug);
     pins.games.push({
       slug: draft.slug,
       path: draft.path,
       refs,
       reposGone: newRepos.filter((r) => !r.commit).map((r) => `${r.user}/${r.repo}@${r.ref ?? ''}`),
-      renders: res.render?.ok ?? false,
+      renders: render?.ok ?? false,
     });
   }
-  tx.writeJson(file, pins);
-}
-
-export type Clash = { key: string; path: string; names: string[]; origin: 'shared' | 'own' };
-
-export function findClashes(names: string[], hosted: HostedIndex, exceptKey: string | null): Clash[] {
-  const out: Clash[] = [];
-  for (const [key, entry] of Object.entries(hosted.games)) {
-    if (key === exceptKey) continue;
-    const shared = entry.storage.filter((n) => names.includes(n));
-    if (shared.length) out.push({ key, path: entry.path, names: shared, origin: entry.origin });
-  }
-  return out;
-}
-
-export type OriginMove = { key: string; path: string; file: string | null; src: string | null; problem?: string };
-
-export function moveToOwnOrigin(
-  tx: Tx,
-  data: SiteData,
-  clash: Clash,
-  newSlug: string,
-  cfg: OwnOriginConfig,
-): OriginMove {
-  const slug = clash.key.split('/').pop()!;
-  const playUrl = data.site.playUrl;
-  if (!hostnameSafe(playUrl, slug))
-    return {
-      key: clash.key,
-      path: clash.path,
-      file: null,
-      src: null,
-      problem: `"${slug}" can't be used as a hostname!`,
-    };
-  const game = data.games.find((g) => (g.data.slug ?? g.id) === slug && g.data.path === clash.path);
-  const emu = data.emulators.find((e) => (e.data.slug ?? e.id) === slug && e.data.path === clash.path);
-  const target = game ?? emu;
-  if (!target)
-    return {
-      key: clash.key,
-      path: clash.path,
-      file: null,
-      src: null,
-      problem: 'it is embedded in a page (pages.json), so it has to be moved by hand :(',
-    };
-  const src = ownOriginUrl(playUrl, slug);
-  const json = JSON.parse(readFileSync(target.file, 'utf8'));
-  json.embed.src = src;
-  tx.writeJson(target.file, json);
-  cfg.games[slug] = {
-    engine: data.hosted.games[clash.key]?.kind ?? 'unknown',
-    clash: clash.names.map((n) => `${n} (vs ${newSlug})`),
-    ...(clash.key !== slug ? { prefix: `${clash.key}/` } : {}),
-  };
-  data.hosted.games[clash.key] = { ...data.hosted.games[clash.key], origin: 'own' };
-  return {
-    key: clash.key,
-    path: clash.path,
-    file: path.relative(process.cwd(), target.file).replace(/\\/g, '/'),
-    src,
-  };
-}
-
-export function syncGameOrigin(tx: Tx, cfg: OwnOriginConfig) {
-  const gamesFile = path.join(GAME_ORIGIN_DIR, 'games.json');
-  const wranglerFile = path.join(GAME_ORIGIN_DIR, 'wrangler.jsonc');
-  tx.writeJson(gamesFile, cfg);
-  tx.remember(wranglerFile);
-  execFileSync(process.execPath, [path.join('node_modules', 'tsx', 'dist', 'cli.mjs'), 'scripts/game-origin/sync.ts'], {
-    stdio: 'pipe',
-  });
+  tx.writeJson(FIX_F_PINS, pins);
 }

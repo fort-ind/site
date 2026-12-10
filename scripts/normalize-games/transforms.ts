@@ -102,32 +102,24 @@ export function snapshotRuleRe(rule: SnapshotRule) {
   return new RegExp(`(?:https?:)?//${escapeRe(rest)}(?=[/"'\\s)\\\\]|$)`, 'g');
 }
 
-export function rewriteSnapshots(
-  text: string,
-  playUrl: string,
-  rules: SnapshotRule[],
-): { text: string; rewrites: number } {
+function rewriteByRules(text: string, rules: SnapshotRule[], target: (rule: SnapshotRule) => string) {
   let rewrites = 0;
   let out = text;
   for (const rule of rules) {
     out = out.replace(snapshotRuleRe(rule), () => {
       rewrites++;
-      return `${playUrl}/${rule.to}`;
+      return target(rule);
     });
   }
   return { text: out, rewrites };
 }
 
-export function applyFixC(text: string, rules: { from: string; to: string }[]): { text: string; rewrites: number } {
-  let rewrites = 0;
-  let out = text;
-  for (const rule of rules) {
-    out = out.replace(snapshotRuleRe({ from: rule.from, to: rule.to }), () => {
-      rewrites++;
-      return rule.to;
-    });
-  }
-  return { text: out, rewrites };
+export function rewriteSnapshots(text: string, playUrl: string, rules: SnapshotRule[]) {
+  return rewriteByRules(text, rules, (rule) => `${playUrl}/${rule.to}`);
+}
+
+export function applyFixC(text: string, rules: SnapshotRule[]) {
+  return rewriteByRules(text, rules, (rule) => rule.to);
 }
 
 export function applyFixE(html: string, only?: string[]): { html: string; changes: Change[] } {
@@ -193,8 +185,6 @@ function gadgetWrapperEdits(html: string): Edit[] {
   }
   return edits;
 }
-
-const INLINE_SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
 
 function isJsScript(attrs: string) {
   if (/\bsrc\s*=/i.test(attrs)) return false;
@@ -263,7 +253,7 @@ function inlineCallEdits(html: string): { edits: Edit[]; notes: Change[] } {
   const rules = CALL_RULES.filter((r) => r.when(html));
   const edits: Edit[] = [];
   const notes: Change[] = [];
-  for (const m of html.matchAll(INLINE_SCRIPT)) {
+  for (const m of html.matchAll(SCRIPT_TAG)) {
     if (!isJsScript(m[1])) continue;
     const code = m[2];
     if (!rules.some((r) => new RegExp(r.re.source).test(code))) continue;
@@ -385,7 +375,9 @@ export function applyFixedTransforms(html: string): { html: string; changes: Cha
   return { html: applyEdits(html, edits), changes: keptChanges(edits), notes: [...calls.notes, ...ads.notes] };
 }
 
-const readJson = (file: string) => JSON.parse(readFileSync(path.join(HERE, file), 'utf8'));
+export const FIX_F_PINS = path.join(HERE, 'fix-f-pins.json');
+
+const readJson = (file: string) => JSON.parse(readFileSync(path.resolve(HERE, file), 'utf8'));
 
 export type FixFRepo = {
   jsdelivr: string;
@@ -400,7 +392,7 @@ export type FixFRepo = {
 
 export function fixFPins(extra: Record<string, string> = {}): Record<string, string> {
   const pins: Record<string, string> = {};
-  for (const r of readJson('fix-f-pins.json').repos as FixFRepo[])
+  for (const r of readJson(FIX_F_PINS).repos as FixFRepo[])
     if (r.commit) pins[`${r.user}/${r.repo}@${r.ref ?? ''}`] = r.commit;
   return { ...pins, ...extra };
 }

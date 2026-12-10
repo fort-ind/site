@@ -1,17 +1,58 @@
-import { AwsClient } from 'aws4fetch';
 import { createHash } from 'node:crypto';
-import { pathToFileURL } from 'node:url';
-import { contentHeaders } from '../lib/http.ts';
-import { existsSync, readFileSync, readdirSync, appendFileSync, rmSync } from 'node:fs';
+import { appendFileSync, existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
-import { SNAPSHOT_RULES, fromGitHub, fromSnapshot, localPath } from '../normalize-games/mirror.ts';
-import { ROOT, type Tx, gameSlug, loadSiteData, type SiteData } from './site-data.ts';
+import { pathToFileURL } from 'node:url';
+import { AwsClient } from 'aws4fetch';
+import { contentHeaders } from '../lib/http.ts';
 import { ownOriginUrl } from '../game-origin/lib.ts';
+import { GH_MIRROR_KEY, SNAPSHOT_RULES, fromGitHub, fromSnapshot } from '../normalize-games/mirror.ts';
+import { ROOT, SLUG_RE, findGame, listFiles, loadSiteData, type SiteData, type Tx } from './site-data.ts';
 
 export const TEST_PREFIX = '_test/';
-export const CACHE_CONTROL = 'public, max-age=3600';
+export const STAGING = path.join(ROOT, 'games-upload');
+export const SERVICE_WORKER = /(^|\/)(sw|service-worker|serviceworker)\.js$/i;
+const CACHE_CONTROL = 'public, max-age=3600';
+const RESERVED = new Set(['_mirror', '_test', 'pages', 'tools', 'apps', 'emulators']);
+const MANIFEST_SUFFIX = '.mirror.json';
 
-const encodeKey = (key: string) => key.split('/').map(encodeURIComponent).join('/');
+export type R2Env = { accountId: string; accessKeyId: string; secretAccessKey: string; bucket: string };
+
+const ENV_NAMES: Record<keyof R2Env, string> = {
+  accountId: 'R2_ACCOUNT_ID',
+  accessKeyId: 'R2_ACCESS_KEY_ID',
+  secretAccessKey: 'R2_SECRET_ACCESS_KEY',
+  bucket: 'R2_BUCKET',
+};
+
+function devVars(): Record<string, string> {
+  const file = path.join(ROOT, '.dev.vars');
+  if (!existsSync(file)) return {};
+  const out: Record<string, string> = {};
+  for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
+    if (m) out[m[1]] = m[2].replace(/^(["'])(.*)\1$/, '$2');
+  }
+  return out;
+}
+
+export function loadR2Env(): { env: R2Env | null; missing: string[] } {
+  const file = devVars();
+  const get = (name: string) => process.env[name]?.trim() || file[name]?.trim() || '';
+  const env = Object.fromEntries(Object.entries(ENV_NAMES).map(([key, name]) => [key, get(name)])) as R2Env;
+  const missing = Object.entries(ENV_NAMES)
+    .filter(([key]) => !env[key as keyof R2Env])
+    .map(([, name]) => name);
+  return { env: missing.length ? null : env, missing };
+}
+
+function r2FromEnv(): R2 {
+  const { env, missing } = loadR2Env();
+  if (!env) throw new Error(`R2 credentials missing: ${missing.join(', ')} (put them in .dev.vars or the environment)`);
+  return new R2(env);
+}
+
+export type Uploaded = { key: string; bytes: number; verified: boolean; skipped?: boolean };
+
 const md5 = (body: Buffer) => createHash('md5').update(body).digest('hex');
 
 export class R2 {
@@ -34,7 +75,7 @@ export class R2 {
   private url(key: string) {
     if (!key || key.startsWith('/') || key.split('/').some((p) => p === '..' || p === '.'))
       throw new Error(`refusing an unsafe R2 key: ${key}`);
-    return `${this.base}/${encodeKey(key)}`;
+    return `${this.base}/${key.split('/').map(encodeURIComponent).join('/')}`;
   }
 
   async head(key: string): Promise<{ etag: string; size: number } | null> {
@@ -47,16 +88,9 @@ export class R2 {
     };
   }
 
-  async get(key: string): Promise<Buffer | null> {
-    const res = await this.client.fetch(this.url(key), { method: 'GET' });
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error(`R2 GET ${key}: HTTP ${res.status}`);
-    return Buffer.from(await res.arrayBuffer());
-  }
-
-  async put(key: string, body: Buffer): Promise<{ key: string; bytes: number; verified: boolean }> {
+  async put(key: string, body: Buffer): Promise<Uploaded> {
     if (!key.includes('/')) throw new Error(`refusing to upload at the bucket root: ${key}`);
-    if (/(^|\/)(sw|service-worker)\.js$/i.test(key)) throw new Error(`refusing to upload a service worker: ${key}`);
+    if (SERVICE_WORKER.test(key)) throw new Error(`refusing to upload a service worker: ${key}`);
     const { contentType, contentEncoding } = contentHeaders(key);
     const headers: Record<string, string> = { 'Content-Type': contentType, 'Cache-Control': CACHE_CONTROL };
     if (contentEncoding) headers['Content-Encoding'] = contentEncoding;
@@ -70,15 +104,14 @@ export class R2 {
     const keys: string[] = [];
     let token: string | null = null;
     do {
-      const q = new URLSearchParams({ 'list-type': '2', prefix });
-      if (token) q.set('continuation-token', token);
-      const res = await this.client.fetch(`${this.base}?${q}`, { method: 'GET' });
+      const query = new URLSearchParams({ 'list-type': '2', prefix });
+      if (token) query.set('continuation-token', token);
+      const res = await this.client.fetch(`${this.base}?${query}`, { method: 'GET' });
       if (!res.ok) throw new Error(`R2 LIST ${prefix}: HTTP ${res.status}`);
       const xml = await res.text();
       for (const m of xml.matchAll(/<Key>([\s\S]*?)<\/Key>/g)) keys.push(decodeXml(m[1]));
-      token = /<IsTruncated>true<\/IsTruncated>/.test(xml)
-        ? decodeXml(xml.match(/<NextContinuationToken>([\s\S]*?)<\/NextContinuationToken>/)?.[1] ?? '') || null
-        : null;
+      const next = xml.match(/<NextContinuationToken>([\s\S]*?)<\/NextContinuationToken>/)?.[1] ?? '';
+      token = /<IsTruncated>true<\/IsTruncated>/.test(xml) ? decodeXml(next) || null : null;
     } while (token);
     return keys;
   }
@@ -103,106 +136,42 @@ function decodeXml(s: string) {
     .replace(/&amp;/g, '&');
 }
 
-export function r2FromEnv(): R2 {
-  const { env, missing } = loadR2Env();
-  if (!env) throw new Error(`R2 credentials missing: ${missing.join(', ')} (put them in .dev.vars or the environment)`);
-  return new R2(env);
-}
-
-export type R2Env = { accountId: string; accessKeyId: string; secretAccessKey: string; bucket: string };
-
-const KEYS = {
-  accountId: 'R2_ACCOUNT_ID',
-  accessKeyId: 'R2_ACCESS_KEY_ID',
-  secretAccessKey: 'R2_SECRET_ACCESS_KEY',
-  bucket: 'R2_BUCKET',
-} as const;
-
-function devVars(): Record<string, string> {
-  const file = path.join(process.cwd(), '.dev.vars');
-  if (!existsSync(file)) return {};
-  const out: Record<string, string> = {};
-  for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
-    const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
-    if (!m) continue;
-    out[m[1]] = m[2].replace(/^(["'])(.*)\1$/, '$2');
-  }
-  return out;
-}
-
-export function loadR2Env(): { env: R2Env | null; missing: string[] } {
-  const file = devVars();
-  const get = (name: string) => process.env[name]?.trim() || file[name]?.trim() || '';
-  const values = Object.fromEntries(Object.entries(KEYS).map(([k, name]) => [k, get(name)])) as R2Env;
-  const missing = Object.entries(KEYS)
-    .filter(([k]) => !values[k as keyof R2Env])
-    .map(([, name]) => name);
-  return { env: missing.length ? null : values, missing };
-}
-
-export const STAGING = path.join(ROOT, 'games-upload');
-export const RESERVED = new Set(['_mirror', '_test', 'pages', 'tools', 'apps', 'emulators']);
-
-export type Uploaded = { key: string; bytes: number; verified: boolean; skipped?: boolean };
-
-export function walkFiles(dir: string, base = dir, out: string[] = []) {
-  for (const e of readdirSync(dir, { withFileTypes: true })) {
-    const abs = path.join(dir, e.name);
-    if (e.isDirectory()) walkFiles(abs, base, out);
-    else out.push(path.relative(base, abs).replace(/\\/g, '/'));
-  }
-  return out;
-}
-
-export function manifestFile(slug: string) {
-  return path.join(STAGING, `${slug}.mirror.json`);
+function manifestFile(slug: string) {
+  return path.join(STAGING, `${slug}${MANIFEST_SUFFIX}`);
 }
 
 export function stageGame(tx: Tx, slug: string, html: string, files: Map<string, Buffer>, mirrorKeys: string[]) {
   const dir = path.join(STAGING, slug);
-  if (existsSync(dir)) for (const rel of walkFiles(dir)) tx.remove(path.join(dir, rel));
+  if (existsSync(dir)) for (const rel of listFiles(dir)) tx.remove(path.join(dir, rel));
   tx.remove(manifestFile(slug));
-  const staged = [`${slug}/index.html`];
   tx.write(path.join(dir, 'index.html'), html);
-  for (const [rel, body] of files) {
-    tx.write(path.join(dir, ...rel.split('/')), body);
-    staged.push(`${slug}/${rel}`);
-  }
+  for (const [rel, body] of files) tx.write(path.join(dir, ...rel.split('/')), body);
   if (mirrorKeys.length) tx.writeJson(manifestFile(slug), { mirror: [...mirrorKeys].sort() });
-  return staged;
+  return [`${slug}/index.html`, ...[...files.keys()].map((rel) => `${slug}/${rel}`)];
 }
 
-const GH_KEY = /^_mirror\/gh\/([^/]+)\/([^/@]+)@([0-9a-f]{40})\/(.+)$/;
-
-export function checkMirrorKey(key: string) {
+function checkMirrorKey(key: string) {
   if (key.split('/').some((p) => p === '..' || p === '.' || p === ''))
     throw new Error(`not a valid mirror file: ${key}`);
-  if (!GH_KEY.test(key) && !SNAPSHOT_RULES.some((x) => key.startsWith(`${x.to}/`)))
+  if (!GH_MIRROR_KEY.test(key) && !SNAPSHOT_RULES.some((x) => key.startsWith(`${x.to}/`)))
     throw new Error(`unknown mirror file ${key}`);
 }
 
 async function mirrorBytes(key: string): Promise<Buffer> {
-  const gh = key.match(GH_KEY);
+  const gh = key.match(GH_MIRROR_KEY);
   if (gh) {
-    const local = localPath(`_mirror/gh/${gh[1]}/${gh[2]}@${gh[3]}`, gh[4]);
-    if (existsSync(local)) return readFileSync(local);
-    const r = await fromGitHub(gh[1], gh[2], gh[3], gh[4]);
-    if (!r.body) throw new Error(`can't download ${key} from GitHub (HTTP ${r.status})`);
-    return r.body;
+    const got = await fromGitHub(gh[1], gh[2], gh[3], gh[4]);
+    if (!got.body) throw new Error(`can't download ${key} from GitHub (HTTP ${got.status})`);
+    return got.body;
   }
   const rule = SNAPSHOT_RULES.find((x) => key.startsWith(`${x.to}/`));
-  if (rule) {
-    const rel = key.slice(rule.to.length + 1);
-    const local = localPath(rule.to, rel);
-    if (existsSync(local)) return readFileSync(local);
-    const r = await fromSnapshot(rule, rel);
-    if (!r.body) throw new Error(`can't download ${key} from ${rule.from} (HTTP ${r.status})`);
-    return r.body;
-  }
-  throw new Error(`unknown mirror file ${key}`);
+  if (!rule) throw new Error(`unknown mirror file ${key}`);
+  const got = await fromSnapshot(rule, key.slice(rule.to.length + 1));
+  if (!got.body) throw new Error(`can't download ${key} from ${rule.from} (HTTP ${got.status})`);
+  return got.body;
 }
 
-export async function uploadMirror(r2: R2, prefix: string, key: string): Promise<Uploaded> {
+async function uploadMirror(r2: R2, prefix: string, key: string): Promise<Uploaded> {
   checkMirrorKey(key);
   const target = `${prefix}${key}`;
   const there = await r2.head(target);
@@ -210,11 +179,24 @@ export async function uploadMirror(r2: R2, prefix: string, key: string): Promise
   return r2.put(target, await mirrorBytes(key));
 }
 
-const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+export async function uploadGame(
+  r2: R2,
+  prefix: string,
+  slug: string,
+  files: Map<string, Buffer>,
+  mirrorKeys: string[],
+  done: Uploaded[] = [],
+): Promise<Uploaded[]> {
+  for (const [rel, body] of files) done.push(await r2.put(`${prefix}${slug}/${rel}`, body));
+  for (const key of mirrorKeys) done.push(await uploadMirror(r2, prefix, key));
+  const bad = done.find((u) => !u.verified);
+  if (bad) throw new Error(`the uploaded copy of ${bad.key} doesn't match`);
+  return done;
+}
 
-function checkSlug(slug: string, data: SiteData) {
-  if (!SLUG.test(slug) || RESERVED.has(slug)) throw new Error(`"${slug}" is not a game folder name`);
-  const game = data.games.find((g) => gameSlug(g) === slug);
+function checkStagedSlug(slug: string, data: SiteData) {
+  if (!SLUG_RE.test(slug) || RESERVED.has(slug)) throw new Error(`"${slug}" is not a game folder name`);
+  const game = findGame(data, slug);
   if (!game) throw new Error(`no game in src/content/games has the slug "${slug}"`);
   if (game.data.embed.type !== 'hosted')
     throw new Error(`${slug} is not a hosted game >:( (embed type "${game.data.embed.type}")`);
@@ -226,26 +208,32 @@ function checkSlug(slug: string, data: SiteData) {
     throw new Error(`${slug}'s game file points at ${game.data.embed.src}, not at its own ${slug}/ folder`);
 }
 
-async function uploadOne(r2: R2, prefix: string, slug: string): Promise<Uploaded[]> {
+function readManifest(slug: string): string[] {
+  const file = manifestFile(slug);
+  if (!existsSync(file)) return [];
+  const list = (JSON.parse(readFileSync(file, 'utf8')) as { mirror?: unknown }).mirror;
+  if (!Array.isArray(list) || list.some((k) => typeof k !== 'string'))
+    throw new Error(`${path.basename(file)} must be { "mirror": ["_mirror/…", …] }`);
+  list.forEach(checkMirrorKey);
+  return list;
+}
+
+async function uploadStagedGame(r2: R2, prefix: string, slug: string): Promise<Uploaded[]> {
   const dir = path.join(STAGING, slug);
-  const files = walkFiles(dir);
-  if (!files.includes('index.html')) throw new Error(`games-upload/${slug}/ has no index.html`);
-  const manifest = manifestFile(slug);
-  let keys: string[] = [];
-  if (existsSync(manifest)) {
-    const list = (JSON.parse(readFileSync(manifest, 'utf8')) as { mirror?: unknown }).mirror;
-    if (!Array.isArray(list) || list.some((k) => typeof k !== 'string'))
-      throw new Error(`${path.basename(manifest)} must be { "mirror": ["_mirror/…", …] }`);
-    keys = list as string[];
-    keys.forEach(checkMirrorKey);
-  }
-  const done: Uploaded[] = [];
-  for (const rel of files)
-    done.push(await r2.put(`${prefix}${slug}/${rel}`, readFileSync(path.join(dir, ...rel.split('/')))));
-  for (const key of keys) done.push(await uploadMirror(r2, prefix, key));
-  const bad = done.find((u) => !u.verified);
-  if (bad) throw new Error(`the uploaded copy of ${bad.key} doesn't match`);
-  return done;
+  const rels = listFiles(dir);
+  if (!rels.includes('index.html')) throw new Error(`games-upload/${slug}/ has no index.html`);
+  const mirrorKeys = readManifest(slug);
+  const files = new Map(rels.map((rel) => [rel, readFileSync(path.join(dir, ...rel.split('/')))]));
+  return uploadGame(r2, prefix, slug, files, mirrorKeys);
+}
+
+function uploadedLine(slug: string, prefix: string, done: Uploaded[]) {
+  const game = done.filter((u) => !u.key.startsWith(`${prefix}_mirror/`));
+  const mirror = done.length - game.length;
+  const already = done.filter((u) => u.skipped).length;
+  const alreadyNote = already ? ` (${already} were already there)` : '';
+  const mirrorNote = mirror ? `, ${mirror - already} mirror file(s) to ${prefix}_mirror/${alreadyNote}` : '';
+  return `- ${slug}: ${game.length} file(s) to ${prefix}${slug}/${mirrorNote}`;
 }
 
 async function uploadStaged(args: string[]) {
@@ -256,12 +244,9 @@ async function uploadStaged(args: string[]) {
 
   const entries = existsSync(STAGING) ? readdirSync(STAGING, { withFileTypes: true }) : [];
   const slugs = entries.filter((e) => e.isDirectory()).map((e) => e.name);
-  const stray = entries.filter(
-    (e) =>
-      e.isFile() &&
-      !/^readme\.md$/i.test(e.name) &&
-      !(e.name.endsWith('.mirror.json') && slugs.includes(e.name.slice(0, -12))),
-  );
+  const isManifest = (name: string) =>
+    name.endsWith(MANIFEST_SUFFIX) && slugs.includes(name.slice(0, -MANIFEST_SUFFIX.length));
+  const stray = entries.filter((e) => e.isFile() && !/^readme\.md$/i.test(e.name) && !isManifest(e.name));
   if (!slugs.length && !stray.length) {
     console.log('games-upload/ is empty: nothing to upload.');
     return;
@@ -269,19 +254,14 @@ async function uploadStaged(args: string[]) {
   const r2 = r2FromEnv();
   const data = await loadSiteData();
   const lines: string[] = [];
-  const failed: string[] = stray.map((e) => `games-upload/${e.name}: doesn't belong to a game folder`);
+  const failed = stray.map((e) => `games-upload/${e.name}: doesn't belong to a game folder`);
   for (const slug of slugs) {
     try {
-      checkSlug(slug, data);
-      const done = await uploadOne(r2, prefix, slug);
+      checkStagedSlug(slug, data);
+      const done = await uploadStagedGame(r2, prefix, slug);
       rmSync(path.join(STAGING, slug), { recursive: true, force: true });
       rmSync(manifestFile(slug), { force: true });
-      const game = done.filter((u) => !u.key.startsWith(`${prefix}_mirror/`));
-      const mirror = done.length - game.length;
-      const already = done.filter((u) => u.skipped).length;
-      lines.push(
-        `- ${slug}: ${game.length} file(s) to ${prefix}${slug}/${mirror ? `, ${mirror - already} mirror file(s) to ${prefix}_mirror/${already ? ` (${already} were already there)` : ''}` : ''}`,
-      );
+      lines.push(uploadedLine(slug, prefix, done));
     } catch (e) {
       failed.push(`games-upload/${slug}: ${(e as Error).message}`);
     }
@@ -297,17 +277,14 @@ async function uploadStaged(args: string[]) {
 }
 
 async function main() {
-  const [cmd, ...rest] = process.argv.slice(2);
-  if (cmd === 'upload') return uploadStaged(rest);
-  if (cmd !== 'list-test' && cmd !== 'clean-test') {
-    console.log('Usage: tsx scripts/ingest/r2.ts upload [--r2-prefix=_test/…] | list-test | clean-test');
-    return;
-  }
-  const r2 = r2FromEnv();
-  if (cmd === 'list-test') {
-    const keys = await r2.list(TEST_PREFIX);
+  const [command, ...rest] = process.argv.slice(2);
+  if (command === 'upload') return uploadStaged(rest);
+  if (command === 'list-test') {
+    const keys = await r2FromEnv().list(TEST_PREFIX);
     console.log(keys.length ? keys.join('\n') : `nothing under ${TEST_PREFIX}`);
-  } else console.log(`deleted ${await r2.deleteTestKeys()} object(s) under ${TEST_PREFIX}`);
+  } else if (command === 'clean-test')
+    console.log(`deleted ${await r2FromEnv().deleteTestKeys()} object(s) under ${TEST_PREFIX}`);
+  else console.log('Usage: tsx scripts/ingest/r2.ts upload [--r2-prefix=_test/…] | list-test | clean-test');
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href)

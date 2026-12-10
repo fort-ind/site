@@ -1,7 +1,7 @@
-import { chromium, type Browser } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { typeOf, probe } from '../lib/http.ts';
+import { chromium, type Browser } from 'playwright';
+import { probe, typeOf } from '../lib/http.ts';
 import { ERROR_HOOKS, GPU_ARGS, SDK_WORDS, newGameContext, renderInHarness } from '../lib/render.ts';
 import { mirrorRoutes, newMirrorLog, type MirrorLog } from '../normalize-games/mirror.ts';
 import { rewriteMirrors } from '../normalize-games/transforms.ts';
@@ -29,43 +29,44 @@ export type RenderOutcome = {
   mirror: MirrorLog;
 };
 
-export function waitFor(kind: string): { longWait: boolean; waitMs?: number } {
+function waitTimes(kind: string): { longWait: boolean; waitMs?: number } {
   if (kind === 'port') return { longWait: true, waitMs: 85000 };
   if (kind === 'loader') return { longWait: true, waitMs: 60000 };
   if (kind === 'emulated' || kind === 'unity') return { longWait: true };
   return { longWait: false };
 }
 
+const withoutQuery = (url: string) => url.split(/[?#]/)[0];
+
 export async function renderHosted(opts: {
   siteUrl: string;
   playUrl: string;
   gameUrl: string;
   html: string;
-  files?: Map<string, Buffer>;
+  files: Map<string, Buffer>;
   kind: string;
   shot: string;
-  extraPins?: Record<string, string>;
+  extraPins: Record<string, string>;
 }): Promise<RenderOutcome> {
   await mkdir(path.dirname(opts.shot), { recursive: true });
   const ctx = await newGameContext(await getBrowser(), ERROR_HOOKS);
-  const folder = opts.gameUrl.replace(/[^/]*$/, '');
   await ctx.route(
-    (u) => u.href.split(/[?#]/)[0] === opts.gameUrl,
+    (u) => withoutQuery(u.href) === opts.gameUrl,
     (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: opts.html }),
   );
-  if (opts.files?.size)
+  const gameFolder = opts.gameUrl.replace(/[^/]*$/, '');
+  const fileOf = (url: string) => decodeURIComponent(withoutQuery(url).slice(gameFolder.length));
+  if (opts.files.size)
     await ctx.route(
-      (u) =>
-        u.href.startsWith(folder) && opts.files!.has(decodeURIComponent(u.href.split(/[?#]/)[0].slice(folder.length))),
+      (u) => u.href.startsWith(gameFolder) && opts.files.has(fileOf(u.href)),
       (r) => {
-        const rel = decodeURIComponent(r.request().url().split(/[?#]/)[0].slice(folder.length));
-        return r.fulfill({ status: 200, contentType: typeOf(rel), body: opts.files!.get(rel)! });
+        const rel = fileOf(r.request().url());
+        return r.fulfill({ status: 200, contentType: typeOf(rel), body: opts.files.get(rel) });
       },
     );
   const mirror = newMirrorLog();
-  const origins = [...new Set([opts.playUrl, new URL(opts.gameUrl).origin])];
   await mirrorRoutes(ctx, {
-    playUrls: origins,
+    playUrls: [...new Set([opts.playUrl, new URL(opts.gameUrl).origin])],
     rewrite: (t) => rewriteMirrors(t, opts.playUrl, opts.extraPins).text,
     log: mirror,
   });
@@ -74,13 +75,13 @@ export async function renderHosted(opts: {
     siteUrl: opts.siteUrl,
     gameUrl: opts.gameUrl,
     shot: opts.shot,
-    ...waitFor(opts.kind),
+    ...waitTimes(opts.kind),
     onPage: (pg) => pg.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text().slice(0, 300))),
   });
   const frameErrors: string[] = [];
-  for (const fr of page.frames())
-    if (fr !== page.mainFrame())
-      frameErrors.push(...((await fr.evaluate(() => (window as any).__errs ?? []).catch(() => [])) as string[]));
+  for (const frame of page.frames())
+    if (frame !== page.mainFrame())
+      frameErrors.push(...((await frame.evaluate(() => (window as any).__errs ?? []).catch(() => [])) as string[]));
   await ctx.close();
   const sdkErrors = [...new Set([...frameErrors, ...consoleErrors])].filter((e) => SDK_WORDS.test(e)).slice(0, 10);
   return {

@@ -1,19 +1,29 @@
-import { distance } from 'fastest-levenshtein';
-import * as cheerio from 'cheerio';
-import { toSlug } from '../lib/common.ts';
-import { extractRefs, metaInfo, normName, stripCl, ugsConfig, type Classification } from '../lib/wrapper.ts';
-import type { Category } from '../../src/lib/categories.ts';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as cheerio from 'cheerio';
+import { distance } from 'fastest-levenshtein';
+import { toSlug } from '../lib/common.ts';
+import {
+  extractRefs,
+  metaInfo,
+  normName,
+  stripCl,
+  ugsConfig,
+  type Classification,
+  type RefKind,
+} from '../lib/wrapper.ts';
+import { defaultGamePath, type Category } from '../../src/lib/categories.ts';
 
 export type Confidence = 'given' | 'high' | 'medium' | 'low';
 export type Guess<T> = { value: T; confidence: Confidence; from: string };
 
-const NAV_CATEGORIES: Category[] = ['html', 'codepen', 'flash', 'retro', 'minecraft'];
-export { NAV_CATEGORIES };
+export const NAV_CATEGORIES: Category[] = ['html', 'codepen', 'flash', 'retro', 'minecraft'];
 
-function sim(a: string, b: string) {
+const FILE_EXT =
+  /(\.(html?|swf|json|js|zip|7z|data|unityweb|wasm|br|gz|nes|gba|gbc?|sfc|smc|n64|z64|v64|nds|md|gen|sms|gg|iso|bin))+$/i;
+
+function similarity(a: string, b: string) {
   const x = normName(a);
   const y = normName(b);
   if (!x || !y) return 0;
@@ -22,16 +32,8 @@ function sim(a: string, b: string) {
   return Math.max(0, 1 - distance(x, y) / Math.max(x.length, y.length));
 }
 
-export function prettyName(raw: string): string {
-  const base = decodeURIComponent(raw)
-    .split(/[?#]/)[0]
-    .split('/')
-    .filter(Boolean)
-    .pop()!
-    .replace(
-      /(\.(html?|swf|json|js|zip|7z|data|unityweb|wasm|br|gz|nes|gba|gbc?|sfc|smc|n64|z64|v64|nds|md|gen|sms|gg|iso|bin))+$/i,
-      '',
-    );
+function prettyName(raw: string): string {
+  const base = decodeURIComponent(raw).split(/[?#]/)[0].split('/').filter(Boolean).pop()!.replace(FILE_EXT, '');
   return base
     .replace(/([a-z])([A-Z])/g, '$1 $2')
     .replace(/[-_.+]+/g, ' ')
@@ -40,53 +42,57 @@ export function prettyName(raw: string): string {
     .replace(/(^|\s)([a-z])/g, (_, s: string, c: string) => s + c.toUpperCase());
 }
 
-export function fileBaseName(name: string, signals: string[]): { name: string; stripped: boolean } {
+function fileBaseName(name: string, signals: string[]): { name: string; stripped: boolean } {
   const base = name.replace(/\.(html?|json)$/i, '');
-  if (!/^cl[-_ ]?/i.test(base)) return { name: base, stripped: false };
-  const stripped = stripCl(base);
+  const stripped = /^cl[-_ ]?/i.test(base) ? stripCl(base) : null;
   if (!stripped) return { name: base, stripped: false };
-  const keep = signals.reduce((m, s) => Math.max(m, sim(base, s)), 0);
-  const drop = signals.reduce((m, s) => Math.max(m, sim(stripped, s)), 0);
-  return keep > drop ? { name: base, stripped: false } : { name: stripped, stripped: true };
+  const best = (candidate: string) => signals.reduce((m, s) => Math.max(m, similarity(candidate, s)), 0);
+  return best(base) > best(stripped) ? { name: base, stripped: false } : { name: stripped, stripped: true };
 }
 
+const ASSET_SOURCES: Partial<Record<RefKind, string>> = {
+  swf: 'the SWF file name',
+  rom: 'the ROM file name',
+  unity: 'the Unity build file name',
+  fetch: 'the loaded page URL',
+};
+
 function assetNames(html: string): { from: string; value: string }[] {
-  const out: { from: string; value: string }[] = [];
-  for (const r of extractRefs(html)) {
-    const u = r.url ?? r.raw;
-    if (r.kind === 'swf') out.push({ from: 'the SWF file name', value: u });
-    else if (r.kind === 'rom') out.push({ from: 'the ROM file name', value: u });
-    else if (r.kind === 'unity') out.push({ from: 'the Unity build file name', value: u });
-    else if (r.kind === 'fetch') out.push({ from: 'the loaded page URL', value: u });
-  }
-  return out.filter((a) => !/ruffle|emulatorjs|loader\.js|\$1/i.test(a.value));
+  return extractRefs(html).flatMap((r) => {
+    const from = ASSET_SOURCES[r.kind];
+    const value = r.url ?? r.raw;
+    return from && !/ruffle|emulatorjs|loader\.js|\$1/i.test(value) ? [{ from, value }] : [];
+  });
+}
+
+function codepenTitle(html: string): string {
+  const $ = cheerio.load(html);
+  return $('.codepen').first().attr('data-pen-title')?.trim() || $('.codepen a').first().text().trim();
 }
 
 export function inferTitle(html: string, fileName: string | null, cl: Classification): Guess<string> {
   const meta = metaInfo(html);
-  const $ = cheerio.load(html);
-  const penTitle = $('.codepen').first().attr('data-pen-title')?.trim() || $('.codepen a').first().text().trim();
-  if (cl.variant === 'codepen-snippet' && penTitle)
-    return { value: penTitle, confidence: 'high', from: 'the CodePen pen title' };
+  if (cl.variant === 'codepen-snippet') {
+    const pen = codepenTitle(html);
+    if (pen) return { value: pen, confidence: 'high', from: 'the CodePen pen title' };
+  }
   if (meta.ogTitle) return { value: meta.ogTitle, confidence: 'high', from: 'og:title' };
-  const gameName = (cl.details as { gameName?: string | null }).gameName;
   if (meta.title && !meta.titleGeneric) return { value: meta.title, confidence: 'medium', from: 'the page <title>' };
-  if (gameName && !/^\s*$/.test(gameName)) return { value: gameName, confidence: 'medium', from: 'EJS_gameName' };
+  const gameName = (cl.details as { gameName?: string | null }).gameName;
+  if (gameName?.trim()) return { value: gameName, confidence: 'medium', from: 'EJS_gameName' };
   const ugsName = ugsConfig(html)?.name?.trim();
   if (ugsName) return { value: ugsName, confidence: 'medium', from: 'the game name in its config' };
   if (meta.h1 && meta.h1.length < 80) return { value: meta.h1, confidence: 'medium', from: 'the page heading' };
   const assets = assetNames(html);
   if (assets.length) return { value: prettyName(assets[0].value), confidence: 'low', from: assets[0].from };
-  if (fileName) {
-    const signals = [meta.title, meta.h1, ...assets.map((a) => prettyName(a.value))].filter((s): s is string => !!s);
-    const base = fileBaseName(fileName, signals);
-    return {
-      value: prettyName(base.name),
-      confidence: 'low',
-      from: base.stripped ? 'the file name ("cl" prefix dropped)' : 'the file name',
-    };
-  }
-  return { value: 'Untitled game', confidence: 'low', from: 'nothing in the file' };
+  if (!fileName) return { value: 'Untitled game', confidence: 'low', from: 'nothing in the file' };
+  const signals = [meta.title, meta.h1].filter((s): s is string => !!s);
+  const base = fileBaseName(fileName, signals);
+  return {
+    value: prettyName(base.name),
+    confidence: 'low',
+    from: base.stripped ? 'the file name ("cl" prefix dropped)' : 'the file name',
+  };
 }
 
 export function inferCategory(
@@ -115,32 +121,25 @@ export function makeSlug(title: string): string {
 
 export function uniqueSlug(
   base: string,
-  category: string,
-  taken: Set<string>,
-  pathFor: (s: string) => string,
-  takenPaths: Set<string>,
-) {
-  const free = (s: string) => !taken.has(s) && !takenPaths.has(pathFor(s));
+  category: Category,
+  taken: { slugs: Set<string>; paths: Set<string> },
+): { slug: string; changed: boolean } {
+  const free = (s: string) => !taken.slugs.has(s) && !taken.paths.has(defaultGamePath(category, s));
   if (free(base)) return { slug: base, changed: false };
-  const withCat = base.endsWith(`-${category}`) ? base : `${base}-${category}`;
-  if (free(withCat)) return { slug: withCat, changed: true };
-  for (let i = 2; ; i++) if (free(`${withCat}-${i}`)) return { slug: `${withCat}-${i}`, changed: true };
+  const withCategory = base.endsWith(`-${category}`) ? base : `${base}-${category}`;
+  if (free(withCategory)) return { slug: withCategory, changed: true };
+  for (let i = 2; ; i++) if (free(`${withCategory}-${i}`)) return { slug: `${withCategory}-${i}`, changed: true };
 }
 
 export function titleFromUrl(url: string): Guess<string> {
   const u = new URL(url);
-  const segs = u.pathname
-    .split('/')
-    .filter(Boolean)
-    .filter((s) => !/^index\.html?$/i.test(s));
-  const last = segs.pop() ?? u.hostname;
-  return { value: prettyName(last), confidence: 'low', from: 'the URL' };
+  const segments = u.pathname.split('/').filter((s) => s && !/^index\.html?$/i.test(s));
+  return { value: prettyName(segments.pop() ?? u.hostname), confidence: 'low', from: 'the URL' };
 }
 
 const TEMPLATES = path.join(path.dirname(fileURLToPath(import.meta.url)), 'templates');
-
-export const EMULATORJS_VERSION = '4.2.3';
-export const EMULATORJS_DATA = `https://cdn.emulatorjs.org/${EMULATORJS_VERSION}/data/`;
+const EMULATORJS_VERSION = '4.2.3';
+const EMULATORJS_DATA = `https://cdn.emulatorjs.org/${EMULATORJS_VERSION}/data/`;
 
 const CORE_BY_EXT: Record<string, string> = {
   nes: 'nes',
@@ -192,15 +191,15 @@ export function coreForRom(url: string): string | null {
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const jsString = (s: string) => JSON.stringify(s).replace(/</g, '\\u003c');
 
-function fill(template: string, values: Record<string, string>) {
-  return template.replace(/\{\{(\w+)\}\}/g, (_, k: string) => {
+function fillTemplate(name: string, values: Record<string, string>) {
+  return readFileSync(path.join(TEMPLATES, name), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k: string) => {
     if (!(k in values)) throw new Error(`template value missing: ${k}`);
     return values[k];
   });
 }
 
 export function romWrapper(opts: { title: string; rom: string; core: string }): string {
-  return fill(readFileSync(path.join(TEMPLATES, 'rom.html'), 'utf8'), {
+  return fillTemplate('rom.html', {
     title: escapeHtml(opts.title),
     core: jsString(opts.core),
     gameName: jsString(opts.title),
@@ -212,8 +211,5 @@ export function romWrapper(opts: { title: string; rom: string; core: string }): 
 
 export function htmlWrapper(opts: { title: string; code: string }): string {
   if (/<html[\s>]|<!doctype/i.test(opts.code)) return opts.code;
-  return fill(readFileSync(path.join(TEMPLATES, 'html.html'), 'utf8'), {
-    title: escapeHtml(opts.title),
-    code: opts.code.trim(),
-  });
+  return fillTemplate('html.html', { title: escapeHtml(opts.title), code: opts.code.trim() });
 }

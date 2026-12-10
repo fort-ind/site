@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { readOwnOrigin, type OwnOriginConfig } from '../game-origin/lib.ts';
 import { readHostedIndex, type HostedIndex } from '../normalize-games/hosted.ts';
@@ -6,10 +6,27 @@ import type { GameData } from '../../src/lib/game-schema.ts';
 
 export const ROOT = process.cwd();
 export const GAMES_DIR = path.join(ROOT, 'src', 'content', 'games');
-export const EMU_DIR = path.join(ROOT, 'src', 'content', 'emulators');
 export const INBOX = path.join(ROOT, 'games-inbox');
 export const INBOX_DONE = path.join(INBOX, 'done');
 export const WORK = path.join(ROOT, '.ingest');
+export const GAMES_IMG_DIR = path.join(ROOT, 'public', 'img', 'games');
+const EMULATORS_DIR = path.join(ROOT, 'src', 'content', 'emulators');
+const DATA_DIR = path.join(ROOT, 'src', 'data');
+
+export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+export function relPath(file: string): string {
+  return path.relative(ROOT, file).replace(/\\/g, '/');
+}
+
+export function listFiles(dir: string, base = dir, out: string[] = []): string[] {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const abs = path.join(dir, e.name);
+    if (e.isDirectory()) listFiles(abs, base, out);
+    else out.push(path.relative(base, abs).replace(/\\/g, '/'));
+  }
+  return out;
+}
 
 export type Site = { siteUrl: string; playUrl: string };
 export type GameFile = { id: string; file: string; data: GameData };
@@ -24,7 +41,6 @@ export type SiteData = {
   games: GameFile[];
   emulators: EmulatorFile[];
   pagePaths: Set<string>;
-  navCategories: Set<string>;
   ownOrigin: OwnOriginConfig;
   hosted: HostedIndex;
 };
@@ -33,45 +49,37 @@ function readJsonFile<T>(file: string): T {
   return JSON.parse(readFileSync(file, 'utf8')) as T;
 }
 
-function readDir<T>(dir: string) {
+function readEntries<T>(dir: string) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
     .map((f) => ({ id: f.replace(/\.json$/, ''), file: path.join(dir, f), data: readJsonFile<T>(path.join(dir, f)) }));
 }
 
-type NavItem = { kind: string; category?: string; children?: NavItem[] };
-
-function navCategories(items: NavItem[], out = new Set<string>()) {
-  for (const i of items) {
-    if (i.kind === 'games' && i.category) out.add(i.category);
-    navCategories(i.children ?? [], out);
-  }
-  return out;
-}
-
 export async function loadSiteData(): Promise<SiteData> {
-  const pages = readJsonFile<{ pages: { path: string }[] }>(path.join(ROOT, 'src', 'data', 'pages.json')).pages;
-  const nav = readJsonFile<{ items: NavItem[] }>(path.join(ROOT, 'src', 'data', 'nav.json'));
+  const pages = readJsonFile<{ pages: { path: string }[] }>(path.join(DATA_DIR, 'pages.json')).pages;
   return {
-    site: readJsonFile<Site>(path.join(ROOT, 'src', 'data', 'site.json')),
-    games: readDir<GameData>(GAMES_DIR),
-    emulators: readDir<EmulatorFile['data']>(EMU_DIR),
+    site: readJsonFile<Site>(path.join(DATA_DIR, 'site.json')),
+    games: readEntries<GameData>(GAMES_DIR),
+    emulators: readEntries<EmulatorFile['data']>(EMULATORS_DIR),
     pagePaths: new Set(pages.map((p) => p.path)),
-    navCategories: navCategories(nav.items),
     ownOrigin: readOwnOrigin(),
     hosted: await readHostedIndex(),
   };
 }
 
-export function gameSlug(g: GameFile) {
-  return g.data.slug ?? g.id;
+export function entrySlug(entry: { id: string; data: { slug?: string } }): string {
+  return entry.data.slug ?? entry.id;
+}
+
+export function findGame(data: SiteData, slug: string): GameFile | null {
+  return data.games.find((g) => entrySlug(g) === slug) ?? null;
 }
 
 export function takenSlugs(data: SiteData): Set<string> {
   return new Set([
-    ...data.games.map(gameSlug),
-    ...data.emulators.map((e) => e.data.slug ?? e.id),
+    ...data.games.map(entrySlug),
+    ...data.emulators.map(entrySlug),
     ...Object.keys(data.ownOrigin.games),
     ...Object.keys(data.hosted.games).map((k) => k.split('/').pop()!),
   ]);
@@ -85,14 +93,16 @@ export function takenPaths(data: SiteData): Set<string> {
   ]);
 }
 
+export function takenNames(data: SiteData): { slugs: Set<string>; paths: Set<string> } {
+  return { slugs: takenSlugs(data), paths: takenPaths(data) };
+}
+
 export class Tx {
   private before = new Map<string, Buffer | null>();
-  readonly touched = new Set<string>();
 
   remember(file: string) {
     const abs = path.resolve(file);
     if (!this.before.has(abs)) this.before.set(abs, existsSync(abs) ? readFileSync(abs) : null);
-    this.touched.add(abs);
   }
 
   write(file: string, content: string | Buffer) {
@@ -101,13 +111,13 @@ export class Tx {
     writeFileSync(file, content);
   }
 
+  writeJson(file: string, data: unknown) {
+    this.write(file, JSON.stringify(data, null, 2) + '\n');
+  }
+
   remove(file: string) {
     this.remember(file);
     rmSync(file, { force: true });
-  }
-
-  writeJson(file: string, data: unknown) {
-    this.write(file, JSON.stringify(data, null, 2) + '\n');
   }
 
   revert() {
@@ -121,13 +131,11 @@ export class Tx {
       }
     }
     this.before.clear();
-    this.touched.clear();
   }
 }
 
 function removeEmptyDirs(dir: string) {
-  const stop = process.cwd();
-  while (dir.startsWith(stop) && dir !== stop && existsSync(dir) && readdirSync(dir).length === 0) {
+  while (dir.startsWith(ROOT) && dir !== ROOT && existsSync(dir) && readdirSync(dir).length === 0) {
     rmSync(dir, { recursive: true });
     dir = path.dirname(dir);
   }

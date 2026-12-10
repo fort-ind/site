@@ -16,6 +16,170 @@ import {
 import { TEXT_EXT, typeOf, BROWSER_UA, lsRemote } from '../lib/http.ts';
 import { pathToFileURL } from 'node:url';
 
+export const STAMP = '2026-12-01';
+export const SNAPSHOT_RULES: SnapshotRule[] = [
+  { from: 'https://cdn.jsdelivr.net/gh/bubblfan/emu@master', to: `_mirror/gh/bubblfan/emu@master-${STAMP}` },
+  { from: 'https://cdn.jsdelivr.net/gh/ap-math-class/emu@master', to: `_mirror/gh/ap-math-class/emu@master-${STAMP}` },
+  { from: 'https://cdnjs.cloudflare.com/ajax/libs/gsap/latest', to: `_mirror/cdnjs/gsap@latest-${STAMP}` },
+  { from: 'https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest', to: `_mirror/cdnjs/toastr.js@latest-${STAMP}` },
+];
+export const LOCAL = path.join(SCRAPE, 'mirror-f');
+export const BLOCKED_RE = new RegExp(`^https?://cdn\\.jsdelivr\\.net/gh/(${BLOCKED_JSDELIVR_USERS.join('|')})/`, 'i');
+
+export const GH_MIRROR_KEY = /^_mirror\/gh\/([^/]+)\/([^/@]+)@([0-9a-f]{40})\/(.+)$/;
+
+export type FileRec = { bucket: string; rel: string; bytes: number; lfs: boolean };
+
+function localPath(bucket: string, rel: string) {
+  return path.join(LOCAL, bucket.replace(/^_mirror\//, ''), ...rel.split('/'));
+}
+
+async function saveLocal(local: string, body: Buffer) {
+  await mkdir(path.dirname(local), { recursive: true });
+  await writeFile(local, body);
+}
+
+export async function fromGitHub(
+  user: string,
+  repo: string,
+  commit: string,
+  rel: string,
+): Promise<{ status: number; body: Buffer | null; lfs: boolean }> {
+  const local = localPath(`_mirror/gh/${user}/${repo}@${commit}`, rel);
+  if (await exists(local)) return { status: 200, body: await readFile(local), lfs: false };
+  let res = await fetch(
+    `https://raw.githubusercontent.com/${user}/${repo}/${commit}/${rel.split('/').map(encodeURIComponent).join('/')}`,
+    { headers: { 'User-Agent': 'fortind-mirror' } },
+  ).catch(() => null);
+  if (!res || !res.ok) return { status: res?.status ?? 0, body: null, lfs: false };
+  let body = Buffer.from(await res.arrayBuffer());
+  let lfs = false;
+  if (body.length < 400 && body.toString('utf8').startsWith('version https://git-lfs.github.com/spec/v1')) {
+    res = await fetch(`https://media.githubusercontent.com/media/${user}/${repo}/${commit}/${rel}`, {
+      headers: { 'User-Agent': 'fortind-mirror' },
+    }).catch(() => null);
+    if (!res || !res.ok) return { status: res?.status ?? 0, body: null, lfs: true };
+    body = Buffer.from(await res.arrayBuffer());
+    lfs = true;
+  }
+  await saveLocal(local, body);
+  return { status: 200, body, lfs };
+}
+
+export async function fromSnapshot(rule: SnapshotRule, rel: string): Promise<{ status: number; body: Buffer | null }> {
+  const local = localPath(rule.to, rel);
+  if (await exists(local)) return { status: 200, body: await readFile(local) };
+  const res = await fetch(`${rule.from}/${rel}`, { headers: { 'User-Agent': BROWSER_UA } }).catch(() => null);
+  if (!res || !res.ok) return { status: res?.status ?? 0, body: null };
+  const body = Buffer.from(await res.arrayBuffer());
+  await saveLocal(local, body);
+  return { status: 200, body };
+}
+
+const repoCache = new Map<string, Promise<{ exists: boolean; refs: Record<string, string> }>>();
+export function repoInfo(user: string, repo: string) {
+  const key = `${user}/${repo}`.toLowerCase();
+  if (!repoCache.has(key))
+    repoCache.set(
+      key,
+      lsRemote(`https://github.com/${user}/${repo}`).then((r) => ({ exists: r.ok, refs: r.refs })),
+    );
+  return repoCache.get(key)!;
+}
+
+export function resolveCommit(
+  refs: Record<string, string>,
+  ref: string,
+): { commit: string | null; resolvedFrom: string } {
+  if (/^[0-9a-f]{40}$/i.test(ref)) return { commit: ref.toLowerCase(), resolvedFrom: 'pinned commit in the game file' };
+  const branch = refs[`refs/heads/${ref}`] ?? refs[`refs/tags/${ref}`];
+  if (ref && branch) return { commit: branch, resolvedFrom: `${ref} → ${branch.slice(0, 7)} (git ls-remote)` };
+  if (refs['HEAD'])
+    return {
+      commit: refs['HEAD'],
+      resolvedFrom: ref
+        ? `"${ref}" no longer exists on GitHub; used the default branch HEAD ${refs['HEAD'].slice(0, 7)}`
+        : `no version in URL; default branch HEAD ${refs['HEAD'].slice(0, 7)}`,
+    };
+  return { commit: null, resolvedFrom: 'no refs' };
+}
+
+export type MirrorLog = {
+  files: Map<string, FileRec>;
+  used: Set<string>;
+  missing: Set<string>;
+  stillJsdelivr: Set<string>;
+  stillOriginal: Set<string>;
+};
+
+export function newMirrorLog(files = new Map<string, FileRec>()): MirrorLog {
+  return { files, used: new Set(), missing: new Set(), stillJsdelivr: new Set(), stillOriginal: new Set() };
+}
+
+export async function mirrorRoutes(
+  ctx: BrowserContext,
+  opts: { playUrls: string[]; rewrite: (text: string) => string; rules?: SnapshotRule[]; log: MirrorLog },
+) {
+  const rules = opts.rules ?? SNAPSHOT_RULES;
+  const { log } = opts;
+  const send = (r: Route, rel: string, body: Buffer) =>
+    r.fulfill({
+      status: 200,
+      contentType: typeOf(rel),
+      body: TEXT_EXT.test(rel) ? Buffer.from(opts.rewrite(body.toString('utf8')), 'utf8') : body,
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    });
+  const serveSnapshot = async (r: Route, rule: SnapshotRule, rel: string) => {
+    if (!rel || rel.endsWith('/')) return r.fulfill({ status: 404, body: '' });
+    const got = await fromSnapshot(rule, rel);
+    if (!got.body) {
+      log.missing.add(`${rule.from}/${rel} (${got.status})`);
+      return r.fulfill({ status: 404, body: '' });
+    }
+    log.used.add(`${rule.to}/${rel}`);
+    log.files.set(`${rule.to}/${rel}`, { bucket: rule.to, rel, bytes: got.body.length, lfs: false });
+    return send(r, rel, got.body);
+  };
+  const mirrorBaseOf = (href: string) => opts.playUrls.find((p) => href.startsWith(`${p}/_mirror/`));
+  await ctx.route(
+    (u) => !!mirrorBaseOf(u.href),
+    async (r) => {
+      const href = r.request().url().split(/[?#]/)[0];
+      const playUrl = mirrorBaseOf(href)!;
+      const rule = rules.find((x) => href.startsWith(`${playUrl}/${x.to}/`));
+      if (rule) return serveSnapshot(r, rule, decodeURIComponent(href.slice(`${playUrl}/${rule.to}/`.length)));
+      const m = new URL(href).pathname.slice(1).match(GH_MIRROR_KEY);
+      if (!m || m[4].endsWith('/')) return r.fulfill({ status: 404, body: '' });
+      const rel = decodeURIComponent(m[4]);
+      const got = await fromGitHub(m[1], m[2], m[3], rel);
+      const bucket = `_mirror/gh/${m[1]}/${m[2]}@${m[3]}`;
+      if (!got.body) {
+        log.missing.add(`${bucket}/${rel} (GitHub ${got.status})`);
+        return r.fulfill({ status: 404, body: '' });
+      }
+      log.used.add(`${bucket}/${rel}`);
+      log.files.set(`${bucket}/${rel}`, { bucket, rel, bytes: got.body.length, lfs: got.lfs });
+      return send(r, rel, got.body);
+    },
+  );
+  await ctx.route(
+    (u) => rules.some((x) => u.href.startsWith(x.from + '/')),
+    async (r) => {
+      const href = r.request().url().split(/[?#]/)[0];
+      const rule = rules.find((x) => href.startsWith(x.from + '/'))!;
+      log.stillOriginal.add(href);
+      return serveSnapshot(r, rule, decodeURIComponent(href.slice(rule.from.length + 1)));
+    },
+  );
+  await ctx.route(
+    (u) => BLOCKED_RE.test(u.href),
+    (r) => {
+      log.stillJsdelivr.add(r.request().url());
+      return r.fulfill({ status: 403, body: 'blocked' });
+    },
+  );
+}
+
 const SHOTS = path.join(SCRAPE, 'mirror-check');
 const NG = path.join(ROOT, 'scripts', 'normalize-games');
 const files = new Map<string, FileRec>();
@@ -187,168 +351,3 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href)
     console.error(e);
     process.exit(1);
   });
-
-export const STAMP = '2026-12-01';
-export const SNAPSHOT_RULES: SnapshotRule[] = [
-  { from: 'https://cdn.jsdelivr.net/gh/bubblfan/emu@master', to: `_mirror/gh/bubblfan/emu@master-${STAMP}` },
-  { from: 'https://cdn.jsdelivr.net/gh/ap-math-class/emu@master', to: `_mirror/gh/ap-math-class/emu@master-${STAMP}` },
-  { from: 'https://cdnjs.cloudflare.com/ajax/libs/gsap/latest', to: `_mirror/cdnjs/gsap@latest-${STAMP}` },
-  { from: 'https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest', to: `_mirror/cdnjs/toastr.js@latest-${STAMP}` },
-];
-export const LOCAL = path.join(SCRAPE, 'mirror-f');
-export const BLOCKED_RE = new RegExp(`^https?://cdn\\.jsdelivr\\.net/gh/(${BLOCKED_JSDELIVR_USERS.join('|')})/`, 'i');
-
-export type FileRec = { bucket: string; rel: string; bytes: number; lfs: boolean };
-
-export function localPath(bucket: string, rel: string) {
-  return path.join(LOCAL, bucket.replace(/^_mirror\//, ''), ...rel.split('/'));
-}
-
-async function saveLocal(dirKey: string, rel: string, body: Buffer) {
-  const local = path.join(LOCAL, dirKey, ...rel.split('/'));
-  await mkdir(path.dirname(local), { recursive: true });
-  await writeFile(local, body);
-}
-
-export async function fromGitHub(
-  user: string,
-  repo: string,
-  commit: string,
-  rel: string,
-): Promise<{ status: number; body: Buffer | null; lfs: boolean }> {
-  const dirKey = path.join('gh', user, `${repo}@${commit}`);
-  const local = path.join(LOCAL, dirKey, ...rel.split('/'));
-  if (await exists(local)) return { status: 200, body: await readFile(local), lfs: false };
-  let res = await fetch(
-    `https://raw.githubusercontent.com/${user}/${repo}/${commit}/${rel.split('/').map(encodeURIComponent).join('/')}`,
-    { headers: { 'User-Agent': 'fortind-mirror' } },
-  ).catch(() => null);
-  if (!res || !res.ok) return { status: res?.status ?? 0, body: null, lfs: false };
-  let body = Buffer.from(await res.arrayBuffer());
-  let lfs = false;
-  if (body.length < 400 && body.toString('utf8').startsWith('version https://git-lfs.github.com/spec/v1')) {
-    res = await fetch(`https://media.githubusercontent.com/media/${user}/${repo}/${commit}/${rel}`, {
-      headers: { 'User-Agent': 'fortind-mirror' },
-    }).catch(() => null);
-    if (!res || !res.ok) return { status: res?.status ?? 0, body: null, lfs: true };
-    body = Buffer.from(await res.arrayBuffer());
-    lfs = true;
-  }
-  await saveLocal(dirKey, rel, body);
-  return { status: 200, body, lfs };
-}
-
-export async function fromSnapshot(rule: SnapshotRule, rel: string): Promise<{ status: number; body: Buffer | null }> {
-  const dirKey = rule.to.replace(/^_mirror\//, '');
-  const local = path.join(LOCAL, dirKey, ...rel.split('/'));
-  if (await exists(local)) return { status: 200, body: await readFile(local) };
-  const res = await fetch(`${rule.from}/${rel}`, { headers: { 'User-Agent': BROWSER_UA } }).catch(() => null);
-  if (!res || !res.ok) return { status: res?.status ?? 0, body: null };
-  const body = Buffer.from(await res.arrayBuffer());
-  await saveLocal(dirKey, rel, body);
-  return { status: 200, body };
-}
-
-const repoCache = new Map<string, Promise<{ exists: boolean; refs: Record<string, string> }>>();
-export function repoInfo(user: string, repo: string) {
-  const key = `${user}/${repo}`.toLowerCase();
-  if (!repoCache.has(key))
-    repoCache.set(
-      key,
-      lsRemote(`https://github.com/${user}/${repo}`).then((r) => ({ exists: r.ok, refs: r.refs })),
-    );
-  return repoCache.get(key)!;
-}
-
-export function resolveCommit(
-  refs: Record<string, string>,
-  ref: string,
-): { commit: string | null; resolvedFrom: string } {
-  if (/^[0-9a-f]{40}$/i.test(ref)) return { commit: ref.toLowerCase(), resolvedFrom: 'pinned commit in the game file' };
-  const branch = refs[`refs/heads/${ref}`] ?? refs[`refs/tags/${ref}`];
-  if (ref && branch) return { commit: branch, resolvedFrom: `${ref} → ${branch.slice(0, 7)} (git ls-remote)` };
-  if (refs['HEAD'])
-    return {
-      commit: refs['HEAD'],
-      resolvedFrom: ref
-        ? `"${ref}" no longer exists on GitHub; used the default branch HEAD ${refs['HEAD'].slice(0, 7)}`
-        : `no version in URL; default branch HEAD ${refs['HEAD'].slice(0, 7)}`,
-    };
-  return { commit: null, resolvedFrom: 'no refs' };
-}
-
-export type MirrorLog = {
-  files: Map<string, FileRec>;
-  used: Set<string>;
-  missing: Set<string>;
-  stillJsdelivr: Set<string>;
-  stillOriginal: Set<string>;
-};
-
-export function newMirrorLog(files = new Map<string, FileRec>()): MirrorLog {
-  return { files, used: new Set(), missing: new Set(), stillJsdelivr: new Set(), stillOriginal: new Set() };
-}
-
-export async function mirrorRoutes(
-  ctx: BrowserContext,
-  opts: { playUrls: string[]; rewrite: (text: string) => string; rules?: SnapshotRule[]; log: MirrorLog },
-) {
-  const rules = opts.rules ?? SNAPSHOT_RULES;
-  const { log } = opts;
-  const send = (r: Route, rel: string, body: Buffer) =>
-    r.fulfill({
-      status: 200,
-      contentType: typeOf(rel),
-      body: TEXT_EXT.test(rel) ? Buffer.from(opts.rewrite(body.toString('utf8')), 'utf8') : body,
-      headers: { 'Access-Control-Allow-Origin': '*' },
-    });
-  const serveSnapshot = async (r: Route, rule: SnapshotRule, rel: string) => {
-    if (!rel || rel.endsWith('/')) return r.fulfill({ status: 404, body: '' });
-    const got = await fromSnapshot(rule, rel);
-    if (!got.body) {
-      log.missing.add(`${rule.from}/${rel} (${got.status})`);
-      return r.fulfill({ status: 404, body: '' });
-    }
-    log.used.add(`${rule.to}/${rel}`);
-    log.files.set(`${rule.to}/${rel}`, { bucket: rule.to, rel, bytes: got.body.length, lfs: false });
-    return send(r, rel, got.body);
-  };
-  const mirrorBaseOf = (href: string) => opts.playUrls.find((p) => href.startsWith(`${p}/_mirror/`));
-  await ctx.route(
-    (u) => !!mirrorBaseOf(u.href),
-    async (r) => {
-      const href = r.request().url().split(/[?#]/)[0];
-      const playUrl = mirrorBaseOf(href)!;
-      const rule = rules.find((x) => href.startsWith(`${playUrl}/${x.to}/`));
-      if (rule) return serveSnapshot(r, rule, decodeURIComponent(href.slice(`${playUrl}/${rule.to}/`.length)));
-      const m = new URL(href).pathname.match(/^\/_mirror\/gh\/([^/]+)\/([^/@]+)@([0-9a-f]{40})\/(.+)$/);
-      if (!m || m[4].endsWith('/')) return r.fulfill({ status: 404, body: '' });
-      const rel = decodeURIComponent(m[4]);
-      const got = await fromGitHub(m[1], m[2], m[3], rel);
-      const bucket = `_mirror/gh/${m[1]}/${m[2]}@${m[3]}`;
-      if (!got.body) {
-        log.missing.add(`${bucket}/${rel} (GitHub ${got.status})`);
-        return r.fulfill({ status: 404, body: '' });
-      }
-      log.used.add(`${bucket}/${rel}`);
-      log.files.set(`${bucket}/${rel}`, { bucket, rel, bytes: got.body.length, lfs: got.lfs });
-      return send(r, rel, got.body);
-    },
-  );
-  await ctx.route(
-    (u) => rules.some((x) => u.href.startsWith(x.from + '/')),
-    async (r) => {
-      const href = r.request().url().split(/[?#]/)[0];
-      const rule = rules.find((x) => href.startsWith(x.from + '/'))!;
-      log.stillOriginal.add(href);
-      return serveSnapshot(r, rule, decodeURIComponent(href.slice(rule.from.length + 1)));
-    },
-  );
-  await ctx.route(
-    (u) => BLOCKED_RE.test(u.href),
-    (r) => {
-      log.stillJsdelivr.add(r.request().url());
-      return r.fulfill({ status: 403, body: 'blocked' });
-    },
-  );
-}
