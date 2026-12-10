@@ -580,7 +580,7 @@ function details(r: Result): Line[] {
     if (r.uploaded.length)
       lines.push([
         'uploaded',
-        `${sent} file(s) to R2, ${already ? ` (${already} shared mirror file(s) were already there)` : ''}`,
+        `${sent} file(s) to R2${already ? ` (${already} shared mirror file(s) were already there)` : ''}`,
       ]);
     if (r.staged.length)
       lines.push([

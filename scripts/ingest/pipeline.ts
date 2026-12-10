@@ -381,7 +381,7 @@ export async function analyze(input: Input, ov: Overrides, data: SiteData, opts:
   } else {
     const u = uniqueSlug(guessedSlug, category.value, slugs, (s) => defaultGamePath(category.value, s), paths);
     slug = u.slug;
-    slugFrom = u.changed ? 'the title (a game with that name already exists, so it got a suffix)' : 'the title';
+    slugFrom = u.changed ? 'the title; a game with that name already exists, so it got a suffix' : 'the title';
   }
   if (existing && existing.file !== storedFile) {
     const e = existing.data;
