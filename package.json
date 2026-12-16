@@ -11,6 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "add-game": "tsx scripts/add-game.ts",
+    "add-alias": "tsx scripts/add-alias.ts",
     "upload-games": "tsx scripts/ingest/r2.ts upload",
     "game-origin:deploy": "tsx scripts/game-origin/sync.ts && wrangler deploy --config workers/game-origin/wrangler.jsonc"
   },

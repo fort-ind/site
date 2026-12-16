@@ -1,5 +1,8 @@
 {
   "title": "GTA 2",
+  "aliases": [
+    "grand theft auto 2"
+  ],
   "category": "retro",
   "slug": "gta-2",
   "path": "/games/retroclassic-mostly-emulated/gta-2",

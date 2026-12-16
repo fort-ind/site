@@ -1,5 +1,8 @@
 {
   "title": "FNAF 2",
+  "aliases": [
+    "five nights at freddy's 2"
+  ],
   "category": "html",
   "slug": "fnaf-2",
   "path": "/games/html/fnaf-2",

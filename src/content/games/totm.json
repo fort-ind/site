@@ -1,5 +1,8 @@
 {
   "title": "TOTM",
+  "aliases": [
+    "tomb of the mask"
+  ],
   "category": "html",
   "slug": "totm",
   "path": "/games/html/totm",

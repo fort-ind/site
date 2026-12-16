@@ -7,7 +7,7 @@ const games = (await getCollection('games', ({ data }) => data.popular !== undef
 );
 ---
 
-<div class="gs-block gs-text">
+<div class="gs-block gs-text" data-pagefind-ignore>
   <div class="gs-textbox gs-popular">
     {games.map((g) => (
       <p>

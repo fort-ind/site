@@ -1,5 +1,8 @@
 {
   "title": "Impossible Quiz",
+  "aliases": [
+    "the impossible quiz"
+  ],
   "category": "flash",
   "slug": "impossible-quiz",
   "path": "/games/flash/impossible-quiz",

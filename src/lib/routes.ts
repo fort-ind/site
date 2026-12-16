@@ -7,9 +7,17 @@ import { nest, type NavNode } from './nav';
 import { emulatorPath, gamePath, gameSlug, type EmulatorEntry, type GameEntry } from './games';
 import type { EmbedData } from './sections';
 
+export interface SearchInfo {
+  category?: string;
+  popularLabel?: string;
+  aliases?: string[];
+  description?: string;
+  thumbnail?: string;
+}
+
 export type Route =
-  | { path: string; kind: 'content'; page: PageRecord }
-  | { path: string; kind: 'embed'; title: string; embed: EmbedData; footer: boolean }
+  | { path: string; kind: 'content'; page: PageRecord; search?: SearchInfo }
+  | { path: string; kind: 'embed'; title: string; embed: EmbedData; footer: boolean; search?: SearchInfo }
   | { path: string; kind: 'category'; title: string; games: NavNode[] };
 
 interface NavItem {
@@ -19,7 +27,15 @@ interface NavItem {
   children?: NavItem[];
 }
 
-type EmbedEntry = { slug: string; file: string; path: string; title: string; embed: EmbedData; footer: boolean };
+type EmbedEntry = {
+  slug: string;
+  file: string;
+  path: string;
+  title: string;
+  embed: EmbedData;
+  footer: boolean;
+  search?: SearchInfo;
+};
 
 function fail(message: string): never {
   throw new Error(message);
@@ -28,18 +44,28 @@ function fail(message: string): never {
 const gameFile = (g: GameEntry) => `src/content/games/${g.id}.json`;
 const emulatorFile = (e: EmulatorEntry) => `src/content/emulators/${e.id}.json`;
 
+function gameSearch({ data }: GameEntry): SearchInfo {
+  const { category, popularLabel, aliases, description, thumbnail } = data;
+  return { category, popularLabel, aliases, description, thumbnail };
+}
+
+function emulatorSearch({ data }: EmulatorEntry): SearchInfo {
+  return { category: 'emulators', aliases: data.aliases, description: data.description };
+}
+
 function embedEntries(games: GameEntry[], emulators: EmulatorEntry[]): EmbedEntry[] {
-  const entry = (g: GameEntry | EmulatorEntry, file: string, path: string): EmbedEntry => ({
+  const entry = (g: GameEntry | EmulatorEntry, file: string, path: string, search: SearchInfo): EmbedEntry => ({
     slug: gameSlug(g),
     file,
     path,
     title: g.data.title,
     embed: g.data.embed,
     footer: g.data.footer ?? false,
+    search: g.data.hidden ? undefined : search,
   });
   return [
-    ...games.map((g) => entry(g, gameFile(g), gamePath(g))),
-    ...emulators.map((e) => entry(e, emulatorFile(e), emulatorPath(e))),
+    ...games.map((g) => entry(g, gameFile(g), gamePath(g), gameSearch(g))),
+    ...emulators.map((e) => entry(e, emulatorFile(e), emulatorPath(e), emulatorSearch(e))),
   ];
 }
 
@@ -87,8 +113,15 @@ function pageRoutes(): Route[] {
     .filter((page) => page.path !== '/' && page.path !== '/404')
     .map((page): Route =>
       page.kind === 'full-embed'
-        ? { path: page.path, kind: 'embed', title: page.title ?? '', embed: page.embed!, footer: page.footer ?? false }
-        : { path: page.path, kind: 'content', page },
+        ? {
+            path: page.path,
+            kind: 'embed',
+            title: page.title ?? '',
+            embed: page.embed!,
+            footer: page.footer ?? false,
+            search: page.hidden ? undefined : {},
+          }
+        : { path: page.path, kind: 'content', page, search: page.hidden ? undefined : { category: 'pages' } },
     );
 }
 
@@ -130,7 +163,14 @@ async function build(): Promise<Route[]> {
 
   const routes: Route[] = [
     ...pageRoutes(),
-    ...entries.map(({ path, title, embed, footer }): Route => ({ path, kind: 'embed', title, embed, footer })),
+    ...entries.map(({ path, title, embed, footer, search }): Route => ({
+      path,
+      kind: 'embed',
+      title,
+      embed,
+      footer,
+      search,
+    })),
     ...groups.map((group) => categoryRoute(group, games)),
   ];
   checkUnique(routes);

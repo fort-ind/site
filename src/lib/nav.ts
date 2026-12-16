@@ -125,6 +125,17 @@ function mark(nodes: NavNode[], current: string): NavNode[] {
   });
 }
 
+export function pageLabel(nodes: NavNode[]): string | undefined {
+  const node = nodes.find((n) => n.active || n.open);
+  return node?.active ? node.label : node && pageLabel(node.children);
+}
+
+export function sectionLabel(nodes: NavNode[]): string | undefined {
+  const node = nodes.find((n) => n.open);
+  if (!node) return undefined;
+  return sectionLabel(node.children) ?? (node.href ? undefined : node.label);
+}
+
 export async function getNav(path: string): Promise<NavNode[]> {
   base ??= resolve((navJson as { items: RawItem[] }).items);
   return mark(await base, canonicalPath(path));

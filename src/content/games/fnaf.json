@@ -1,5 +1,8 @@
 {
   "title": "FNAF",
+  "aliases": [
+    "five nights at freddy's"
+  ],
   "category": "flash",
   "slug": "fnaf",
   "path": "/games/flash/fnaf",

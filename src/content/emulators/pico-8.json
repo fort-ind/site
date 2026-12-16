@@ -1,5 +1,8 @@
 {
   "title": "PICO-8",
+  "aliases": [
+    "pico 8"
+  ],
   "slug": "pico-8",
   "path": "/emulators/pico-8",
   "embed": {

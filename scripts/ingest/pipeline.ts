@@ -63,6 +63,7 @@ export type Input =
 
 export type Overrides = Partial<{
   title: string;
+  aliases: string[];
   category: Category;
   subcategory: string;
   slug: string;
@@ -138,10 +139,11 @@ export type FinishOptions = {
   today: string;
 };
 
-type FieldRule = 'text' | 'yes-no' | 'rank' | 'order' | 'kind' | 'category' | 'slug';
+type FieldRule = 'text' | 'texts' | 'yes-no' | 'rank' | 'order' | 'kind' | 'category' | 'slug';
 
 const OVERRIDE_RULES: Record<keyof Overrides, FieldRule> = {
   title: 'text',
+  aliases: 'texts',
   category: 'category',
   subcategory: 'text',
   slug: 'slug',
@@ -173,6 +175,8 @@ export function validateOverrides(raw: Record<string, unknown>, where: string): 
   return Object.fromEntries(given) as Overrides;
 }
 
+const isText = (v: unknown) => typeof v === 'string' && !!v.trim();
+
 function fieldProblem(rule: FieldRule, key: string, v: unknown): string | null {
   switch (rule) {
     case 'yes-no':
@@ -188,7 +192,11 @@ function fieldProblem(rule: FieldRule, key: string, v: unknown): string | null {
     case 'slug':
       return typeof v === 'string' && SLUG_RE.test(v) ? null : '"slug" must be lowercase letters and digits';
     case 'text':
-      return typeof v === 'string' && v.trim() ? null : `"${key}" must be text`;
+      return isText(v) ? null : `"${key}" must be text`;
+    case 'texts':
+      return Array.isArray(v) && v.length && v.every(isText)
+        ? null
+        : `"${key}" must be a list of text, like ["one", "two"]`;
   }
 }
 
@@ -463,6 +471,7 @@ function pickSlug(
 }
 
 const EXTRA_FIELDS = [
+  'aliases',
   'subcategory',
   'thumbnail',
   'description',
@@ -556,7 +565,7 @@ export function applyAnswers(draft: Draft, data: SiteData, answers: Overrides) {
   } else if ((answers.title || answers.category) && draft.slugFrom.startsWith('the title') && !draft.existing)
     draft.slug = uniqueSlug(makeSlug(draft.title.value), draft.category.value, takenNames(data)).slug;
   if (!draft.pathFixed) draft.path = defaultGamePath(draft.category.value, draft.slug);
-  for (const k of ['thumbnail', 'description', 'featured', 'popular'] as const)
+  for (const k of ['aliases', 'thumbnail', 'description', 'featured', 'popular'] as const)
     if (answers[k] !== undefined) (draft.extra as Record<string, unknown>)[k] = answers[k];
 }
 
@@ -783,6 +792,7 @@ function gameJson(draft: Draft, embed: GameData['embed'], today: string): Record
   const x = draft.extra;
   const fields: Record<string, unknown> = {
     title: draft.title.value,
+    aliases: x.aliases,
     category: draft.category.value,
     subcategory: x.subcategory,
     slug: draft.slug,

@@ -42,6 +42,7 @@ With no options, it only asks about things it isn't sure of, and only when you r
 | `--kind flash\|emulated\|port\|unity\|html5\|loader\|unknown` | override the game type if needed |
 | `--thumbnail <URL or image file>` | image used for the home page spotlight (copied to `public/img/games/`) |
 | `--description "…"` | short text for the home page spotlight |
+| `--alias "…"` | another name people might search for, like a common spelling. |
 | `--featured` | put it in the home page spotlight (see below) |
 | `--popular <rank>` | add it to "most popular" at that rank (1 = top). Games already at that rank or below move down one. |
 | `--core <name>` | EmulatorJS core for a ROM (`nes`, `snes`, `gb`, `gba`, `n64`, `nds`, `segaMD`, …). Guessed from the file extension; needed for `.zip`, `.7z`, `.bin` and `.iso`. |
@@ -58,8 +59,45 @@ things about a game lives in `src/content/games/<slug>.json`.
 
 - **Title:** change `"title"`.
 - **Category:** change `"category"` **and** the folder in `"path"`. The folders are `html`, `codepen`, `flash`, `retroclassic-mostly-emulated` and `minecraft`. If you only change the category, the build stops and tells you the category has games in two folders.
+- **Search names:** `"aliases": ["among us"]` lets search find a game by another name. See "Help people find a game" below.
 - **Hide it:** add `"hidden": true`. then the game wont show in nav sections or the homepage
 - **Nav position:** `"order": 3` puts it 4th in its section (`0` is first). Games without `order` come after the ordered ones
+
+## Help people find a game!
+
+Searched for a game and it didn't show up, even though it's on the site? You can give it another name that only search uses no coding needed :)
+
+### In your browser (nothing to install)
+
+1. On the `next` branch, open the game's file in [`src/content/games/`](src/content/games/) (emulators are in [`src/content/emulators/`](src/content/emulators/)). It's usually named like the end of the game's address: `/games/html/amoung-us` is `amoung-us.json`.
+2. Click the pencil. If GitHub asks to make a fork (your own copy), say yes! :3
+3. Add an `"aliases"` line under the title. Don't forget the comma at the end!
+
+   ```json
+   "title": "Amoung us",
+   "aliases": ["among us"],
+   ```
+
+   More than one? Put commas between them: `["among us", "amogus"]`. If the game already has `"aliases"`, add yours to that list.
+4. Click **Commit changes** (or **Propose changes**), then open a pull request into `next`.
+
+### With a clone
+
+Run `pnpm add-alias`
+
+```
+pnpm add-alias "amoung us" "among us"
+```
+
+Then commit the file it changed and create a PR
+
+### What makes a good name?
+
+- the usual spelling ("among us" for "Amoung us")
+- the long or short version ("five nights at freddy's" for "FNAF", "pvz" for "Plants VS Zombies")
+- with or without a space ("html 5b" for "HTML5b")
+
+You can skip capitals, accents and apostrophes, search already ignores those. And PLEASE only use names for that game, so people find what they're looking for!
 
 ## What's new, featured and popular
 
@@ -69,7 +107,7 @@ things about a game lives in `src/content/games/<slug>.json`.
 
 ## GitHub drop-in
 
-This one is for people who can push to this repo or for users that dont feel like cloning
+This one is for people who can push to this repo or for users that dont feel like cloning :p
 
 Upload `.html` files (and optional same-name `.json` files) into `games-inbox/` on any branch except `main`. The "Add games from games-inbox" workflow runs `pnpm add-game --ci`, pushes a branch `add-game/<slug>-<run>`, and opens a pull request into `next`!
  If it was unsure about anything (or the upload was skipped), the pull request gets the `needs-input` label and lists what to check

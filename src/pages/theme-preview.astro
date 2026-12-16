@@ -14,7 +14,7 @@ const isColor = (v: string) => /^(#|rgba?\(|transparent$)/.test(v);
     <title>theme preview</title>
     <ThemeHead all />
   </head>
-  <body data-pagefind-ignore="all">
+  <body>
     <div class="columns">
       {Object.entries(themes).map(([name, t]) => (
         <div class="column" data-theme={name}>

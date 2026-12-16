@@ -1,5 +1,8 @@
 {
   "title": "Celeste (Pico 8 Edtion)",
+  "aliases": [
+    "celeste pico-8 edition"
+  ],
   "category": "retro",
   "slug": "celeste-pico-8-edtion",
   "path": "/games/retroclassic-mostly-emulated/celeste-pico-8-edtion",

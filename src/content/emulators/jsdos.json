@@ -1,5 +1,8 @@
 {
   "title": "jsdos",
+  "aliases": [
+    "js dos"
+  ],
   "slug": "jsdos",
   "path": "/emulators/jsdos",
   "embed": {

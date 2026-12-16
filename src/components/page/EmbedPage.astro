@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Embed from '../Embed.astro';
+import type { SearchInfo } from '../../lib/routes';
 import type { EmbedData } from '../../lib/sections';
 
 interface Props {
@@ -10,12 +11,22 @@ interface Props {
   footer: boolean;
   theme?: string;
   noindex?: boolean;
+  search?: SearchInfo;
 }
 
-const { title, path, embed, footer, theme, noindex } = Astro.props;
+const { title, path, embed, footer, theme, noindex, search } = Astro.props;
 ---
 
-<BaseLayout title={title} path={path} footer={footer} footerToggle={footer} fill theme={theme} noindex={noindex}>
+<BaseLayout
+  title={title}
+  path={path}
+  footer={footer}
+  footerToggle={footer}
+  fill
+  theme={theme}
+  noindex={noindex}
+  search={search}
+>
   <h1 class="visually-hidden">{title}</h1>
   <Embed embed={embed} title={title} mode="fill" />
 </BaseLayout>

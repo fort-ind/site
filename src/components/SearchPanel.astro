@@ -1,3 +1,15 @@
+---
+const filters = [
+  { category: '', label: 'all' },
+  { category: 'html', label: 'html' },
+  { category: 'flash', label: 'flash' },
+  { category: 'retro', label: 'retro' },
+  { category: 'codepen', label: 'codepen' },
+  { category: 'minecraft', label: 'minecraft' },
+  { category: 'emulators', label: 'emulators' },
+];
+---
+
 <div id="site-search" class="search-panel" popover>
   <div class="search-form" role="search">
     <button
@@ -19,8 +31,56 @@
       placeholder="Search this site"
       aria-label="Search this site"
       autocomplete="off"
+      enterkeyhint="search"
       autofocus
     />
   </div>
-  <div class="search-results" data-search-results></div>
+  <div class="search-body">
+    <div class="search-filters" role="radiogroup" aria-label="Show only" data-search-filters hidden>
+      {filters.map(({ category, label }) => (
+        <label class="search-filter">
+          <input
+            class="visually-hidden"
+            type="radio"
+            name="search-category"
+            value={category}
+            checked={category === ''}
+            autocomplete="off"
+          />
+          <span>{label}</span>
+        </label>
+      ))}
+    </div>
+    <p class="search-status" role="status" data-search-status>
+      Search needs JavaScript.
+    </p>
+    <ul class="search-results" data-search-results></ul>
+    <button class="search-more" type="button" data-search-more hidden>
+      Show more
+    </button>
+  </div>
+  <template data-search-result>
+    <li>
+      <a class="search-result">
+        <img class="search-result-image" alt="" loading="lazy" />
+        <span class="search-result-title"></span>
+        <span class="search-result-section"></span>
+        <span class="search-result-text"></span>
+      </a>
+    </li>
+  </template>
 </div>
+<script is:inline>
+  {
+    const panel = document.getElementById('site-search');
+    const status = panel.querySelector('[data-search-status]');
+    const openSearch = () =>
+      import('/search.js').then((search) => search.open()).catch(() => (status.textContent = "Search couldn't load."));
+    const openFromHash = () => location.hash === '#site-search' && openSearch();
+
+    status.textContent = '';
+    panel.addEventListener('toggle', (event) => event.newState === 'open' && openSearch());
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  }
+</script>

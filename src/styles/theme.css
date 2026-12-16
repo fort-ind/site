@@ -29,6 +29,12 @@
   --search-input-height: 40px;
   --search-input-radius: 4px;
   --search-input-pad-x: 12px;
+  --search-gap: 8px;
+  --search-filter-height: 32px;
+  --search-filter-pad-x: 14px;
+  --search-filter-radius: 16px;
+  --search-result-image: 48px;
+  --search-text-max: 45em;
   --bar-fill-start: 40px;
   --bar-fill-end: 56px;
   --banner-height-narrow: 96px;

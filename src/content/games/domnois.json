@@ -1,5 +1,9 @@
 {
   "title": "domnois",
+  "aliases": [
+    "dominoes",
+    "dominos"
+  ],
   "category": "html",
   "slug": "domnois",
   "path": "/games/html/domnois",

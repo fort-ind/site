@@ -19,11 +19,13 @@ export const slugSchema = z
   .string()
   .regex(/^[a-z0-9][a-z0-9_-]*$/, 'slug must be lowercase letters!, digits, "-" or "_"');
 const style = z.union([z.literal(1), z.literal(2), z.literal(3)]);
+const aliases = z.array(z.string().trim().min(1));
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'use YYYY-MM-DD pls');
 
 export const gameSchema = z
   .strictObject({
     title: z.string().min(1),
+    aliases: aliases.optional(),
     category: z.enum(CATEGORIES),
     subcategory: slugSchema.optional(),
     slug: slugSchema.optional(),
@@ -49,6 +51,7 @@ export const gameSchema = z
 
 export const emulatorSchema = z.strictObject({
   title: z.string().min(1),
+  aliases: aliases.optional(),
   slug: slugSchema.optional(),
   path: z.string().startsWith('/').optional(),
   description: z.string().optional(),

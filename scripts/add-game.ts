@@ -28,7 +28,17 @@ import {
 } from './ingest/pipeline.ts';
 import { R2, TEST_PREFIX, loadR2Env, type Uploaded } from './ingest/r2.ts';
 import { closeBrowser, type RenderOutcome } from './ingest/render.ts';
-import { INBOX, INBOX_DONE, ROOT, Tx, WORK, loadSiteData, relPath, type SiteData } from './ingest/site-data.ts';
+import {
+  INBOX,
+  INBOX_DONE,
+  ROOT,
+  Tx,
+  WORK,
+  loadSiteData,
+  relPath,
+  splitNames,
+  type SiteData,
+} from './ingest/site-data.ts';
 
 const USAGE = `Add a game to the site.
 
@@ -39,6 +49,7 @@ Options (each one skips its question):
   --title "…"          --category html|codepen|flash|retro|minecraft
   --slug some-name     --kind flash|emulated|port|unity|html5|loader|unknown
   --thumbnail <URL or image file>     --description "…"
+  --alias "…"          another name people search for (never shown; repeat it for more than one)
   --featured           --popular <rank>       --core <EmulatorJS core, for ROMs>
   --raw                upload the file exactly as-is (no clean-up at all)
   --no-render-check    skip the automatic render check (games that need a login or a gamepad etc)
@@ -62,6 +73,8 @@ const VALUE_FLAGS = [
   'r2-prefix',
 ];
 
+const LIST_FLAGS = ['alias'];
+
 const BOOL_FLAGS = [
   'featured',
   'hidden',
@@ -77,7 +90,12 @@ const BOOL_FLAGS = [
   'help',
 ];
 
-type Args = { positional: string[]; values: Record<string, string>; bools: Set<string> };
+type Args = {
+  positional: string[];
+  values: Record<string, string>;
+  lists: Record<string, string[]>;
+  bools: Set<string>;
+};
 
 type Run = {
   ci: boolean;
@@ -133,7 +151,7 @@ async function main() {
 }
 
 function parseArgs(argv: string[]): Args {
-  const out: Args = { positional: [], values: {}, bools: new Set() };
+  const out: Args = { positional: [], values: {}, lists: {}, bools: new Set() };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--') continue;
@@ -147,10 +165,11 @@ function parseArgs(argv: string[]): Args {
     if (BOOL_FLAGS.includes(name)) {
       if (inline !== undefined) throw new Error(`--${name} doesn't take a value`);
       out.bools.add(name);
-    } else if (VALUE_FLAGS.includes(name)) {
+    } else if (VALUE_FLAGS.includes(name) || LIST_FLAGS.includes(name)) {
       const v = inline ?? argv[++i];
       if (v === undefined || v.startsWith('--')) throw new Error(`--${name} needs a value`);
-      out.values[name] = v;
+      if (LIST_FLAGS.includes(name)) (out.lists[name] ??= []).push(v);
+      else out.values[name] = v;
     } else throw new Error(`unknown option --${name} (see pnpm add-game --help)`);
   }
   return out;
@@ -178,6 +197,7 @@ function flagOverrides(args: Args): Overrides {
   return validateOverrides(
     {
       title: v.title,
+      aliases: args.lists.alias,
       category: v.category,
       slug: v.slug,
       kind: v.kind,
@@ -368,6 +388,10 @@ async function askUnsure(p: Prompter, d: Draft, label: string, full: boolean): P
     const slug = await p.ask('Slug (part of the address; letters, digits and "-")', d.slug);
     if (slug !== d.slug) a.slug = validateOverrides({ slug }, 'slug').slug;
   }
+  if (!given.aliases) {
+    const names = splitNames(await p.ask('Other names people might search for, separated by commas (optional)'));
+    if (names.length) a.aliases = names;
+  }
   if (!given.thumbnail) {
     const thumbnail = await p.ask('Thumbnail image URL or file (optional, Enter to skip)');
     if (thumbnail) a.thumbnail = thumbnail;
@@ -499,6 +523,7 @@ function details(r: Result): Line[] {
   return [
     ['file', rel(r.file)],
     ['title', `${d.title.value} ${howSure(d.title)}`],
+    ...(d.extra.aliases ? [['aliases', d.extra.aliases.join(', ')] as Line] : []),
     ['category', `${d.category.value} ${howSure(d.category)}`],
     ['slug', `${d.slug} (from ${d.slugFrom})`],
     ...(d.embedType === 'hosted' ? hostedDetails(r) : [['embed', `${d.embedType} ${d.src}`] as Line]),

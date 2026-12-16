@@ -1,5 +1,8 @@
 {
   "title": "Super Smash Flash",
+  "aliases": [
+    "ssf"
+  ],
   "category": "flash",
   "slug": "super-smash-flash",
   "path": "/games/flash/super-smash-flash",

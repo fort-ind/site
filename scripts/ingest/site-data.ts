@@ -19,6 +19,13 @@ export function relPath(file: string): string {
   return path.relative(ROOT, file).replace(/\\/g, '/');
 }
 
+export function splitNames(text: string): string[] {
+  return text
+    .split(',')
+    .map((name) => name.trim())
+    .filter(Boolean);
+}
+
 export function listFiles(dir: string, base = dir, out: string[] = []): string[] {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const abs = path.join(dir, e.name);
@@ -33,7 +40,7 @@ export type GameFile = { id: string; file: string; data: GameData };
 export type EmulatorFile = {
   id: string;
   file: string;
-  data: { title: string; slug?: string; path?: string; embed: { type: string; src: string } };
+  data: { title: string; aliases?: string[]; slug?: string; path?: string; embed: { type: string; src: string } };
 };
 
 export type SiteData = {
