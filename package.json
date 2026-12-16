@@ -19,7 +19,7 @@
   "dependencies": {
     "@fontsource-variable/comfortaa": "^5.3.1",
     "@ruffle-rs/ruffle": "0.8.0",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "beercss": "^5.0.3",
     "pagefind": "^1.6.0"
   },
@@ -34,7 +34,7 @@
     "playwright": "^1.66.0",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "wrangler": "^4.173.1"
   }
