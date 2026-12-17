@@ -26,6 +26,7 @@ export interface SectionBlock {
   href?: string;
   external?: boolean;
   variant?: 'transparent' | 'border';
+  width?: 'fit';
   src?: string;
   alt?: string;
   imgStyle?: string;

@@ -23,7 +23,7 @@ const linkAttrs = (external?: boolean) => (external ? { target: '_blank', rel: '
     <div class="gs-textbox" set:html={block.html} />
   </div>
 ) : block.type === 'collapsible' ? (
-  <div class="gs-block gs-collapsible">
+  <div class:list={['gs-block gs-collapsible', { 'gs-collapsible-image': block.html?.startsWith('<img') }]}>
     <details>
       <summary>
         <div class="gs-textbox" set:html={block.html} />
@@ -55,7 +55,7 @@ const linkAttrs = (external?: boolean) => (external ? { target: '_blank', rel: '
     <Embed embed={block.embed} title={block.label ?? pageTitle} mode="block" aspect={block.aspect} />
   </div>
 ) : block.type === 'button' ? (
-  <div class="gs-block gs-button">
+  <div class:list={['gs-block gs-button', { 'fit-width': block.width === 'fit' }]}>
     {block.href ? (
       <a class:list={['button', block.variant]} href={block.href} {...linkAttrs(block.external)}>
         <span class="gs-btn-label">{block.label}</span>

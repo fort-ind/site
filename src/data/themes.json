@@ -8,7 +8,13 @@
     "headerOverlay": "#7749D8",
     "sectionOverlayOpacity": {
       "h.141a2ec567d426a4_25": 0,
-      "h.36cbf6700daf785e_10": 0
+      "h.36cbf6700daf785e_10": 0,
+      "h.a7dc6bfb77818fb_10": 0.4,
+      "h.4308c78081ad25bb_4": 0.5,
+      "h.2e2c98257505b55_1": 0.3,
+      "h.1694fc283cb31268_9": 0.5,
+      "h.342fa9d65885b6af_1": 0.7,
+      "h.324e1563c5acf37a_5": 0
     },
     "styles": {
       "1": {
@@ -134,6 +140,8 @@
       "smallSize": "8pt",
       "bodyWeight": 400,
       "headingWeight": 700,
+      "titleLightWeight": 400,
+      "titlePlainWeight": 400,
       "bodyAlign": "center",
       "buttonSize": "11pt",
       "buttonWeight": 400,
@@ -148,6 +156,9 @@
       "headerHeightLarge": "430px"
     },
     "headerImage": "/img/cc347744c7fd.png",
+    "sectionImages": {
+      "h.324e1563c5acf37a_5": "/img/f43213fd1723.gif"
+    },
     "bannerText": null,
     "banner": null,
     "favicons": {
@@ -160,7 +171,7 @@
       "512": "/brand/purple/favicon-512.png"
     },
     "appleTouchIcon": "/brand/purple/favicon-180.png",
-    "logo": "/brand/purple/favicon-128.png",
+    "logo": "/brand/purple/logo.png",
     "capturedAt": "2026-12-01T22:40:18.582Z"
   },
   "winter": {
@@ -172,7 +183,13 @@
     "headerOverlay": "#1C4587",
     "sectionOverlayOpacity": {
       "h.141a2ec567d426a4_25": 0.1,
-      "h.36cbf6700daf785e_10": 0
+      "h.36cbf6700daf785e_10": 0,
+      "h.a7dc6bfb77818fb_10": 0.4,
+      "h.4308c78081ad25bb_4": 0.5,
+      "h.2e2c98257505b55_1": 0.3,
+      "h.1694fc283cb31268_9": 0.5,
+      "h.342fa9d65885b6af_1": 0.7,
+      "h.324e1563c5acf37a_5": 0
     },
     "styles": {
       "1": {
@@ -298,6 +315,8 @@
       "smallSize": "8pt",
       "bodyWeight": 500,
       "headingWeight": 500,
+      "titleLightWeight": 300,
+      "titlePlainWeight": 500,
       "bodyAlign": "center",
       "buttonSize": "12pt",
       "buttonWeight": 500,
@@ -312,6 +331,9 @@
       "headerHeightLarge": "430px"
     },
     "headerImage": "/img/7ba442a0a7f1.gif",
+    "sectionImages": {
+      "h.324e1563c5acf37a_5": "/img/725220d37838.gif"
+    },
     "bannerText": "happy holidays!",
     "banner": {
       "liveText": "its winter :D",
@@ -339,7 +361,7 @@
       "512": "/brand/winter/favicon-512.png"
     },
     "appleTouchIcon": "/brand/winter/favicon-180.png",
-    "logo": "/brand/winter/favicon-128.png",
+    "logo": "/brand/winter/logo.png",
     "capturedAt": "2026-12-01T21:59:07.745Z"
   },
   "fall": {
@@ -351,7 +373,13 @@
     "headerOverlay": "#C85600",
     "sectionOverlayOpacity": {
       "h.141a2ec567d426a4_25": 0.4,
-      "h.36cbf6700daf785e_10": 0
+      "h.36cbf6700daf785e_10": 0,
+      "h.a7dc6bfb77818fb_10": 0.4,
+      "h.4308c78081ad25bb_4": 0.5,
+      "h.2e2c98257505b55_1": 0.3,
+      "h.1694fc283cb31268_9": 0.5,
+      "h.342fa9d65885b6af_1": 0.7,
+      "h.324e1563c5acf37a_5": 0.4
     },
     "styles": {
       "1": {
@@ -477,6 +505,8 @@
       "smallSize": "8pt",
       "bodyWeight": 400,
       "headingWeight": 600,
+      "titleLightWeight": 300,
+      "titlePlainWeight": 600,
       "bodyAlign": "center",
       "buttonSize": "12pt",
       "buttonWeight": 400,
@@ -491,6 +521,9 @@
       "headerHeightLarge": "430px"
     },
     "headerImage": "/img/29bc6ec8961f.gif",
+    "sectionImages": {
+      "h.324e1563c5acf37a_5": "/img/29bc6ec8961f.gif"
+    },
     "bannerText": "happy fall!",
     "banner": {
       "liveText": "its winter :D",
@@ -518,7 +551,7 @@
       "512": "/brand/fall/favicon-512.png"
     },
     "appleTouchIcon": "/brand/fall/favicon-180.png",
-    "logo": "/brand/fall/favicon-128.png",
+    "logo": "/brand/fall/logo.png",
     "capturedAt": "2026-12-01T22:33:46.104Z"
   }
 }

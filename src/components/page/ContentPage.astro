@@ -18,7 +18,7 @@ const sections = page.sections ?? [];
 <BaseLayout
   title={page.title}
   path={page.path}
-  header={!!sections[0]?.header}
+  header={!!sections[0]?.header || !!sections[0]?.bgImage}
   footer={page.footer ?? true}
   theme={theme}
   noindex={noindex}

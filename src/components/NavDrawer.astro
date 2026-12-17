@@ -1,4 +1,5 @@
 ---
+import BarIcon from './BarIcon.astro';
 import NavItem from './NavItem.astro';
 import { siteName, type NavNode } from '../lib/nav';
 
@@ -18,10 +19,10 @@ const { nodes, logo } = Astro.props;
     popovertargetaction="hide"
     aria-label="Close navigation"
   >
-    <i>close</i>
+    <BarIcon name="close" />
   </button>
   <a class="bar-btn nav-close-link" href="#nav-closed" aria-label="Close navigation">
-    <i>close</i>
+    <BarIcon name="close" />
   </a>
   <a class="nav-logo" href="/homemenu">
     <img src={logo} alt="Site home" />

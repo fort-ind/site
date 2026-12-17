@@ -22,9 +22,7 @@ const sections = [
 {header && (
   <div class="header-image style-image" style={`--overlay-opacity:${opacity}`}>
     <h2>header image</h2>
-    <p>
-      overlay {t.headerOverlay} at {opacity}
-    </p>
+    <p>overlay #1F2020 at {opacity}</p>
   </div>
 )}
 
@@ -68,7 +66,7 @@ const sections = [
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--header-overlay);
+    background: var(--image-overlay);
     opacity: var(--overlay-opacity);
   }
   .demo {

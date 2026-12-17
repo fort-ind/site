@@ -1,4 +1,5 @@
 ---
+import BarIcon from './BarIcon.astro';
 const filters = [
   { category: '', label: 'all' },
   { category: 'html', label: 'html' },
@@ -19,10 +20,10 @@ const filters = [
       popovertargetaction="hide"
       aria-label="Close search"
     >
-      <i>arrow_back</i>
+      <BarIcon name="back" />
     </button>
     <a class="bar-btn search-close-link" href="#search-closed" aria-label="Close search">
-      <i>arrow_back</i>
+      <BarIcon name="back" />
     </a>
     <input
       class="search-input"

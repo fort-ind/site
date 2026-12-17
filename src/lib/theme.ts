@@ -68,6 +68,8 @@ export interface Theme {
     smallSize: string;
     bodyWeight: number;
     headingWeight: number;
+    titleLightWeight: number;
+    titlePlainWeight: number;
     bodyAlign: string;
     buttonSize: string;
     buttonWeight: number;
@@ -82,6 +84,7 @@ export interface Theme {
     headerHeightLarge: string;
   };
   headerImage: string | null;
+  sectionImages?: Record<string, string>;
   bannerText: string | null;
   banner: Banner | null;
   favicons: Record<string, string>;
@@ -133,6 +136,8 @@ const REQUIRED = [
     'smallSize',
     'bodyWeight',
     'headingWeight',
+    'titleLightWeight',
+    'titlePlainWeight',
     'bodyAlign',
     'buttonSize',
     'buttonWeight',
@@ -216,6 +221,8 @@ export function themeVars(t: Theme): [string, string][] {
     ['--small-size', t.type.smallSize],
     ['--body-weight', String(t.type.bodyWeight)],
     ['--heading-weight', String(t.type.headingWeight)],
+    ['--title-light-weight', String(t.type.titleLightWeight)],
+    ['--title-plain-weight', String(t.type.titlePlainWeight)],
     ['--body-align', t.type.bodyAlign],
     ['--btn-font-size', t.type.buttonSize],
     ['--btn-font-weight', String(t.type.buttonWeight)],
@@ -246,5 +253,8 @@ export function themeCss(selector: string, t: Theme): string {
   const overlays = Object.entries(t.sectionOverlayOpacity ?? {}).map(
     ([id, o]) => `${scope}[id="${id}"] { --overlay-opacity: ${Number(o)}; }`,
   );
-  return [`${selector} {`, ...vars, '}', ...overlays].join('\n');
+  const images = Object.entries(t.sectionImages ?? {}).map(
+    ([id, src]) => `${scope}[id="${id}"] { --section-image: url("${src}"); }`,
+  );
+  return [`${selector} {`, ...vars, '}', ...overlays, ...images].join('\n');
 }

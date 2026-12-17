@@ -13,9 +13,10 @@
   --nav-indent-5: 116px;
   --nav-title-size: 20pt;
   --nav-title-margin: 48px 32px 62px 48px;
-  --nav-title-line-height: 1.25;
+  --nav-title-line-height: normal;
   --nav-logo-margin: 48px 32px 0 48px;
   --nav-logo-height: 36px;
+  --nav-logo-box: 40px;
   --chevron-box: 24px;
   --chevron-offset: 20px;
   --chevron-stroke: 2px;
@@ -62,19 +63,34 @@
   --btn-label-pad-x-narrow: 6px;
   --section-pad-y: 1.5rem;
   --text-line-height: 1.5;
+  --title-size-sm: 25pt;
+  --title-size-md: 30pt;
+  --heading-size-narrow: 17pt;
   --btn-radius: 4px;
   --btn-border-width: 1px;
   --btn-pad-x: 12px;
   --btn-hover-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
   --divider-height: 2px;
   --divider-margin-top: 8.5px;
+  --divider-margin-bottom: 7.5px;
   --fill-height: 100dvh;
+  --fill-gap: 1px;
+  --parallax-range: 10000px;
+  --parallax-shift: 5000px;
+  --image-overlay: #1f2020;
   --embed-default-ratio: 16 / 9;
   --icon-link-size: 32px;
   --icon-link-margin: 6px;
-  --collapsible-border: 1px;
-  --collapsible-pad-y: 8px;
-  --embed-footer-height: 180px;
+  --collapsible-line: #5e5e5e;
+  --collapsible-icon: rgba(0, 0, 0, 0.54);
+  --collapsible-line-on-image: rgba(255, 255, 255, 0.32);
+  --collapsible-icon-on-image: rgba(255, 255, 255, 0.32);
+  --collapsible-icon-space: 48px;
+  --collapsible-badge-size: 38px;
+  --collapsible-badge-gap: 8px;
+  --collapsible-badge-bg: rgba(32, 33, 36, 0.7);
+  --collapsible-badge-icon: #fff;
+  --embed-footer-height: calc(var(--fill-height) / 5);
   --footer-toggle-height: 36px;
   --footer-toggle-pad-x: 16px;
   --footer-toggle-radius: 18px;
@@ -135,6 +151,27 @@ body,
   letter-spacing: normal;
   color: var(--s1-normal);
   background-color: var(--page-bg);
+}
+
+body,
+[data-theme] {
+  --title-font-size: var(--title-size);
+  --heading-font-size: var(--heading-size);
+}
+
+@media (max-width: 767px) {
+  body,
+  [data-theme] {
+    --title-font-size: var(--title-size-md);
+    --heading-font-size: var(--heading-size-narrow);
+  }
+}
+
+@media (max-width: 479px) {
+  body,
+  [data-theme] {
+    --title-font-size: var(--title-size-sm);
+  }
 }
 
 .style-1 {
@@ -263,7 +300,7 @@ body,
 
 :is(.style-1, .style-2, .style-3, .style-image, .style-image-light) h1 {
   color: var(--sec-title);
-  font-size: var(--title-size);
+  font-size: var(--title-font-size);
   font-weight: var(--heading-weight);
   line-height: var(--title-line-height);
   margin-top: var(--title-size);
@@ -272,11 +309,15 @@ body,
 
 :is(.style-1, .style-2, .style-3, .style-image, .style-image-light) h2 {
   color: var(--sec-heading);
-  font-size: var(--heading-size);
+  font-size: var(--heading-font-size);
   font-weight: var(--heading-weight);
   line-height: var(--text-line-height);
   margin-top: var(--heading-size);
   text-align: left;
+}
+
+.heading-size {
+  font-size: var(--heading-font-size);
 }
 
 :is(.style-1, .style-2, .style-3, .style-image, .style-image-light) h3 {
@@ -350,7 +391,18 @@ body,
 :is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :is(button, .button).transparent {
   background-color: transparent;
   border-color: transparent;
-  color: var(--sec-btn-text) !important;
+}
+
+:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :is(button, .button).transparent > .gs-btn-label {
+  color: var(--sec-btn-text);
+}
+
+:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) h1 [style*='font-weight: 300'] {
+  font-weight: var(--title-light-weight) !important;
+}
+
+:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) h1 [style*='font-weight: 500'] {
+  font-weight: var(--title-plain-weight) !important;
 }
 
 :is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :is(a, button, .button):focus-visible {

@@ -64,7 +64,8 @@
                       "type": "button",
                       "label": "terms of service",
                       "href": "/extras/terms-of-service",
-                      "variant": "transparent"
+                      "variant": "transparent",
+                      "width": "fit"
                     }
                   ]
                 },
@@ -80,7 +81,8 @@
                       "label": "feedback & reports",
                       "href": "https://app.youform.com/forms/xm2h9qdw",
                       "external": true,
-                      "variant": "transparent"
+                      "variant": "transparent",
+                      "width": "fit"
                     }
                   ]
                 },
@@ -111,7 +113,8 @@
                       "label": "download desktop :)",
                       "href": "https://github.com/fort-ind/uwp/releases/latest",
                       "external": true,
-                      "variant": "transparent"
+                      "variant": "transparent",
+                      "width": "fit"
                     }
                   ]
                 }
@@ -616,7 +619,7 @@
                     },
                     {
                       "type": "text",
-                      "html": "<p><a href=\"https://unboring.net/inspirit/\" target=\"_blank\" rel=\"noopener\">INSPIRIT</a></p><p>A game of hope and color.</p>"
+                      "html": "<p><a href=\"https://unboring.net/inspirit/\" target=\"_blank\" rel=\"noopener\"><span class=\"heading-size\">INSPIRIT</span></a></p><p>A game of hope and color.</p>"
                     }
                   ]
                 },
@@ -5496,7 +5499,7 @@
                     {
                       "type": "collapsible",
                       "html": "<h2>2026.8 release notes</h2>",
-                      "body": "<h2 style=\"line-height: 1.38; margin-top: 18.0pt; text-align: center\"><span style=\"color: #000000; font-weight: 400\">Features/Games added</span></h2><p style=\"line-height: 1.38; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">added Cactus Mccoy</span></p><p style=\"line-height: 1.38; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">added Cactus Mccoy 2</span></p><p style=\"line-height: 1.38; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">added Castaway</span></p><p style=\"line-height: 1.38; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">added Earn to die</span></p><p style=\"line-height: 1.38; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">added Earth Taken</span></p><h2 style=\"line-height: 1.38; margin-top: 18.0pt; text-align: center\"><span style=\"color: #000000; font-weight: 400\">Fixed</span></h2><p style=\"line-height: 1.38; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">made launch times on fort.desktop 12x faster!</span></p><p style=\"line-height: 1.38; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">Maintenance on fort.social is done</span></p><br>",
+                      "body": "<h2 style=\"line-height: 1.38; margin-bottom: 4.0pt; margin-top: 18.0pt; text-align: center\"><span style=\"color: #000000; font-weight: 400\">Features/Games added</span></h2><p style=\"line-height: 1.38; margin-bottom: 12.0pt; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">added Cactus Mccoy</span></p><p style=\"line-height: 1.38; margin-bottom: 12.0pt; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">added Cactus Mccoy 2</span></p><p style=\"line-height: 1.38; margin-bottom: 12.0pt; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">added Castaway</span></p><p style=\"line-height: 1.38; margin-bottom: 12.0pt; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">added Earn to die</span></p><p style=\"line-height: 1.38; margin-bottom: 12.0pt; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">added Earth Taken</span></p><h2 style=\"line-height: 1.38; margin-bottom: 4.0pt; margin-top: 18.0pt; text-align: center\"><span style=\"color: #000000; font-weight: 400\">Fixed</span></h2><p style=\"line-height: 1.38; margin-bottom: 12.0pt; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">made launch times on fort.desktop 12x faster!</span></p><p style=\"line-height: 1.38; margin-bottom: 12.0pt; margin-top: 12.0pt\"><span style=\"color: #000000; font-size: 11.0pt\">Maintenance on fort.social is done</span></p><br>",
                       "title": "2026.8 release notes"
                     }
                   ]
@@ -6284,7 +6287,8 @@
                       "type": "button",
                       "label": "learn how to get your stuff transferred",
                       "href": "https://help.fort1nd.com/article/kb10",
-                      "external": true
+                      "external": true,
+                      "width": "fit"
                     }
                   ]
                 },
@@ -6322,6 +6326,7 @@
         {
           "id": "h.2e2c98257505b55_1",
           "style": 1,
+          "bgImage": "/img/f338c28a5b08.jpg",
           "header": true,
           "overlay": true,
           "rows": [
@@ -6409,6 +6414,7 @@
         {
           "id": "h.1694fc283cb31268_9",
           "style": 1,
+          "bgImage": "/img/627819b04fe9.jpg",
           "header": true,
           "overlay": true,
           "rows": [
@@ -6607,6 +6613,7 @@
         {
           "id": "h.4308c78081ad25bb_4",
           "style": 1,
+          "bgImage": "/img/9d6ab3dc664a.jpg",
           "header": true,
           "overlay": true,
           "rows": [
@@ -7116,6 +7123,7 @@
         {
           "id": "h.4c44897b311c29ca_3",
           "style": 1,
+          "bgImage": "/img/26219f5aedb1.png",
           "header": true,
           "overlay": true,
           "rows": [
@@ -7204,6 +7212,7 @@
         {
           "id": "h.342fa9d65885b6af_1",
           "style": 1,
+          "bgImage": "/img/8a7f947b2470.jpg",
           "header": true,
           "overlay": true,
           "rows": [
@@ -7433,6 +7442,7 @@
         {
           "id": "h.54bb18c37ba19b7_3",
           "style": 1,
+          "bgImage": "/img/df9d974d9766.jpg",
           "header": true,
           "overlay": true,
           "rows": [
@@ -7639,6 +7649,7 @@
         {
           "id": "h.36cbf6700daf785e_73",
           "style": 1,
+          "bgImage": "/img/c975c1156121.jpg",
           "header": true,
           "overlay": true,
           "rows": [
@@ -7780,7 +7791,7 @@
                   "blocks": [
                     {
                       "type": "text",
-                      "html": "<p style=\"line-height: 1.656; margin-top: 20.0pt; text-align: left\"><span style=\"color: #d0c6ea\">Fort.ind is an open-source website that's free for everyone to use, so let's get started. fort.ind requires users to be at least 14 years old to access fort.ind online experiences, social features, or fort.server. You'll also need to use common sense. Since fort.ind is powered by Google Sites, as a visitor, you should be aware of this. By using the site, you're agreeing to </span><a href=\"https://policies.google.com/terms?hl=en-US\" style=\"color: #ffffff\" target=\"_blank\" rel=\"noopener\">Google's Terms of Service and Privacy Policy.</a></p><h2 style=\"line-height: 1.656; margin-top: 20.0pt; text-align: left\">Fort.server rules and how we monitor what's on it</h2><p style=\"line-height: 1.656; margin-top: 0.0pt; text-align: left\"><span style=\"color: #d0c6ea\">Fort.server is a shared Linux VM where people can interact and have fun together, but that means there are rules. Users are </span><span style=\"color: #ffffff; font-weight: 700\">forbidden</span><span style=\"color: #d0c6ea\"> from viewing sexual content (CSAM, porn, gore, etc.). You </span><span style=\"color: #d0c6ea; font-weight: 700\">can't </span><span style=\"color: #d0c6ea\">use fort.server to dox users or harass members of fort. You also can't tamper with or delete system files, and you must be respectful of other members' actions. Admins and mods monitor the server 24/7 to ensure users follow the rules and aren't disruptive to others.&nbsp;</span></p><h2 style=\"line-height: 1.656; margin-top: 20.0pt; text-align: left\">Chatrooms, Fort.ind Forums and the Discord Server rules</h2><p style=\"line-height: 1.656; margin-top: 0.0pt; text-align: left\"><span style=\"color: #d0c6ea\">In the chatrooms, forums, and our Discord server, you must follow the posted rules. Additionally, you must not spam chats or replies in forum posts or in the Discord content that is sexual in nature, which is FORBIDDEN and will not be tolerated. Keeping these spaces safe for everyone helps us maintain a strong community. Please don't advertise in chats without permission from admins.</span></p><br><h2 style=\"line-height: 1.656; margin-top: 0.0pt\">Fort Services&nbsp;</h2><p style=\"line-height: 1.656; margin-top: 0.0pt; text-align: left\"><span style=\"color: #d0c6ea\">Fort.ind provides a range of services, including access to AI-powered features. By agreeing to these terms, you also consent to use other Fort services, such as Fort.Paint, Fort.Shop, and Fort.Social. Your Fort account is subject to the Microsoft Services Agreement.&nbsp;&nbsp;</span></p><br><h2 style=\"line-height: 1.656; margin-top: 0.0pt; text-align: left\">How we handle your data + Analytics&nbsp;</h2><p style=\"line-height: 1.656; margin-top: 0.0pt; text-align: left\"><span style=\"color: #d0c6ea\">Fort.ind will never collect your personal information without your explicit consent. We'll only be able to collect it if you provide it. We follow Google's privacy policy, which means we won't collect personal or device info by default. If we do collect data, it will be for Cloudflare/View Count and won't be linked to you. We won't read your private messages on forums/posts on social or use your data for advertising, since Fort is an ad-free platform and open-source on GitHub.</span></p><br><h2 style=\"text-align: left\">Your data with fort.social</h2><p style=\"text-align: left\">fort.social does not collect user data at all. fort.social is powered by Misskey, which is an open source fediverse platform, to comply with regulations fort.social allows you to download your data and delete your account at any given time. Your email is also private, and fort.social is protected by Cloudflare's Turnstile CAPTCHA system.</p>"
+                      "html": "<p style=\"line-height: 1.656; margin-bottom: 6.0pt; margin-top: 20.0pt; text-align: left\"><span style=\"color: #d0c6ea\">Fort.ind is an open-source website that's free for everyone to use, so let's get started. fort.ind requires users to be at least 14 years old to access fort.ind online experiences, social features, or fort.server. You'll also need to use common sense. Since fort.ind is powered by Google Sites, as a visitor, you should be aware of this. By using the site, you're agreeing to </span><a href=\"https://policies.google.com/terms?hl=en-US\" style=\"color: #ffffff\" target=\"_blank\" rel=\"noopener\">Google's Terms of Service and Privacy Policy.</a></p><h2 style=\"line-height: 1.656; margin-bottom: 6.0pt; margin-top: 20.0pt; text-align: left\">Fort.server rules and how we monitor what's on it</h2><p style=\"line-height: 1.656; margin-top: 0.0pt; text-align: left\"><span style=\"color: #d0c6ea\">Fort.server is a shared Linux VM where people can interact and have fun together, but that means there are rules. Users are </span><span style=\"color: #ffffff; font-weight: 700\">forbidden</span><span style=\"color: #d0c6ea\"> from viewing sexual content (CSAM, porn, gore, etc.). You </span><span style=\"color: #d0c6ea; font-weight: 700\">can't </span><span style=\"color: #d0c6ea\">use fort.server to dox users or harass members of fort. You also can't tamper with or delete system files, and you must be respectful of other members' actions. Admins and mods monitor the server 24/7 to ensure users follow the rules and aren't disruptive to others.&nbsp;</span></p><h2 style=\"line-height: 1.656; margin-bottom: 6.0pt; margin-top: 20.0pt; text-align: left\">Chatrooms, Fort.ind Forums and the Discord Server rules</h2><p style=\"line-height: 1.656; margin-top: 0.0pt; text-align: left\"><span style=\"color: #d0c6ea\">In the chatrooms, forums, and our Discord server, you must follow the posted rules. Additionally, you must not spam chats or replies in forum posts or in the Discord content that is sexual in nature, which is FORBIDDEN and will not be tolerated. Keeping these spaces safe for everyone helps us maintain a strong community. Please don't advertise in chats without permission from admins.</span></p><br><h2 style=\"line-height: 1.656; margin-top: 0.0pt\">Fort Services&nbsp;</h2><p style=\"line-height: 1.656; margin-top: 0.0pt; text-align: left\"><span style=\"color: #d0c6ea\">Fort.ind provides a range of services, including access to AI-powered features. By agreeing to these terms, you also consent to use other Fort services, such as Fort.Paint, Fort.Shop, and Fort.Social. Your Fort account is subject to the Microsoft Services Agreement.&nbsp;&nbsp;</span></p><br><h2 style=\"line-height: 1.656; margin-top: 0.0pt; text-align: left\">How we handle your data + Analytics&nbsp;</h2><p style=\"line-height: 1.656; margin-top: 0.0pt; text-align: left\"><span style=\"color: #d0c6ea\">Fort.ind will never collect your personal information without your explicit consent. We'll only be able to collect it if you provide it. We follow Google's privacy policy, which means we won't collect personal or device info by default. If we do collect data, it will be for Cloudflare/View Count and won't be linked to you. We won't read your private messages on forums/posts on social or use your data for advertising, since Fort is an ad-free platform and open-source on GitHub.</span></p><br><h2 style=\"text-align: left\">Your data with fort.social</h2><p style=\"text-align: left\">fort.social does not collect user data at all. fort.social is powered by Misskey, which is an open source fediverse platform, to comply with regulations fort.social allows you to download your data and delete your account at any given time. Your email is also private, and fort.social is protected by Cloudflare's Turnstile CAPTCHA system.</p>"
                     },
                     {
                       "type": "button",
@@ -7804,6 +7815,7 @@
         {
           "id": "h.5d73aa50fec4e9e8_1",
           "style": 1,
+          "bgImage": "/img/87952d7e857a.jpg",
           "header": true,
           "overlay": true,
           "rows": [
@@ -7873,6 +7885,7 @@
         {
           "id": "h.a7dc6bfb77818fb_10",
           "style": 1,
+          "bgImage": "/img/6f0e5086e977.jpg",
           "header": true,
           "overlay": true,
           "rows": [

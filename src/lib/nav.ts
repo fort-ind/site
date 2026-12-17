@@ -120,7 +120,7 @@ function mark(nodes: NavNode[], current: string): NavNode[] {
   return nodes.map((n) => {
     const children = mark(n.children, current);
     const active = !!n.href && canonicalPath(n.href) === current;
-    const open = children.some((c) => c.active || c.open);
+    const open = children.some((c) => c.active || c.open) || (active && children.length > 0);
     return { ...n, children, active, open };
   });
 }
