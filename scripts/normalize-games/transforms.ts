@@ -415,10 +415,29 @@ export type NormalizeOptions = {
 
 export type Normalized = { html: string; changes: Change[]; notes: Change[] };
 
+export type GameFixes = {
+  replace: { from: string; to: string }[];
+  mirror: { repo: string; commit: string; files: string[] }[];
+};
+
+export const gameFixes = (): GameFixes => readJson('game-fixes.json');
+
+function applyGameFixes(text: string, playUrl: string) {
+  let rewrites = 0;
+  let out = text;
+  for (const { from, to } of gameFixes().replace) {
+    const parts = out.split(from);
+    rewrites += parts.length - 1;
+    out = parts.join(to.replace('{play}', playUrl));
+  }
+  return { text: out, rewrites };
+}
+
 export function rewriteMirrors(text: string, playUrl: string, extraPins: Record<string, string> = {}) {
-  const f = rewriteForMirror(text, playUrl, fixFPins(extraPins));
+  const g = applyGameFixes(text, playUrl);
+  const f = rewriteForMirror(g.text, playUrl, fixFPins(extraPins));
   const s = rewriteSnapshots(f.text, playUrl, snapshotRules());
-  return { text: s.text, fixF: f.rewrites, snapshots: s.rewrites };
+  return { text: s.text, gameFixes: g.rewrites, fixF: f.rewrites, snapshots: s.rewrites };
 }
 
 export function normalizeWrapper(original: string, opts: NormalizeOptions): Normalized {
@@ -431,6 +450,8 @@ export function normalizeWrapper(original: string, opts: NormalizeOptions): Norm
   const stubbed = applyFixE(removed.html, stubbable);
   changes.push(...stubbed.changes);
   const mirrored = rewriteMirrors(stubbed.html, opts.playUrl, opts.extraPins);
+  if (mirrored.gameFixes)
+    changes.push({ transform: 'game-fix', detail: `${mirrored.gameFixes} address(es) replaced from game-fixes.json` });
   if (mirrored.fixF)
     changes.push({
       transform: 'fix-f',

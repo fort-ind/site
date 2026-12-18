@@ -483,7 +483,9 @@ function renderLine(r: Result): string {
 function uploadedSummary(uploaded: Uploaded[]): string {
   const sent = uploaded.filter((u) => !u.skipped).length;
   const already = uploaded.length - sent;
-  return `${sent} file(s) to R2${already ? ` (${already} shared mirror file(s) were already there)` : ''}`;
+  const differ = uploaded.filter((u) => u.differs).length;
+  const differNote = differ ? `, ${differ} of them differ from ours and were left as they are` : '';
+  return `${sent} file(s) to R2${already ? ` (${already} shared mirror file(s) were already there${differNote})` : ''}`;
 }
 
 function hostedDetails(r: Result): Line[] {

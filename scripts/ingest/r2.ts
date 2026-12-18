@@ -3,15 +3,17 @@ import { appendFileSync, existsSync, readdirSync, readFileSync, rmSync } from 'n
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { AwsClient } from 'aws4fetch';
-import { contentHeaders } from '../lib/http.ts';
+import { TEXT_EXT, contentHeaders } from '../lib/http.ts';
 import { ownOriginUrl } from '../game-origin/lib.ts';
 import { GH_MIRROR_KEY, SNAPSHOT_RULES, fromGitHub, fromSnapshot } from '../normalize-games/mirror.ts';
+import { rewriteMirrors } from '../normalize-games/transforms.ts';
 import { ROOT, SLUG_RE, findGame, listFiles, loadSiteData, type SiteData, type Tx } from './site-data.ts';
 
 export const TEST_PREFIX = '_test/';
 export const STAGING = path.join(ROOT, 'games-upload');
 export const SERVICE_WORKER = /(^|\/)(sw|service-worker|serviceworker)\.js$/i;
-const CACHE_CONTROL = 'public, max-age=3600';
+export const CACHE_CONTROL = 'public, max-age=3600';
+export const MIRROR_CACHE_CONTROL = 'public, max-age=31536000, immutable';
 const RESERVED = new Set(['_mirror', '_test', 'pages', 'tools', 'apps', 'emulators']);
 const MANIFEST_SUFFIX = '.mirror.json';
 
@@ -51,9 +53,9 @@ function r2FromEnv(): R2 {
   return new R2(env);
 }
 
-export type Uploaded = { key: string; bytes: number; verified: boolean; skipped?: boolean };
+export type Uploaded = { key: string; bytes: number; verified: boolean; skipped?: boolean; differs?: boolean };
 
-const md5 = (body: Buffer) => createHash('md5').update(body).digest('hex');
+export const md5 = (body: Buffer) => createHash('md5').update(body).digest('hex');
 
 export class R2 {
   private client: AwsClient;
@@ -88,11 +90,11 @@ export class R2 {
     };
   }
 
-  async put(key: string, body: Buffer): Promise<Uploaded> {
+  async put(key: string, body: Buffer, cacheControl = CACHE_CONTROL): Promise<Uploaded> {
     if (!key.includes('/')) throw new Error(`refusing to upload at the bucket root: ${key}`);
     if (SERVICE_WORKER.test(key)) throw new Error(`refusing to upload a service worker: ${key}`);
     const { contentType, contentEncoding } = contentHeaders(key);
-    const headers: Record<string, string> = { 'Content-Type': contentType, 'Cache-Control': CACHE_CONTROL };
+    const headers: Record<string, string> = { 'Content-Type': contentType, 'Cache-Control': cacheControl };
     if (contentEncoding) headers['Content-Encoding'] = contentEncoding;
     const res = await this.client.fetch(this.url(key), { method: 'PUT', headers, body: new Uint8Array(body) });
     if (!res.ok) throw new Error(`R2 PUT ${key}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
@@ -101,7 +103,11 @@ export class R2 {
   }
 
   async list(prefix: string): Promise<string[]> {
-    const keys: string[] = [];
+    return (await this.listSizes(prefix)).map((o) => o.key);
+  }
+
+  async listSizes(prefix: string): Promise<{ key: string; size: number }[]> {
+    const objects: { key: string; size: number }[] = [];
     let token: string | null = null;
     do {
       const query = new URLSearchParams({ 'list-type': '2', prefix });
@@ -109,11 +115,15 @@ export class R2 {
       const res = await this.client.fetch(`${this.base}?${query}`, { method: 'GET' });
       if (!res.ok) throw new Error(`R2 LIST ${prefix}: HTTP ${res.status}`);
       const xml = await res.text();
-      for (const m of xml.matchAll(/<Key>([\s\S]*?)<\/Key>/g)) keys.push(decodeXml(m[1]));
+      for (const m of xml.matchAll(/<Contents>([\s\S]*?)<\/Contents>/g)) {
+        const key = m[1].match(/<Key>([\s\S]*?)<\/Key>/)?.[1];
+        const size = m[1].match(/<Size>(\d+)<\/Size>/)?.[1];
+        if (key) objects.push({ key: decodeXml(key), size: Number(size ?? 0) });
+      }
       const next = xml.match(/<NextContinuationToken>([\s\S]*?)<\/NextContinuationToken>/)?.[1] ?? '';
       token = /<IsTruncated>true<\/IsTruncated>/.test(xml) ? decodeXml(next) || null : null;
     } while (token);
-    return keys;
+    return objects;
   }
 
   async deleteTestKeys(): Promise<number> {
@@ -171,12 +181,20 @@ async function mirrorBytes(key: string): Promise<Buffer> {
   return got.body;
 }
 
-async function uploadMirror(r2: R2, prefix: string, key: string): Promise<Uploaded> {
+export type MirrorUpload = { keys: string[]; playUrl: string; extraPins?: Record<string, string> };
+
+export async function mirrorBody(key: string, playUrl: string, extraPins: Record<string, string> = {}) {
   checkMirrorKey(key);
-  const target = `${prefix}${key}`;
+  const body = await mirrorBytes(key);
+  if (!TEXT_EXT.test(key)) return body;
+  return Buffer.from(rewriteMirrors(body.toString('utf8'), playUrl, extraPins).text, 'utf8');
+}
+
+export async function putMirror(r2: R2, target: string, body: Buffer): Promise<Uploaded> {
   const there = await r2.head(target);
-  if (there) return { key: target, bytes: there.size, verified: true, skipped: true };
-  return r2.put(target, await mirrorBytes(key));
+  if (!there) return r2.put(target, body, MIRROR_CACHE_CONTROL);
+  const differs = there.etag !== md5(body) || there.size !== body.length;
+  return { key: target, bytes: there.size, verified: true, skipped: true, ...(differs ? { differs } : {}) };
 }
 
 export async function uploadGame(
@@ -184,11 +202,12 @@ export async function uploadGame(
   prefix: string,
   slug: string,
   files: Map<string, Buffer>,
-  mirrorKeys: string[],
+  mirror: MirrorUpload,
   done: Uploaded[] = [],
 ): Promise<Uploaded[]> {
   for (const [rel, body] of files) done.push(await r2.put(`${prefix}${slug}/${rel}`, body));
-  for (const key of mirrorKeys) done.push(await uploadMirror(r2, prefix, key));
+  for (const key of mirror.keys)
+    done.push(await putMirror(r2, `${prefix}${key}`, await mirrorBody(key, mirror.playUrl, mirror.extraPins)));
   const bad = done.find((u) => !u.verified);
   if (bad) throw new Error(`the uploaded copy of ${bad.key} doesn't match`);
   return done;
@@ -218,20 +237,22 @@ function readManifest(slug: string): string[] {
   return list;
 }
 
-async function uploadStagedGame(r2: R2, prefix: string, slug: string): Promise<Uploaded[]> {
+async function uploadStagedGame(r2: R2, prefix: string, slug: string, playUrl: string): Promise<Uploaded[]> {
   const dir = path.join(STAGING, slug);
   const rels = listFiles(dir);
   if (!rels.includes('index.html')) throw new Error(`games-upload/${slug}/ has no index.html`);
   const mirrorKeys = readManifest(slug);
   const files = new Map(rels.map((rel) => [rel, readFileSync(path.join(dir, ...rel.split('/')))]));
-  return uploadGame(r2, prefix, slug, files, mirrorKeys);
+  return uploadGame(r2, prefix, slug, files, { keys: mirrorKeys, playUrl });
 }
 
 function uploadedLine(slug: string, prefix: string, done: Uploaded[]) {
   const game = done.filter((u) => !u.key.startsWith(`${prefix}_mirror/`));
   const mirror = done.length - game.length;
   const already = done.filter((u) => u.skipped).length;
-  const alreadyNote = already ? ` (${already} were already there)` : '';
+  const differ = done.filter((u) => u.differs).length;
+  const differNote = differ ? `, ${differ} of them differ from ours and were left as they are` : '';
+  const alreadyNote = already ? ` (${already} were already there${differNote})` : '';
   const mirrorNote = mirror ? `, ${mirror - already} mirror file(s) to ${prefix}_mirror/${alreadyNote}` : '';
   return `- ${slug}: ${game.length} file(s) to ${prefix}${slug}/${mirrorNote}`;
 }
@@ -258,7 +279,7 @@ async function uploadStaged(args: string[]) {
   for (const slug of slugs) {
     try {
       checkStagedSlug(slug, data);
-      const done = await uploadStagedGame(r2, prefix, slug);
+      const done = await uploadStagedGame(r2, prefix, slug, data.site.playUrl);
       rmSync(path.join(STAGING, slug), { recursive: true, force: true });
       rmSync(manifestFile(slug), { force: true });
       lines.push(uploadedLine(slug, prefix, done));

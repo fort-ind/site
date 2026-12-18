@@ -577,6 +577,7 @@ type HostedPlan = {
   clashes: Clash[];
   storage: string[];
   newRepos: FixFRepo[];
+  pins: Record<string, string>;
 };
 
 export async function finish(draft: Draft, data: SiteData, o: FinishOptions): Promise<Result> {
@@ -593,7 +594,7 @@ export async function finish(draft: Draft, data: SiteData, o: FinishOptions): Pr
   if (o.dryRun) return res;
 
   if (plan) {
-    await uploadOrStage(draft, o, res, plan.html);
+    await uploadOrStage(draft, o, res, plan, data.site.playUrl);
     if (plan.own) claimOwnOrigin(draft, data, o, res, plan);
   }
   if (draft.extra.thumbnail) game.thumbnail = await saveThumbnail(o.tx, draft.extra.thumbnail, draft.slug);
@@ -666,7 +667,7 @@ async function prepareHosted(draft: Draft, data: SiteData, o: FinishOptions, res
 
   res.changes = normalized.changes;
   res.floating = floatingRefs(normalized.html);
-  return { url, own, wasOwn, html: normalized.html, clashes, storage, newRepos: fixF.repos };
+  return { url, own, wasOwn, html: normalized.html, clashes, storage, newRepos: fixF.repos, pins: fixF.pins };
 }
 
 async function newFixFPins(draft: Draft): Promise<{ pins: Record<string, string>; repos: FixFRepo[] }> {
@@ -822,7 +823,8 @@ function validGame(game: Record<string, unknown>): GameData {
   throw new Error(`the game file would be invalid: ${issues.join('; ')}`);
 }
 
-async function uploadOrStage(draft: Draft, o: FinishOptions, res: Result, html: string) {
+async function uploadOrStage(draft: Draft, o: FinishOptions, res: Result, plan: HostedPlan, playUrl: string) {
+  const html = plan.html;
   const mirrorKeys = [...(res.render?.mirror.used ?? [])];
   if (!o.r2) {
     res.staged = stageGame(o.tx, draft.slug, html, draft.files, mirrorKeys);
@@ -837,7 +839,14 @@ async function uploadOrStage(draft: Draft, o: FinishOptions, res: Result, html: 
   }
   try {
     const files = new Map([['index.html', Buffer.from(html, 'utf8')], ...draft.files]);
-    await uploadGame(o.r2, o.prefix, draft.slug, files, mirrorKeys, res.uploaded);
+    await uploadGame(
+      o.r2,
+      o.prefix,
+      draft.slug,
+      files,
+      { keys: mirrorKeys, playUrl, extraPins: plan.pins },
+      res.uploaded,
+    );
   } catch (e) {
     const message = `upload failed: ${(e as Error).message}`;
     if (!o.ci) throw new Error(message);

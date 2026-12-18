@@ -51,9 +51,9 @@ const isColor = (v: string) => /^(#|rgba?\(|transparent$)/.test(v);
             </p>
           </div>
 
-          {t.bannerText && t.banner && (
+          {t.banner && (
             <div class="banner-demo">
-              <p>{t.bannerText}</p>
+              {t.bannerText && <p>{t.bannerText}</p>}
               <a class="banner-demo-btn" href={t.banner.button.href}>
                 {t.banner.button.text}
               </a>

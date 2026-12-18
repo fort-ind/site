@@ -61,7 +61,7 @@
       "path": "/games/flash/40execsape",
       "origin": "shared",
       "kind": "flash",
-      "variant": "flash-direct-load",
+      "variant": "flash-bare-embed",
       "storage": [],
       "assets": [
         "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@0594032cc69c4906965b27eb294aabb5abffc6ea/40xescape.swf"
@@ -71,7 +71,7 @@
       "path": "/games/flash/40xescape",
       "origin": "shared",
       "kind": "flash",
-      "variant": "flash-direct-load",
+      "variant": "flash-bare-embed",
       "storage": [],
       "assets": [
         "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@0594032cc69c4906965b27eb294aabb5abffc6ea/40xescape.swf"
@@ -279,16 +279,6 @@
       "storage": [],
       "assets": [
         "cdn.jsdelivr.net/gh/oldflashgames/games@b576399812887c0c1208aaa2a95f281dbb93af92/apple-worm.swf"
-      ]
-    },
-    "apps/apps-appstone-hole-io": {
-      "path": "/apps/appstone/hole-io",
-      "origin": "shared",
-      "kind": "unity",
-      "variant": "unity-loader-snapshot",
-      "storage": [],
-      "assets": [
-        "cdn.jsdelivr.net/gh/fr6ks8ab/vi9syd1rm@04ad6c2f2105a87dec4af0aba1ca38bca4946a53/9fjdsd4h/hole.json"
       ]
     },
     "apps/apps-appstone-snowball-io": {

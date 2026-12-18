@@ -149,7 +149,7 @@ export async function clickPlay(frame: Frame): Promise<string[]> {
     for (const loc of [
       f.getByRole('button', { name: /^\s*(play|start|boot|run|click to play|start game|launch|play game)\b/i }).first(),
       f.getByText(/^\s*(play|start|click to play|press to start|play game)\s*$/i).first(),
-      f.locator('#play, .play, #start, .start-button, #playButton, .ejs_start_button').first(),
+      f.locator('#play, .play, #start, .start-button, #playButton, #load, .ejs_start_button').first(),
     ]) {
       try {
         if (await loc.isVisible({ timeout: 500 })) {

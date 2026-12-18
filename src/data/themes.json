@@ -160,7 +160,22 @@
       "h.324e1563c5acf37a_5": "/img/f43213fd1723.gif"
     },
     "bannerText": null,
-    "banner": null,
+    "banner": {
+      "liveText": null,
+      "pages": [
+        "/"
+      ],
+      "bg": "#3D008C",
+      "color": "#FFFFFF",
+      "height": "64px",
+      "button": {
+        "text": "view statuspage",
+        "href": "https://services.fort1nd.com",
+        "color": "#FFFFFF",
+        "border": "#FFFFFF",
+        "bg": "transparent"
+      }
+    },
     "favicons": {
       "16": "/brand/purple/favicon-16.png",
       "32": "/brand/purple/favicon-32.png",
@@ -526,11 +541,11 @@
     },
     "bannerText": "happy fall!",
     "banner": {
-      "liveText": "its winter :D",
+      "liveText": null,
       "pages": [
         "/"
       ],
-      "bg": "#F6B26B",
+      "bg": "#C85600",
       "color": "#000000",
       "height": "64px",
       "button": {

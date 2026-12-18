@@ -1,0 +1,86 @@
+{
+  "replace": [
+    {
+      "from": "https://cdn.jsdelivr.net/gh/Reeyuki/angry2@main/",
+      "to": "https://cdn.jsdelivr.net/gh/naotomori1/angrybirds2@6ba66b34c4505754d8b6b30582939a72e8d04243/"
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/naotomori1/angrybirds2@main/",
+      "to": "https://cdn.jsdelivr.net/gh/naotomori1/angrybirds2@6ba66b34c4505754d8b6b30582939a72e8d04243/"
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/marty-games/mga-unity@main/geometry-dash-subzero/",
+      "to": "https://cdn.jsdelivr.net/gh/Entraptadoeztechnology/unity-games2@e21f622e46bfd38c4bc9f6511f46ca97f3955f1d/geometry-dash-subzero/"
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubblfan/jride@475e65ec2f642cf50bb80f09f4f4188cf8c26faa/engine/",
+      "to": "{play}/_mirror/gh/bubblfan/jride@475e65ec2f642cf50bb80f09f4f4188cf8c26faa/engine/"
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/bubblfan/jride@475e65ec2f642cf50bb80f09f4f4188cf8c26faa/css/",
+      "to": "{play}/_mirror/gh/bubblfan/jride@475e65ec2f642cf50bb80f09f4f4188cf8c26faa/css/"
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/genizy/jride@4044eaea0b036ff819666f66530651cc2472c78b/",
+      "to": "https://cdn.jsdelivr.net/gh/bubblfan/jride@475e65ec2f642cf50bb80f09f4f4188cf8c26faa/"
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/genizy/jride/",
+      "to": "https://cdn.jsdelivr.net/gh/bubblfan/jride@475e65ec2f642cf50bb80f09f4f4188cf8c26faa/"
+    },
+    {
+      "from": "https://cdn.statically.io/gh/Stinkalistic/UGS/main/MISC/hellron/",
+      "to": "{play}/_mirror/gh/Stinkalistic/UGS@bc13cc7651ca3e238d734ba1e37964c3b8607071/MISC/hellron/"
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/gh/Stinkalistic/UGS@main/ROMs/re3_/",
+      "to": "{play}/_mirror/gh/Stinkalistic/UGS@bc13cc7651ca3e238d734ba1e37964c3b8607071/ROMs/re3_/"
+    },
+    {
+      "from": "<param name=\"movie\" value=\"https://raw.githubusercontent.com/Stinkalistic/UGS/refs/heads/main/SWFs/servingupmadness.swf\">\r\n    <embed src=\"idc about this one\"",
+      "to": "<param name=\"movie\" value=\"https://raw.githubusercontent.com/Stinkalistic/UGS/refs/heads/main/SWFs/servingupmadness.swf\">\r\n    <embed src=\"{play}/_mirror/gh/Stinkalistic/UGS@bc13cc7651ca3e238d734ba1e37964c3b8607071/SWFs/servingupmadness.swf\""
+    }
+  ],
+  "mirror": [
+    {
+      "repo": "bubblfan/jride",
+      "commit": "475e65ec2f642cf50bb80f09f4f4188cf8c26faa",
+      "files": [
+        "css/styles.css",
+        "engine/phaser-3.24.1.min.js"
+      ]
+    },
+    {
+      "repo": "Stinkalistic/UGS",
+      "commit": "bc13cc7651ca3e238d734ba1e37964c3b8607071",
+      "files": [
+        "MISC/hellron/index.apple-touch-icon.png",
+        "MISC/hellron/index.audio.worklet.js",
+        "MISC/hellron/index.icon.png",
+        "MISC/hellron/index.js",
+        "MISC/hellron/index.pck",
+        "MISC/hellron/index.wasm",
+        "ROMs/re3_/RE3.chd.part01",
+        "ROMs/re3_/RE3.chd.part02",
+        "ROMs/re3_/RE3.chd.part03",
+        "ROMs/re3_/RE3.chd.part04",
+        "ROMs/re3_/RE3.chd.part05",
+        "ROMs/re3_/RE3.chd.part06",
+        "ROMs/re3_/RE3.chd.part07",
+        "ROMs/re3_/RE3.chd.part08",
+        "ROMs/re3_/RE3.chd.part09",
+        "ROMs/re3_/RE3.chd.part10",
+        "ROMs/re3_/RE3.chd.part11",
+        "ROMs/re3_/RE3.chd.part12",
+        "ROMs/re3_/RE3.chd.part13",
+        "ROMs/re3_/RE3.chd.part14",
+        "ROMs/re3_/RE3.chd.part15",
+        "ROMs/re3_/RE3.chd.part16",
+        "ROMs/re3_/RE3.chd.part17",
+        "ROMs/re3_/RE3.chd.part18",
+        "ROMs/re3_/RE3.chd.part19",
+        "SWFs/servingupmadness.swf"
+      ]
+    }
+  ]
+}
