@@ -291,6 +291,29 @@ body[data-header='image'] {
   transition: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .nav-group {
+      interpolate-size: allow-keywords;
+    }
+
+    .nav-group::details-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--nav-group-speed) var(--ease-standard),
+        content-visibility var(--nav-group-speed) allow-discrete;
+    }
+
+    .nav-group[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
 .nav-toggle {
   position: absolute;
   top: 0;

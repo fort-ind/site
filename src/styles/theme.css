@@ -46,6 +46,7 @@
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --drawer-speed: 0.5s;
   --chevron-speed: 0.25s;
+  --nav-group-speed: 0.25s;
   --z-bar: 20;
   --z-nav: 30;
   --z-scrim: 29;
