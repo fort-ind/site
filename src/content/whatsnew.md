@@ -2,56 +2,35 @@
 HOW TO WRITE IN HERE :)
 
 new release:  add a line like "# 2027.1" above the newest one, then write under it.
-              the top release is open on the page, the rest fold up by themselves.
-
-every line is its own line on the page. empty lines don't matter.
-
-heading       ## Fixed                    or  <h2>Fixed</h2>
-small heading ### New games added!        or  <h3>New games added!</h3>
-bold          **bold**                    or  <b>bold</b>
-italic        *italic*                    or  <i>italic</i>
-crossed out   ~~oops~~                    or  <s>oops</s>
-underline     <u>underline</u>
-link          [Slope](/games/html/slope)  or  <a href="/games/html/slope">Slope</a>
-size          <big>big</big> <small>small</small>
-font          <font face="Comic Sans MS">silly</font>
-
-color         <red>text</red>
-              accent red orange yellow green blue purple pink gray
-              (these change a bit per theme so you can always read them)
-              white and black stay the same on every theme
-any color     <color is="#ff8800">text</color>
-many lines    put <red> and </red> on their own lines around them
-
-new games     <new-games> lists the games added with pnpm add-game.
-              in a new release say from when: <new-games since="2027-01-31">
-
-anything in between these arrows is not shown on the page.
 -->
 
 proxy version - currently scramjet 2.3
 
+# 2027.3
+
+## <color is="#98AFDE">Features/Games added</color>
+welcome to the astro rebulid :) things are still in beta so expect wonky erros to hit ya
+<new-games>
+added everything to a DB
+
+## <color is="#98AFDE">Fixed</color>
+fixed the add-games script not working as intended
+fix astro not buliding
+
 # 2026.12
 
-## <color is="#1c4587">Features/Games added</color>
-and here we are once again.. close to the end of the year :D
-<new-games>
+## Features/Games added
+and here we are once again.. close to the end of the year :D 
 added Serving Up Madness
 added Peacekeeper
-added Learn to Fly Idle
+added Learn to Fly Idle 
 added MineCaves
 added Fancy Pants Adventure
 added Fancy Pants Adventure 2
-added 10 Minutes Till Dawn
+added 10 Minutes Till Dawn 
 added 12 Mini Battles
 added 10 Bullets
 added Binding of Isaac Wrath of The Lamb
-
-## <color is="#1c4587">Fixed</color>
-fixed fort.social getting stuck on a login loop
-fixed fort.desktop crashing during a bio update
-improve JSON handling in the html runner
-setup dependeincy injection for fort.ind on the web
 
 # 2026.9/.11
 
