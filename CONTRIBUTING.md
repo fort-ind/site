@@ -101,9 +101,48 @@ You can skip capitals, accents and apostrophes, search already ignores those. An
 
 ## What's new, featured and popular
 
-- **What's new:** every visible game with an `"added"` date is listed as "added <game>" in the current release notes
+- **What's new:** every visible game with an `"added"` date is listed as "added <game>" where the change log says `<new-games>` (see below)
 - **Featured:** `"featured": true` replaces the current spotlight on the home page with that game
 - **Popular:** `"popular": 2` puts it 2nd in "most popular" on the home page. `"popularLabel"` changes the text shown there.
+
+## Writing the change log
+
+The whole what's new page is one file: [`src/content/whatsnew.md`](src/content/whatsnew.md). You can edit it right on GitHub with the pencil, or run `pnpm dev` and watch the page change when you save.
+
+**New release:** add a `#` line above the newest one and write under it. The top release is open on the page and the title says its version. The others fold up under "old releases" by themselves.
+
+```
+# 2027.1
+
+## Features/Games added
+hi this is **bold** and <b>this too</b>
+<red>very important</red> [Slope](/games/html/slope) got faster
+<new-games since="2027-01-05">
+
+## Fixed
+fixed bugs :D
+```
+
+Every line is its own line on the page. HTML and the short way both work, even on the same line:
+
+| | Short | HTML |
+|---|---|---|
+| heading | `## Fixed` | `<h2>Fixed</h2>` |
+| small heading | `### New games` | `<h3>New games</h3>` |
+| bold | `**bold**` | `<b>bold</b>` |
+| italic | `*italic*` | `<i>italic</i>` |
+| crossed out | `~~oops~~` | `<s>oops</s>` |
+| link | `[Slope](/games/html/slope)` | `<a href="/games/html/slope">Slope</a>` |
+| list | `- thing` | `<ul><li>thing</li></ul>` |
+
+- **Colors:** `<red>text</red>`. There's `accent`, `red`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink` and `gray`, each picked so you can read it on all three themes. `white` and `black` are the same everywhere. To change one or add your own, edit [`src/data/text-colors.json`](src/data/text-colors.json).
+- **Any other color:** `<color is="#ff8800">text</color>`. Check that you can read it on every theme!
+- **Size and font:** `<big>`, `<small>`, `<font face="Comic Sans MS">text</font>`
+- **Many lines at once:** put `<red>` and `</red>` on their own lines around them.
+- **New games:** `<new-games since="2027-01-05">` lists the games added with `pnpm add-game` since that day. The release before it stops there.
+- **The text that folds out under the version title** is whatever is above the first `#` line.
+
+Forgot to close a tag or made a typo? The build stops and tells you the line, and the site keeps showing the last version that worked.
 
 ## GitHub drop-in
 

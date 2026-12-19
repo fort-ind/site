@@ -1,5 +1,6 @@
 import themesJson from '../data/themes.json';
 import site from '../data/site.json';
+import textColorsJson from '../data/text-colors.json';
 
 const STYLE_KEYS = [
   'title',
@@ -95,6 +96,7 @@ export interface Theme {
 
 export const themes = themesJson as unknown as Record<string, Theme>;
 export const themeNames = Object.keys(themes);
+export const textColors = textColorsJson as Record<string, Record<string, string>>;
 
 function fail(msg: string): never {
   throw new Error(`[themes] ${msg}`);
@@ -162,6 +164,13 @@ for (const [name, t] of Object.entries(themes)) {
   }
 }
 
+for (const [name, colors] of Object.entries(textColors)) {
+  if (!/^[a-z]+$/.test(name)) throw new Error(`src/data/text-colors.json: "${name}" must be lowercase letters only`);
+  for (const theme of themeNames)
+    if (!colors[theme] || UNSAFE.test(colors[theme]))
+      throw new Error(`src/data/text-colors.json: "${name}" needs a color for the ${theme} theme`);
+}
+
 function get(obj: unknown, dotted: string): unknown {
   return dotted
     .split('.')
@@ -190,6 +199,7 @@ function sectionVars(prefix: string, s: SectionTokens): [string, string][] {
 
 export function themeVars(t: Theme): [string, string][] {
   const b = t.banner;
+  const themeName = themeNames.find((name) => themes[name] === t)!;
   return [
     ['--accent', t.accent],
     ['--accent-on', t.accentOn],
@@ -202,6 +212,7 @@ export function themeVars(t: Theme): [string, string][] {
     ...sectionVars('s3', t.styles['3']),
     ...sectionVars('img', t.imageSection),
     ...sectionVars('imgl', t.lightImageSection),
+    ...Object.entries(textColors).map(([name, colors]): [string, string] => [`--text-${name}`, colors[themeName]]),
     ['--nav-bg', t.nav.bg],
     ['--nav-drawer-bg', t.nav.drawerBg],
     ['--nav-text', t.nav.text],

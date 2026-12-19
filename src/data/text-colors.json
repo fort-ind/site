@@ -1,0 +1,13 @@
+{
+  "accent": { "purple": "#8AFFE8", "winter": "#5E3223", "fall": "#9E4300" },
+  "red": { "purple": "#FF8A80", "winter": "#8E0000", "fall": "#B00020" },
+  "orange": { "purple": "#FFB74D", "winter": "#6E2E00", "fall": "#9A4A00" },
+  "yellow": { "purple": "#FFF176", "winter": "#544100", "fall": "#735700" },
+  "green": { "purple": "#81E09A", "winter": "#0B4F1E", "fall": "#1B6B2E" },
+  "blue": { "purple": "#8AB4FF", "winter": "#0B3D91", "fall": "#1A4FB4" },
+  "purple": { "purple": "#CFA8FF", "winter": "#4A148C", "fall": "#6A1B9A" },
+  "pink": { "purple": "#FF9EDB", "winter": "#85084F", "fall": "#A8125F" },
+  "gray": { "purple": "#C4BBD0", "winter": "#33383E", "fall": "#55504A" },
+  "white": { "purple": "#FFFFFF", "winter": "#FFFFFF", "fall": "#FFFFFF" },
+  "black": { "purple": "#000000", "winter": "#000000", "fall": "#000000" }
+}

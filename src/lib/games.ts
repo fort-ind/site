@@ -5,8 +5,6 @@ export type GameEntry = CollectionEntry<'games'>;
 export type EmulatorEntry = CollectionEntry<'emulators'>;
 export type Spotlight = { title: string; path: string; thumbnail?: string; description?: string };
 
-const NEW_GAMES_MARKER = '<new-games></new-games>';
-
 export function gameSlug(g: GameEntry | EmulatorEntry): string {
   return g.data.slug ?? g.id;
 }
@@ -30,11 +28,11 @@ async function listedGames(include: (g: GameEntry) => boolean): Promise<GameEntr
   return (await getCollection('games', (g) => !g.data.hidden && include(g))).sort(newestFirst);
 }
 
-export async function withNewGames(html: string): Promise<string> {
-  if (!html.includes(NEW_GAMES_MARKER)) return html;
-  const added = await listedGames((g) => !!g.data.added);
-  const lines = added.map((g) => `<p>added <a href="${gamePath(g)}">${escapeHtml(g.data.title)}</a></p>`);
-  return html.replace(NEW_GAMES_MARKER, () => lines.join(''));
+export async function newGames(since = '', until?: string): Promise<string> {
+  const games = await listedGames(
+    ({ data: { added } }) => !!added && added >= since && (until === undefined || added < until),
+  );
+  return games.map((g) => `<p>added <a href="${gamePath(g)}">${escapeHtml(g.data.title)}</a></p>`).join('');
 }
 
 export async function spotlightGame(): Promise<Spotlight | null> {

@@ -17,6 +17,8 @@ export interface IconItem {
 
 export const BLOCK_TYPES = ['text', 'collapsible', 'popular', 'icons', 'image', 'button', 'embed'] as const;
 
+export const CHANGELOG_PARTS = ['version', 'latest', 'older'] as const;
+
 export interface SectionBlock {
   type: (typeof BLOCK_TYPES)[number];
   html?: string;
@@ -55,5 +57,6 @@ export interface SectionData {
   bgImage?: string;
   divider?: boolean;
   spotlight?: boolean;
+  changelog?: (typeof CHANGELOG_PARTS)[number];
   rows: SectionRow[];
 }

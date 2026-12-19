@@ -1,7 +1,6 @@
 ---
 import Embed from '../Embed.astro';
 import PopularList from '../PopularList.astro';
-import { withNewGames } from '../../lib/games';
 import type { SectionBlock } from '../../lib/sections';
 
 interface Props {
@@ -9,12 +8,7 @@ interface Props {
   pageTitle?: string;
 }
 
-const { block: original, pageTitle = '' } = Astro.props;
-const block = {
-  ...original,
-  ...(original.html ? { html: await withNewGames(original.html) } : {}),
-  ...(original.body ? { body: await withNewGames(original.body) } : {}),
-};
+const { block, pageTitle = '' } = Astro.props;
 const linkAttrs = (external?: boolean) => (external ? { target: '_blank', rel: 'noopener' } : {});
 ---
 

@@ -200,6 +200,9 @@ importers:
       pagefind:
         specifier: ^1.6.0
         version: 1.6.0
+      satteri:
+        specifier: ^0.11.7
+        version: 0.11.7
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12

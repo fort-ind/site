@@ -1,5 +1,5 @@
 import pagesJson from '../data/pages.json';
-import { BLOCK_TYPES, type EmbedData, type SectionData } from './sections';
+import { BLOCK_TYPES, CHANGELOG_PARTS, type EmbedData, type SectionData } from './sections';
 
 export interface PageRecord {
   path: string;
@@ -31,6 +31,8 @@ function checkSections(where: string, sections: SectionData[]) {
   for (const s of sections) {
     const at = `${where}, section ${s.id}`;
     if (!Array.isArray(s.rows)) fail(`${at}: "rows" must be a list`);
+    if (s.changelog && !CHANGELOG_PARTS.includes(s.changelog))
+      fail(`${at}: "changelog" must be one of ${CHANGELOG_PARTS.join(', ')}, not "${s.changelog}"`);
     for (const row of s.rows) {
       for (const cell of row.cells) {
         for (const [size, columns] of Object.entries(COLUMNS)) {

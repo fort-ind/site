@@ -628,6 +628,22 @@ body[data-fill] .site-main {
   margin-block-start: var(--list-item-gap);
 }
 
+.gs-block .gs-textbox li :is(ul, ol) {
+  padding-inline-start: var(--list-indent);
+}
+
+.gs-text-part:not(:first-child) {
+  margin-block-start: 12pt;
+}
+
+.gs-text-part[style*='font-'] :is(h1, h2, h3, p) {
+  font-family: inherit;
+}
+
+.gs-text-part[style*='font-size'] p {
+  font-size: inherit;
+}
+
 .gs-image img {
   display: block;
   inline-size: 100%;
