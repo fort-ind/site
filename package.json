@@ -32,11 +32,11 @@
     "domhandler": "^6.0.1",
     "fastest-levenshtein": "^1.0.16",
     "htmlparser2": "^12.0.0",
-    "playwright": "^1.66.0",
+    "playwright": "^1.66.1",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "wrangler": "^4.173.1"
+    "wrangler": "^4.176.0"
   }
 }
