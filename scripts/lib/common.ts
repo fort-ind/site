@@ -7,9 +7,9 @@ import { CATEGORY_FOLDER } from '../../src/lib/categories.ts';
 export const ROOT = process.cwd();
 export const MIRROR = 'https://www.fortind.live';
 export const SCRAPE = path.join(ROOT, 'scrape');
-export const RAW = path.join(SCRAPE, 'raw');
+export const RAW = path.resolve(process.env.FORTIND_RAW ?? path.join(SCRAPE, 'raw'));
 export const RAW_PAGES = path.join(RAW, 'pages');
-export const PARSED = path.join(SCRAPE, 'parsed');
+export const PARSED = path.resolve(process.env.FORTIND_PARSED ?? path.join(SCRAPE, 'parsed'));
 export const CACHE = path.join(SCRAPE, 'cache');
 const ARCHIVE_PATH_FILE = path.join(SCRAPE, 'archive-path.txt');
 export const ARCHIVE_DIR =

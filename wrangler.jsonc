@@ -1,7 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "fortind-site",
+  "name": "fortind-next",
   "compatibility_date": "2026-11-30",
+  "routes": [{ "pattern": "beta.fort1nd.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     "html_handling": "drop-trailing-slash",
