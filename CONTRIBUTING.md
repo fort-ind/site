@@ -123,7 +123,7 @@ hi this is **bold** and <b>this too</b>
 fixed bugs :D
 ```
 
-Every line is its own line on the page. HTML and the short way both work, even on the same line:
+Every line is its own line on the page. 
 
 | | Short | HTML |
 |---|---|---|
@@ -142,7 +142,7 @@ Every line is its own line on the page. HTML and the short way both work, even o
 - **New games:** `<new-games since="2027-01-05">` lists the games added with `pnpm add-game` since that day. The release before it stops there.
 - **The text that folds out under the version title** is whatever is above the first `#` line.
 
-Forgot to close a tag or made a typo? The build stops and tells you the line, and the site keeps showing the last version that worked.
+Forgot to close a tag or made a typo? The build will fail and tells you the line, 
 
 ## GitHub drop-in
 
