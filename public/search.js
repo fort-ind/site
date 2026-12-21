@@ -65,7 +65,7 @@ async function search(delay = 0) {
   if (id !== latestSearch) return;
 
   matches = found || [];
-  list.replaceChildren();
+  list.textContent = '';
   status.textContent = found ? countText(found.length) : '';
   panel.querySelector('.search-body').scrollTop = 0;
   await showMore(id);

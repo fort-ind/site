@@ -34,6 +34,8 @@
     "fastest-levenshtein": "^1.0.16",
     "htmlparser2": "^12.0.0",
     "playwright": "^1.66.1",
+    "postcss": "^8.5.35",
+    "postcss-preset-env": "^11.6.3",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
     "tsx": "^4.23.16",

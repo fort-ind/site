@@ -74,7 +74,7 @@
   --divider-height: 2px;
   --divider-margin-top: 8.5px;
   --divider-margin-bottom: 7.5px;
-  --fill-height: 100dvh;
+  --fill-height: 100vh;
   --fill-gap: 1px;
   --parallax-range: 10000px;
   --parallax-shift: 5000px;
@@ -104,6 +104,12 @@
   --list-indent: 1.5em;
   --list-item-gap: 6px;
   --focus-ring-inner: rgba(255, 255, 255, 0.8);
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --fill-height: 100dvh;
+  }
 }
 
 :root,
@@ -293,7 +299,8 @@ body,
   color: var(--sec-normal);
 }
 
-:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :where(h1, h2, h3, p, .small, small) {
+:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :is(h1, h2, h3, p, small),
+:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) .small {
   font-family: var(--font);
   margin: 0;
   letter-spacing: normal;
@@ -359,7 +366,7 @@ body,
   text-decoration: underline;
 }
 
-:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :is(button, .button):not(.circle, .square) {
+:is(.style-1, .style-2, .style-3, .style-image, .style-image-light) :is(button, .button):not(.circle) {
   --_size: var(--btn-height);
   --_padding: var(--btn-pad-x);
   --_round: var(--btn-radius) !important;
@@ -379,7 +386,7 @@ body,
 }
 
 :is(.style-1, .style-2, .style-3, .style-image, .style-image-light)
-  :is(button, .button):not(.circle, .square, .border, .transparent):hover {
+  :is(button, .button):not(.border):not(.transparent):hover {
   box-shadow: var(--btn-hover-shadow);
 }
 

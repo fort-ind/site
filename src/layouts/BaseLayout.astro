@@ -79,12 +79,14 @@ const ogImage = theme.favicons['512'] ? new URL(theme.favicons['512'], site.site
         <slot />
       </main>
       {footer && footerToggle && (
-        <div class="footer-toggle">
+        <Fragment>
           <input id="hide-footer" class="footer-toggle-input" type="checkbox" />
-          <label class="footer-toggle-btn" for="hide-footer">
-            <i aria-hidden="true">visibility_off</i>Hide footer
-          </label>
-        </div>
+          <div class="footer-toggle">
+            <label class="footer-toggle-btn" for="hide-footer">
+              <i aria-hidden="true">visibility_off</i>Hide footer
+            </label>
+          </div>
+        </Fragment>
       )}
       {footer && <Footer />}
     </div>
