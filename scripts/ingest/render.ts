@@ -2,7 +2,14 @@ import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium, type Browser } from 'playwright';
 import { probe, typeOf } from '../lib/http.ts';
-import { ERROR_HOOKS, GPU_ARGS, SDK_WORDS, newGameContext, renderInHarness } from '../lib/render.ts';
+import {
+  ERROR_HOOKS,
+  GPU_ARGS,
+  SDK_WORDS,
+  newGameContext,
+  renderInHarness,
+  usualRenderSeconds,
+} from '../lib/render.ts';
 import { mirrorRoutes, newMirrorLog, type MirrorLog } from '../normalize-games/mirror.ts';
 import { rewriteMirrors } from '../normalize-games/transforms.ts';
 
@@ -39,6 +46,8 @@ function waitTimes(kind: string): { longWait: boolean; waitMs?: number } {
   if (kind === 'emulated' || kind === 'unity') return { longWait: true };
   return { longWait: false };
 }
+
+export const renderSeconds = (kind: string) => usualRenderSeconds(waitTimes(kind));
 
 const withoutQuery = (url: string) => url.split(/[?#]/)[0];
 

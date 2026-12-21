@@ -40,7 +40,7 @@ import {
   type Guess,
 } from './infer.ts';
 import { SERVICE_WORKER, stageGame, uploadGame, type R2, type Uploaded } from './r2.ts';
-import { checkUrl, renderHosted, type RenderOutcome } from './render.ts';
+import { checkUrl, renderHosted, renderSeconds, type RenderOutcome } from './render.ts';
 import {
   GAMES_DIR,
   PUBLIC_DIR,
@@ -56,6 +56,7 @@ import {
   type SiteData,
   type Tx,
 } from './site-data.ts';
+import type { Progress } from './ui.ts';
 
 export type Input =
   | { type: 'file'; path: string }
@@ -139,6 +140,7 @@ export type FinishOptions = {
   ci: boolean;
   shotsDir: string;
   today: string;
+  progress: Progress;
 };
 
 type FieldRule = 'text' | 'texts' | 'yes-no' | 'rank' | 'order' | 'kind' | 'category' | 'slug';
@@ -591,10 +593,11 @@ export async function finish(draft: Draft, data: SiteData, o: FinishOptions): Pr
   const res = emptyResult(draft);
   const file = draft.existing?.file ?? path.join(GAMES_DIR, `${draft.slug}.json`);
   if (!draft.existing && existsSync(file)) throw new Error(`${relPath(file)} already exists; pick another --slug`);
+  if (draft.extra.thumbnail) o.progress.step('Getting the thumbnail');
   const thumbnail = draft.extra.thumbnail ? await loadThumbnail(draft.extra.thumbnail, draft.slug) : null;
   if (thumbnail) draft.extra.thumbnail = thumbnail.url;
   const plan = draft.embedType === 'hosted' ? await prepareHosted(draft, data, o, res) : null;
-  if (!plan) await checkLink(draft, res);
+  if (!plan) await checkLink(draft, res, o.progress);
   const embed: GameData['embed'] = plan
     ? { type: 'hosted', src: plan.url }
     : { type: draft.embedType, src: draft.src!, ...(draft.height ? { height: draft.height } : {}) };
@@ -641,6 +644,7 @@ function emptyResult(draft: Draft): Result {
 
 async function prepareHosted(draft: Draft, data: SiteData, o: FinishOptions, res: Result): Promise<HostedPlan> {
   const playUrl = data.site.playUrl;
+  o.progress.step('Cleaning it up and checking for save clashes');
   const fixF = await newFixFPins(draft);
   const normalize = (keepScripts: string[] = []) =>
     normalizeWrapper(draft.html!, { playUrl, kind: draft.kind, raw: draft.raw, keepScripts, extraPins: fixF.pins });
@@ -660,8 +664,9 @@ async function prepareHosted(draft: Draft, data: SiteData, o: FinishOptions, res
   res.hostedUrl = url;
 
   if (draft.renderCheck) {
-    const render = (html: string) =>
-      renderHosted({
+    const render = (html: string, why: string) => {
+      o.progress.step(why, { seconds: renderSeconds(draft.kind) });
+      return renderHosted({
         siteUrl: data.site.siteUrl,
         playUrl,
         gameUrl: url,
@@ -671,7 +676,10 @@ async function prepareHosted(draft: Draft, data: SiteData, o: FinishOptions, res
         shot: path.join(o.shotsDir, `${draft.slug}.png`),
         extraPins: fixF.pins,
       });
+    };
     normalized = await renderCheck(draft, res, normalized, normalize, render);
+    const works = !!res.render?.ok;
+    o.progress.end(works ? 'Test run: the game works!' : "Test run: something's not right :(", works);
   } else
     draft.flags.push({ field: 'render', reason: 'render check skipped (--no-render-check / "renderCheck": false)' });
 
@@ -735,15 +743,15 @@ async function renderCheck(
   res: Result,
   normalized: Normalized,
   normalize: (keepScripts?: string[]) => Normalized,
-  render: (html: string) => Promise<RenderOutcome>,
+  render: (html: string, why: string) => Promise<RenderOutcome>,
 ): Promise<Normalized> {
-  let outcome = await render(normalized.html);
+  let outcome = await render(normalized.html, 'Test-running the game');
   const stubbed = normalized.changes.filter((c) => c.transform === 'fix-e').map((c) => c.url!);
   if (stubbed.length) {
     res.fixE = 'stub-works';
     if (!outcome.ok) {
       const original = normalize(stubbed);
-      const withSdk = await render(original.html);
+      const withSdk = await render(original.html, "That didn't work, trying it with its own ad script");
       if (withSdk.ok) {
         normalized = original;
         outcome = withSdk;
@@ -753,7 +761,7 @@ async function renderCheck(
         );
       } else {
         res.fixE = 'both-failed';
-        outcome = await render(normalized.html);
+        outcome = await render(normalized.html, "That didn't work either, one last try without it");
       }
     }
   }
@@ -792,11 +800,13 @@ function floatingRefs(html: string): string[] {
   return [...out];
 }
 
-async function checkLink(draft: Draft, res: Result) {
+async function checkLink(draft: Draft, res: Result, progress: Progress) {
   if (!draft.renderCheck) return;
+  progress.step('Checking that the link works');
   res.urlCheck = await checkUrl(draft.src!);
-  if (res.urlCheck.ok === false)
-    draft.flags.push({ field: 'render', reason: `the URL doesn't respond: ${res.urlCheck.detail}` });
+  if (res.urlCheck.ok !== false) return;
+  progress.end("The link doesn't respond :(", false);
+  draft.flags.push({ field: 'render', reason: `the URL doesn't respond: ${res.urlCheck.detail}` });
 }
 
 function gameJson(draft: Draft, embed: GameData['embed'], today: string): Record<string, unknown> {
@@ -849,6 +859,7 @@ async function uploadOrStage(draft: Draft, o: FinishOptions, res: Result, plan: 
   }
   try {
     const files = new Map([['index.html', Buffer.from(html, 'utf8')], ...draft.files]);
+    o.progress.step('Uploading the game', { total: files.size + mirrorKeys.length });
     await uploadGame(
       o.r2,
       o.prefix,
@@ -856,6 +867,7 @@ async function uploadOrStage(draft: Draft, o: FinishOptions, res: Result, plan: 
       files,
       { keys: mirrorKeys, playUrl, extraPins: plan.pins },
       res.uploaded,
+      (count) => o.progress.count(count),
     );
   } catch (e) {
     const message = `upload failed: ${(e as Error).message}`;

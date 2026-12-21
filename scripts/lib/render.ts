@@ -15,6 +15,14 @@ export async function newGameContext(browser: Browser, initScript = ''): Promise
   return ctx;
 }
 
+const SETTLE_MS = 9000;
+const AFTER_CLICK_MS = 12000;
+const LONG_WAIT_MS = 45000;
+
+export function usualRenderSeconds(opts: { longWait?: boolean; waitMs?: number }): number {
+  return (SETTLE_MS + (opts.waitMs ?? (opts.longWait ? LONG_WAIT_MS : AFTER_CLICK_MS))) / 1000;
+}
+
 export type HarnessResult = {
   ok: boolean;
   error: string | null;
@@ -52,15 +60,15 @@ export async function renderInHarness(
   opts.onPage?.(page);
   let error: string | null = null;
   await page.goto(harness, { waitUntil: 'load', timeout: 90000 }).catch((e) => (error = String(e).slice(0, 200)));
-  await sleep(9000);
+  await sleep(SETTLE_MS);
   const playAll = async () => {
     let n = 0;
     for (const f of page.frames()) if (f !== page.mainFrame()) n += (await clickPlay(f).catch(() => [])).length;
     return n;
   };
   const clicked = await playAll();
-  const wait = opts.waitMs ?? (opts.longWait ? 45000 : null);
-  await sleep(wait ?? (clicked ? 12000 : 6000));
+  const wait = opts.waitMs ?? (opts.longWait ? LONG_WAIT_MS : null);
+  await sleep(wait ?? (clicked ? AFTER_CLICK_MS : 6000));
   if (opts.interact) await opts.interact(page);
   const el = await page.$('#f');
   const grab = async () => {

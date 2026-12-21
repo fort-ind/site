@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import {
   appendFileSync,
   existsSync,
@@ -10,7 +10,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
-import { createInterface, type Interface } from 'node:readline';
+import { stripVTControlCharacters } from 'node:util';
 import type { Category } from '../src/lib/categories.ts';
 import { KINDS, type Kind } from '../src/lib/game-schema.ts';
 import { NAV_CATEGORIES, inferCategory, type Guess } from './ingest/infer.ts';
@@ -40,8 +40,10 @@ import {
   loadSiteData,
   relPath,
   splitNames,
+  takenPaths,
   type SiteData,
 } from './ingest/site-data.ts';
+import { makeUi, type Choice, type Line, type Ui } from './ingest/ui.ts';
 
 const USAGE = `Add a game to the site.
 
@@ -114,6 +116,41 @@ type Item = { input: Input; overrides: Overrides; moveAfter: string[]; label: st
 type Failure = { label: string; error: string };
 type Picked = { items: Item[]; failed: Failure[]; full: boolean };
 
+class Undo {
+  build: ChildProcess | null = null;
+  private changes: Tx[] = [];
+  private finished = false;
+
+  constructor(ui: Ui) {
+    process.on('SIGINT', () => process.exit(130));
+    process.on('exit', (code) => {
+      if (this.finished) return;
+      if (code === 0) process.exitCode = 130;
+      if (this.build) killTree(this.build);
+      for (const tx of this.changes.reverse()) tx.revert();
+      ui.stopped('Stopped: nothing was added to the site.');
+    });
+  }
+
+  track(tx: Tx): Tx {
+    this.changes.push(tx);
+    return tx;
+  }
+
+  finish() {
+    this.finished = true;
+  }
+}
+
+function killTree(child: ChildProcess) {
+  if (!child.pid || child.exitCode !== null) return;
+  if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F']);
+  else
+    try {
+      process.kill(-child.pid);
+    } catch {}
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.bools.has('help')) {
@@ -122,35 +159,45 @@ async function main() {
   }
   const run = runOptions(args);
   const flags = flagOverrides(args);
-  const data = await loadSiteData();
-  const r2 = connectR2(data, run);
-
-  const prompter = new Prompter();
-  const picked = await pickItems(args.positional, flags, prompter, run);
-  if (!picked) {
-    prompter.close();
-    return;
+  const ui = makeUi(run.ci);
+  const undo = new Undo(ui);
+  try {
+    await addGames(args.positional, flags, run, ui, undo);
+    undo.finish();
+  } catch (e) {
+    ui.progress.end(undefined, false);
+    ui.say((e as Error).message, 'bad');
+    process.exitCode = 1;
+  } finally {
+    await closeBrowser().catch(() => {});
   }
-  for (const f of picked.failed) console.error(`${f.label}: ${f.error}`);
+}
 
-  const tx = new Tx();
-  const done = await addItems(picked, data, prompter, run, tx, r2);
-  prompter.close();
+async function addGames(positional: string[], flags: Overrides, run: Run, ui: Ui, undo: Undo) {
+  const [data] = await Promise.all([loadSiteData(), ui.open()]);
+  const r2 = connectR2(data, run, ui);
+  const picked = await pickItems(positional, flags, ui, run);
+  if (!picked) return;
+  for (const f of picked.failed) ui.say(`${f.label}: ${f.error}`, 'bad');
+
+  const tx = undo.track(new Tx());
+  const done = await addItems(picked, data, ui, run, tx, undo, r2);
   await closeBrowser();
 
-  const buildError = done.results.length && !run.dryRun && run.build ? validationBuild() : null;
+  const buildError = done.results.length && !run.dryRun && run.build ? await validationBuild(data, ui, undo) : null;
   if (buildError) {
     tx.revert();
-    console.error(`\nThe build failed :( so nothing was added (files were put back :p):\n${buildError}`);
+    ui.block('The build failed :( so nothing was added (files were put back :p)', buildError.split('\n'), 'bad');
   }
+  undo.finish();
   const added = buildError ? [] : done.results;
   if (added.length && !run.dryRun) moveToDone(done.toMove);
 
   const failed = [...picked.failed, ...done.failed];
   if (buildError) failed.push({ label: 'validation build', error: buildError });
   writeReports(added, failed, run.ci);
-  sayWhatsNext(added, run.dryRun);
   if (failed.length && !added.length) process.exitCode = 1;
+  await sayWhatsNext(added, run.dryRun, ui);
 }
 
 function parseArgs(argv: string[]): Args {
@@ -219,32 +266,31 @@ function flagOverrides(args: Args): Overrides {
   );
 }
 
-function connectR2(data: SiteData, run: Run): R2 | null {
+function connectR2(data: SiteData, run: Run, ui: Ui): R2 | null {
   const { env } = loadR2Env();
   const r2 = env && run.upload ? new R2(env) : null;
   if (run.prefix && !r2) throw new Error('--r2-prefix needs the R2 keys (and no --no-upload)');
   if (!r2 && !run.dryRun)
-    console.log(
+    ui.say(
       env
         ? 'Not uploading (--no-upload): games go to games-upload/.'
         : 'No R2 keys here, so games go to games-upload/ and are uploaded when the pull request is merged.',
     );
   if (env && env.bucket !== data.ownOrigin.bucket)
-    console.warn(
-      `warning: R2_BUCKET is "${env.bucket}" but workers/game-origin/games.json uses "${data.ownOrigin.bucket}"`,
-    );
+    ui.say(`R2_BUCKET is "${env.bucket}" but workers/game-origin/games.json uses "${data.ownOrigin.bucket}"`, 'warn');
   return r2;
 }
 
-async function pickItems(positional: string[], flags: Overrides, p: Prompter, run: Run): Promise<Picked | null> {
+async function pickItems(positional: string[], flags: Overrides, ui: Ui, run: Run): Promise<Picked | null> {
   if (positional.length) return { ...argItems(positional, flags), full: false };
   const inbox = inboxItems(flags);
   if (inbox.items.length || inbox.failed.length) return { ...inbox, full: false };
   if (!run.prompting) {
-    console.log(run.ci ? 'games-inbox/ is empty: nothing to do.' : USAGE);
+    ui.say(run.ci ? 'games-inbox/ is empty: nothing to do.' : USAGE);
     return null;
   }
-  const item = await askForItem(p, flags);
+  const item = await askForItem(ui, flags);
+  if (!item) await ui.close('No game picked, so nothing was added. bye!');
   return item ? { items: [item], failed: [], full: true } : null;
 }
 
@@ -307,20 +353,24 @@ function sidecar(file: string): Overrides {
   return validateOverrides(raw as Record<string, unknown>, label);
 }
 
-async function askForItem(p: Prompter, flags: Overrides): Promise<Item | null> {
-  for (;;) {
-    const answer = cleanPath(
-      await p.ask('Game .html file, folder, game .json or URL (drag the file here, or Enter to stop)'),
-    );
-    if (!answer) return null;
-    try {
-      const input = inputFrom(answer);
-      console.log(`  using ${input.type === 'url' ? input.url : input.path}`);
-      return { input, overrides: flags, moveAfter: [], label: answer };
-    } catch (e) {
-      console.log(`  ${(e as Error).message}. Try again.`);
-      if (p.ended) return null;
-    }
+async function askForItem(ui: Ui, flags: Overrides): Promise<Item | null> {
+  const answer = cleanPath(await ui.askForGame((a) => problemWith(() => inputFrom(cleanPath(a)))));
+  if (!answer) return null;
+  const input = inputFrom(answer);
+  return {
+    input,
+    overrides: flags,
+    moveAfter: [],
+    label: input.type === 'url' ? input.url : path.basename(input.path),
+  };
+}
+
+function problemWith(check: () => unknown): string | null {
+  try {
+    check();
+    return null;
+  } catch (e) {
+    return (e as Error).message;
   }
 }
 
@@ -333,16 +383,18 @@ function cleanPath(answer: string) {
   return process.platform === 'win32' ? p.replace(/^\/([a-zA-Z])\//, '$1:/') : p;
 }
 
-async function addItems(picked: Picked, data: SiteData, p: Prompter, run: Run, tx: Tx, r2: R2 | null) {
+async function addItems(picked: Picked, data: SiteData, ui: Ui, run: Run, tx: Tx, undo: Undo, r2: R2 | null) {
   const results: Result[] = [];
   const toMove: string[] = [];
   const failed: Failure[] = [];
-  for (const item of picked.items) {
-    const step = new Tx();
+  for (const [i, item] of picked.items.entries()) {
+    const step = undo.track(new Tx());
+    const number = picked.items.length > 1 ? `[${i + 1}/${picked.items.length}] ` : '';
     try {
+      ui.progress.step(`${number}Having a look at ${item.label}`);
       const draft = await analyze(item.input, item.overrides, data, { replace: run.replace });
-      if (run.prompting) applyAnswers(draft, data, await askUnsure(p, draft, data, item.label, picked.full));
-      console.log(`\nworking on ${item.label} …`);
+      ui.progress.end();
+      if (run.prompting) applyAnswers(draft, data, await askUnsure(ui, draft, data, picked.full));
       const res = await finish(draft, data, {
         tx: step,
         r2,
@@ -351,89 +403,164 @@ async function addItems(picked: Picked, data: SiteData, p: Prompter, run: Run, t
         ci: run.ci,
         shotsDir: path.join(WORK, 'shots'),
         today: new Date().toLocaleDateString('sv-SE'),
+        progress: ui.progress,
       });
+      ui.progress.end();
       tx.include(step);
       results.push(res);
       toMove.push(...item.moveAfter);
-      console.log(`\n${consoleReport(res, run.dryRun)}`);
+      showResult(ui, res, run.dryRun);
     } catch (e) {
+      ui.progress.end(undefined, false);
       step.revert();
       data = await loadSiteData();
       failed.push({ label: item.label, error: (e as Error).message });
-      console.error(`\n${item.label}: not added: ${(e as Error).message}`);
+      ui.say(`${item.label} was not added: ${(e as Error).message}`, 'bad');
     }
   }
   return { results, toMove, failed };
 }
 
-async function askUnsure(p: Prompter, d: Draft, data: SiteData, label: string, full: boolean): Promise<Overrides> {
+const KIND_HINTS: Record<Kind, string> = {
+  flash: 'Ruffle or a .swf',
+  emulated: 'a console or DOS game in an emulator',
+  port: 'a native game made to run in the browser',
+  unity: 'Unity WebGL',
+  html5: 'a normal browser game',
+  loader: 'a tiny page that downloads the real game',
+  unknown: 'no idea: only the generic clean-up',
+};
+
+function kindChoices(guess: Kind): Choice<Kind>[] {
+  return KINDS.map((k) => ({ value: k, hint: k === guess ? `${KIND_HINTS[k]}, my guess` : KIND_HINTS[k] }));
+}
+
+function categoryChoices(guess: Category): Choice<Category>[] {
+  return NAV_CATEGORIES.map((c) => ({ value: c, hint: c === guess ? 'my guess' : undefined }));
+}
+
+function popularChoices(data: SiteData, d: Draft): Choice<string>[] {
+  const ranked = new Map<number, string>();
+  for (const g of data.games)
+    if (g.data.popular !== undefined && g.file !== d.existing?.file && !ranked.has(g.data.popular))
+      ranked.set(g.data.popular, g.data.title);
+  const ranks = [...ranked.keys()].sort((a, b) => a - b);
+  const last = (ranks.at(-1) ?? 0) + 1;
+  return [
+    ...ranks.map((r) => ({ value: String(r), label: `#${r}, above ${ranked.get(r)}` })),
+    { value: String(last), label: `#${last}, at the end` },
+  ];
+}
+
+type Extra = 'aliases' | 'thumbnail' | 'featured' | 'popular';
+
+const EXTRAS: (Choice<Extra> & { value: Extra })[] = [
+  { value: 'aliases', label: 'Other names people might search for' },
+  { value: 'thumbnail', label: 'A thumbnail image' },
+  { value: 'featured', label: 'Feature it in the home page spotlight' },
+  { value: 'popular', label: 'Add it to "most popular"' },
+];
+
+async function askUnsure(ui: Ui, d: Draft, data: SiteData, full: boolean): Promise<Overrides> {
   const a: Overrides = {};
   const given = d.overrides;
-  console.log(`\n${label}`);
-  console.log(`  title:    ${d.title.value}  (${d.title.confidence === 'given' ? 'given' : `from ${d.title.from}`})`);
-  console.log(`  category: ${d.category.value}  (${d.category.confidence === 'given' ? 'given' : d.category.from})`);
-  console.log(`  slug:     ${d.slug}`);
-  if (d.embedType === 'hosted') console.log(`  type:     ${d.kind}${d.cl ? ` (${d.cl.variant})` : ''}`);
-  if (d.duplicates.length) console.log(`  woah there: this may already be on the site: ${d.duplicates.join('; ')}`);
+  ui.block("Here's what I found", foundLines(d));
+  if (d.duplicates.length) ui.say(`woah there: this may already be on the site: ${d.duplicates.join('; ')}`, 'warn');
 
   if (d.embedType === 'hosted' && !given.kind && (d.kind === 'unknown' || full)) {
-    if (d.kind === 'unknown')
-      console.log("  The game wasn't recognised. Pick what kind it is (unknown = generic clean-up only).");
-    const kind = await p.choose<Kind>('Game type?', [...KINDS], d.kind);
+    const question =
+      d.kind === 'unknown' ? "I don't recognise this game. What kind is it?" : 'What kind of game is it?';
+    const kind = await ui.choose(question, kindChoices(d.kind), d.kind);
     if (kind !== d.kind || d.kind === 'unknown') a.kind = kind;
   }
   if (!given.title && (full || d.title.confidence === 'low')) {
-    const title = await p.ask('Title', d.title.value);
+    const title = await ui.ask('Title', { fallback: d.title.value });
     if (title !== d.title.value || d.title.confidence === 'low') a.title = title;
   }
   if (!given.category && (full || d.category.confidence === 'low' || a.kind)) {
     const guess = a.kind ? inferCategory(a.kind, d.cl, d.html ?? '', d.src) : d.category;
-    a.category = await p.choose<Category>('Category?', NAV_CATEGORIES, guess.value);
+    a.category = await ui.choose('Which category?', categoryChoices(guess.value), guess.value);
   }
   if (!full) return a;
 
   if (!given.slug && !d.existing) {
-    a.slug = await p.askValid('Slug (part of the address; letters, digits and "-")', slugFor(d, data, a), (s) =>
-      slugProblem(data, s),
-    );
+    a.slug = await ui.ask('Slug (the end of its address, and it can NOT be changed later)', {
+      fallback: slugFor(d, data, a),
+      check: (s) => slugProblem(data, s),
+    });
   }
-  if (!given.aliases) {
-    const names = splitNames(await p.ask('Other names people might search for, separated by commas (optional)'));
+  const choices = EXTRAS.filter((e) => given[e.value] === undefined);
+  const extras = choices.length ? await ui.tick('Anything else? (all optional)', choices) : [];
+  if (extras.includes('aliases')) {
+    const names = splitNames(await ui.ask('Other names, separated by commas'));
     if (names.length) a.aliases = names;
   }
-  if (!given.thumbnail) {
-    const thumbnail = await p.askValid('Thumbnail image URL or file (optional, Enter to skip)', '', (value) =>
-      loadThumbnail(cleanPath(value), d.slug).then(
-        () => null,
-        (e: Error) => e.message,
-      ),
-    );
+  if (extras.includes('thumbnail')) {
+    const thumbnail = await ui.ask('Thumbnail image', {
+      example: 'a URL or a file, you can drag it here',
+      check: (value) =>
+        loadThumbnail(cleanPath(value), d.slug).then(
+          () => null,
+          (e: Error) => e.message,
+        ),
+    });
     if (thumbnail) a.thumbnail = cleanPath(thumbnail);
   }
-  if (given.featured === undefined && (await p.yesNo('Feature it in the home page spotlight?'))) {
+  if (extras.includes('featured')) {
     a.featured = true;
     if (!given.description) {
-      const description = await p.ask('Short description for the spotlight (optional)');
+      const description = await ui.ask('Short description for the spotlight', { example: 'optional' });
       if (description) a.description = description;
     }
   }
-  if (given.popular === undefined) {
-    const rank = await p.askValid('Add it to "most popular"? Type its rank (1 = top), or Enter to skip', '', (r) =>
-      /^[1-9]\d*$/.test(r) ? null : `"${r}" isn't a whole number from 1`,
-    );
-    if (rank) a.popular = Number(rank);
+  if (extras.includes('popular')) {
+    const spots = popularChoices(data, d);
+    a.popular = Number(await ui.choose('Where in "most popular"?', spots, spots.at(-1)!.value));
   }
   return a;
 }
 
-function validationBuild(): string | null {
-  console.log('\nrunning the validation build (pnpm build) this may take a bit …');
-  const r = spawnSync('pnpm build', { cwd: ROOT, shell: true, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  if (r.status === 0) {
-    console.log('build ok!');
+function foundLines(d: Draft): Line[] {
+  const lines: Line[] = [
+    ['title', `${d.title.value} (${d.title.confidence === 'given' ? 'given' : `from ${d.title.from}`})`],
+    ['category', `${d.category.value} (${d.category.confidence === 'given' ? 'given' : d.category.from})`],
+    ['slug', d.slug],
+  ];
+  if (d.embedType === 'hosted') lines.push(['type', `${d.kind}${d.cl ? ` (${d.cl.variant})` : ''}`]);
+  return lines;
+}
+
+async function validationBuild(data: SiteData, ui: Ui, undo: Undo): Promise<string | null> {
+  ui.progress.step('Building the whole site to make sure nothing broke');
+  const child = spawn('pnpm build', { cwd: ROOT, shell: true, detached: process.platform !== 'win32' });
+  undo.build = child;
+  let output = '';
+  let stage: 'start' | 'pages' | 'search' = 'start';
+  const read = (chunk: string) => {
+    output += stripVTControlCharacters(chunk);
+    const pages = output.match(/[├└]─ /g)?.length ?? 0;
+    if (stage === 'start' && pages) {
+      stage = 'pages';
+      ui.progress.step('Making every page', { total: takenPaths(data).size });
+    }
+    if (stage === 'pages') ui.progress.count(pages);
+    if (stage === 'pages' && /Running Pagefind/i.test(output)) {
+      stage = 'search';
+      ui.progress.step('Updating the search');
+    }
+  };
+  child.stdout.setEncoding('utf8').on('data', read);
+  child.stderr.setEncoding('utf8').on('data', read);
+  const status = await new Promise<number | null>((resolve, reject) => {
+    child.on('error', reject);
+    child.on('close', resolve);
+  });
+  undo.build = null;
+  if (status === 0) {
+    ui.progress.end();
     return null;
   }
-  const output = `${r.stdout ?? ''}\n${r.stderr ?? ''}`;
+  ui.progress.end(undefined, false);
   const errors = output
     .split('\n')
     .filter((l) => /error|invalid|fail|✘|expected/i.test(l))
@@ -456,9 +583,9 @@ function moveToDone(files: string[]) {
   }
 }
 
-type Line = [string, string];
-
 const rel = (file: string | null) => (file ? relPath(file) : '');
+
+type Detail = [name: string, value: string];
 
 function howSure(g: Guess<unknown>) {
   if (g.confidence === 'given') return `(set by ${g.from})`;
@@ -504,10 +631,10 @@ function uploadedSummary(uploaded: Uploaded[]): string {
   return `${sent} file(s) to R2${already ? ` (${already} shared mirror file(s) were already there${differNote})` : ''}`;
 }
 
-function hostedDetails(r: Result): Line[] {
+function hostedDetails(r: Result): Detail[] {
   const d = r.draft;
   const variant = d.cl && d.kindFrom === 'the classifier' ? ` (${d.cl.variant})` : '';
-  const lines: Line[] = [
+  const lines: Detail[] = [
     ['game type', `${d.kind}${variant}, from ${d.kindFrom}`],
     ['hosted at', `${r.hostedUrl} (${r.origin === 'own' ? 'its own origin' : 'the shared play origin'})`],
   ];
@@ -536,35 +663,30 @@ function hostedDetails(r: Result): Line[] {
   return lines;
 }
 
-function details(r: Result): Line[] {
+function details(r: Result): Detail[] {
   const d = r.draft;
   return [
     ['file', rel(r.file)],
     ['title', `${d.title.value} ${howSure(d.title)}`],
-    ...(d.extra.aliases ? [['aliases', d.extra.aliases.join(', ')] as Line] : []),
+    ...(d.extra.aliases ? [['aliases', d.extra.aliases.join(', ')] as Detail] : []),
     ['category', `${d.category.value} ${howSure(d.category)}`],
     ['slug', `${d.slug} (from ${d.slugFrom})`],
-    ...(d.embedType === 'hosted' ? hostedDetails(r) : [['embed', `${d.embedType} ${d.src}`] as Line]),
-    ...d.notes.map((n): Line => ['note', n]),
+    ...(d.embedType === 'hosted' ? hostedDetails(r) : [['embed', `${d.embedType} ${d.src}`] as Detail]),
+    ...d.notes.map((n): Detail => ['note', n]),
     ['render check', renderLine(r)],
   ];
 }
 
-function consoleReport(r: Result, dryRun: boolean): string {
+function showResult(ui: Ui, r: Result, dryRun: boolean) {
   const d = r.draft;
-  const head = `${dryRun ? 'Would add' : 'Added'} "${d.title.value}" → ${d.path}`;
-  const body = details(r).map(([k, v]) => `  ${(k + ':').padEnd(14)}${v}`);
-  const check = d.flags.length ? ['  please check:', ...d.flags.map((f) => `    - ${f.reason}`)] : [];
-  const json =
-    dryRun && r.game
-      ? [
-          '  game file would be:',
-          ...JSON.stringify(r.game, null, 2)
-            .split('\n')
-            .map((l) => `    ${l}`),
-        ]
-      : [];
-  return [head, ...body, ...check, ...json].join('\n');
+  ui.block(`${dryRun ? 'Would add' : 'Adding'} "${d.title.value}" → ${d.path}`, details(r), dryRun ? 'info' : 'good');
+  if (d.flags.length)
+    ui.block(
+      'Please check',
+      d.flags.map((f) => `- ${f.reason}`),
+      'warn',
+    );
+  if (dryRun && r.game) ui.block('The game file would be', JSON.stringify(r.game, null, 2).split('\n'));
 }
 
 function prTitle(results: Result[]): string {
@@ -631,135 +753,21 @@ function writeReports(added: Result[], failed: Failure[], ci: boolean) {
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, body);
 }
 
-function sayWhatsNext(added: Result[], dryRun: boolean) {
-  if (dryRun) {
-    console.log('\n(dry run: nothing was uploaded or written)');
-    return;
-  }
-  if (!added.length) return;
-  console.log(`\nDone: ${added.length} game(s) added. Check them with pnpm dev, then commit.`);
+async function sayWhatsNext(added: Result[], dryRun: boolean, ui: Ui) {
+  if (dryRun) return ui.close('Dry run: nothing was uploaded or written.');
+  if (!added.length) return ui.close('Nothing was added.');
+  const next = ['Check it with pnpm dev, then commit.'];
   if (added.some((r) => r.staged.length))
-    console.log('Commit games-upload/ too: it is uploaded to R2 when the pull request is merged into next.');
+    next.push('Commit games-upload/ too: it is uploaded to R2 when the pull request is merged into next.');
   if (added.some((r) => r.origin === 'own'))
-    console.log(
-      'A game got its own origin: run pnpm game-origin:deploy when you publish (for devs only if your just adding a game dw about this',
+    next.push(
+      'A game got its own origin: run pnpm game-origin:deploy when you publish (for devs only, if you are just adding a game dw about this)',
     );
+  ui.block("What's next", next);
+  await ui.close(`Done: ${added.length} ${added.length === 1 ? 'game' : 'games'} added!`, true);
 }
 
-class Prompter {
-  private rl: Interface | null = null;
-  private lines: string[] = [];
-  private waiting: ((line: string | null) => void) | null = null;
-  ended = false;
-
-  constructor(
-    private input: NodeJS.ReadableStream & { isTTY?: boolean } = process.stdin,
-    private output: NodeJS.WritableStream = process.stdout,
-  ) {}
-
-  async ask(question: string, fallback = ''): Promise<string> {
-    this.output.write('\n');
-    return this.read(question, fallback);
-  }
-
-  async askValid(
-    question: string,
-    fallback: string,
-    problemWith: (answer: string) => string | null | Promise<string | null>,
-  ): Promise<string> {
-    for (;;) {
-      const answer = await this.ask(question, fallback);
-      const problem = answer === fallback ? null : await problemWith(answer);
-      if (!problem) return answer;
-      this.output.write(`  ${problem}. Try again.\n`);
-    }
-  }
-
-  async choose<T extends string>(question: string, options: T[], fallback: T): Promise<T> {
-    this.output.write(`\n${question}\n`);
-    options.forEach((o, i) => this.output.write(`  ${i + 1}) ${o}${o === fallback ? '  (guess)' : ''}\n`));
-    for (;;) {
-      const a = await this.read('pick a number, or press Enter for the guess', String(options.indexOf(fallback) + 1));
-      const n = Number(a);
-      if (Number.isInteger(n) && n >= 1 && n <= options.length) return options[n - 1];
-      const byName = options.find((o) => o.toLowerCase() === a.toLowerCase());
-      if (byName) return byName;
-      if (this.ended) return fallback;
-      this.output.write(`  "${a}" isn't one of the choices\n`);
-    }
-  }
-
-  async yesNo(question: string, fallback = false): Promise<boolean> {
-    const a = await this.ask(`${question} (y/n)`, fallback ? 'y' : 'n');
-    return a.toLowerCase().startsWith('y');
-  }
-
-  close() {
-    this.rl?.close();
-  }
-
-  private async read(question: string, fallback: string): Promise<string> {
-    if (this.ended) return fallback;
-    const prompt = `${question}${fallback ? ` [${fallback}]` : ''}: `;
-    const line = this.input.isTTY ? await this.readTty(prompt) : await this.readPiped(prompt);
-    if (line === null) this.ended = true;
-    return line?.trim() || fallback;
-  }
-
-  private readTty(prompt: string): Promise<string | null> {
-    return new Promise((resolve) => {
-      const rl = createInterface({ input: this.input, output: this.output, terminal: true });
-      let answered = false;
-      rl.on('SIGINT', () => {
-        rl.close();
-        this.output.write('\n');
-        process.exit(130);
-      });
-      rl.on('close', () => {
-        if (answered) return;
-        answered = true;
-        this.output.write('\n');
-        resolve(null);
-      });
-      rl.question(prompt, (answer) => {
-        answered = true;
-        rl.close();
-        resolve(answer);
-      });
-    });
-  }
-
-  private async readPiped(prompt: string): Promise<string | null> {
-    this.listenToPipe();
-    this.output.write(prompt);
-    const line = this.lines.length
-      ? this.lines.shift()!
-      : this.ended
-        ? null
-        : await new Promise<string | null>((resolve) => (this.waiting = resolve));
-    this.output.write(`${line ?? ''}\n`);
-    return line;
-  }
-
-  private listenToPipe() {
-    if (this.rl) return;
-    this.rl = createInterface({ input: this.input, terminal: false });
-    this.rl.on('line', (line) => {
-      const waiting = this.waiting;
-      this.waiting = null;
-      if (waiting) waiting(line);
-      else this.lines.push(line);
-    });
-    this.rl.on('close', () => {
-      this.ended = true;
-      this.waiting?.(null);
-      this.waiting = null;
-    });
-  }
-}
-
-main().catch(async (e) => {
-  await closeBrowser().catch(() => {});
+main().catch((e) => {
   console.error(String(e?.message ?? e));
   process.exit(1);
 });

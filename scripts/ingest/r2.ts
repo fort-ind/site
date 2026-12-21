@@ -204,10 +204,11 @@ export async function uploadGame(
   files: Map<string, Buffer>,
   mirror: MirrorUpload,
   done: Uploaded[] = [],
+  onFile: (count: number) => void = () => {},
 ): Promise<Uploaded[]> {
-  for (const [rel, body] of files) done.push(await r2.put(`${prefix}${slug}/${rel}`, body));
+  for (const [rel, body] of files) onFile(done.push(await r2.put(`${prefix}${slug}/${rel}`, body)));
   for (const key of mirror.keys)
-    done.push(await putMirror(r2, `${prefix}${key}`, await mirrorBody(key, mirror.playUrl, mirror.extraPins)));
+    onFile(done.push(await putMirror(r2, `${prefix}${key}`, await mirrorBody(key, mirror.playUrl, mirror.extraPins))));
   const bad = done.find((u) => !u.verified);
   if (bad) throw new Error(`the uploaded copy of ${bad.key} doesn't match`);
   return done;
