@@ -9,13 +9,17 @@ import { rewriteMirrors } from '../normalize-games/transforms.ts';
 let browser: Promise<Browser> | null = null;
 
 function getBrowser() {
-  browser ??= chromium.launch({ headless: true, args: GPU_ARGS });
+  browser ??= chromium.launch({ headless: true, args: GPU_ARGS }).catch((e: Error) => {
+    if (!/Executable doesn't exist/.test(e.message)) throw e;
+    throw new Error('the render check needs its browser: run "pnpm exec playwright install chromium", then try again');
+  });
   return browser;
 }
 
 export async function closeBrowser() {
-  if (browser) await (await browser).close();
+  const open = await browser?.catch(() => null);
   browser = null;
+  await open?.close();
 }
 
 export type RenderOutcome = {

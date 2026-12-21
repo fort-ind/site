@@ -13,12 +13,15 @@ import path from 'node:path';
 import { createInterface, type Interface } from 'node:readline';
 import type { Category } from '../src/lib/categories.ts';
 import { KINDS, type Kind } from '../src/lib/game-schema.ts';
-import { NAV_CATEGORIES, type Guess } from './ingest/infer.ts';
+import { NAV_CATEGORIES, inferCategory, type Guess } from './ingest/infer.ts';
 import {
   analyze,
   applyAnswers,
   finish,
   inputFrom,
+  loadThumbnail,
+  slugFor,
+  slugProblem,
   validateOverrides,
   type Draft,
   type FixE,
@@ -258,17 +261,18 @@ function argItems(args: string[], flags: Overrides): Omit<Picked, 'full'> {
   return { items, failed };
 }
 
+const NOT_GAMES = /^(readme(\.md)?|thumbs\.db|desktop\.ini)$|\.(png|jpe?g|gif|webp|svg)$/i;
+
 function inboxItems(flags: Overrides): Omit<Picked, 'full'> {
   const items: Item[] = [];
   const failed: Failure[] = [];
   if (!existsSync(INBOX)) return { items, failed };
-  const entries = readdirSync(INBOX).filter((e) => e !== 'done' && !e.startsWith('.') && !/^readme(\.md)?$/i.test(e));
+  const entries = readdirSync(INBOX).filter((e) => e !== 'done' && !e.startsWith('.') && !NOT_GAMES.test(e));
   const withSidecar = new Set<string>();
   for (const e of entries) {
     const abs = path.join(INBOX, e);
-    const isDir = statSync(abs).isDirectory();
-    if (!isDir && !/\.html?$/i.test(e)) continue;
-    const base = isDir ? e : e.replace(/\.html?$/i, '');
+    if (/\.json$/i.test(e)) continue;
+    const base = statSync(abs).isDirectory() ? e : path.parse(e).name;
     withSidecar.add(base);
     const side = path.join(INBOX, `${base}.json`);
     const label = `games-inbox/${e}`;
@@ -334,12 +338,13 @@ async function addItems(picked: Picked, data: SiteData, p: Prompter, run: Run, t
   const toMove: string[] = [];
   const failed: Failure[] = [];
   for (const item of picked.items) {
+    const step = new Tx();
     try {
       const draft = await analyze(item.input, item.overrides, data, { replace: run.replace });
-      if (run.prompting) applyAnswers(draft, data, await askUnsure(p, draft, item.label, picked.full));
+      if (run.prompting) applyAnswers(draft, data, await askUnsure(p, draft, data, item.label, picked.full));
       console.log(`\nworking on ${item.label} …`);
       const res = await finish(draft, data, {
-        tx,
+        tx: step,
         r2,
         prefix: run.prefix,
         dryRun: run.dryRun,
@@ -347,10 +352,13 @@ async function addItems(picked: Picked, data: SiteData, p: Prompter, run: Run, t
         shotsDir: path.join(WORK, 'shots'),
         today: new Date().toLocaleDateString('sv-SE'),
       });
+      tx.include(step);
       results.push(res);
       toMove.push(...item.moveAfter);
       console.log(`\n${consoleReport(res, run.dryRun)}`);
     } catch (e) {
+      step.revert();
+      data = await loadSiteData();
       failed.push({ label: item.label, error: (e as Error).message });
       console.error(`\n${item.label}: not added: ${(e as Error).message}`);
     }
@@ -358,7 +366,7 @@ async function addItems(picked: Picked, data: SiteData, p: Prompter, run: Run, t
   return { results, toMove, failed };
 }
 
-async function askUnsure(p: Prompter, d: Draft, label: string, full: boolean): Promise<Overrides> {
+async function askUnsure(p: Prompter, d: Draft, data: SiteData, label: string, full: boolean): Promise<Overrides> {
   const a: Overrides = {};
   const given = d.overrides;
   console.log(`\n${label}`);
@@ -379,22 +387,28 @@ async function askUnsure(p: Prompter, d: Draft, label: string, full: boolean): P
     if (title !== d.title.value || d.title.confidence === 'low') a.title = title;
   }
   if (!given.category && (full || d.category.confidence === 'low' || a.kind)) {
-    const category = await p.choose<Category>('Category?', NAV_CATEGORIES, d.category.value);
-    if (category !== d.category.value || d.category.confidence === 'low') a.category = category;
+    const guess = a.kind ? inferCategory(a.kind, d.cl, d.html ?? '', d.src) : d.category;
+    a.category = await p.choose<Category>('Category?', NAV_CATEGORIES, guess.value);
   }
   if (!full) return a;
 
   if (!given.slug && !d.existing) {
-    const slug = await p.ask('Slug (part of the address; letters, digits and "-")', d.slug);
-    if (slug !== d.slug) a.slug = validateOverrides({ slug }, 'slug').slug;
+    a.slug = await p.askValid('Slug (part of the address; letters, digits and "-")', slugFor(d, data, a), (s) =>
+      slugProblem(data, s),
+    );
   }
   if (!given.aliases) {
     const names = splitNames(await p.ask('Other names people might search for, separated by commas (optional)'));
     if (names.length) a.aliases = names;
   }
   if (!given.thumbnail) {
-    const thumbnail = await p.ask('Thumbnail image URL or file (optional, Enter to skip)');
-    if (thumbnail) a.thumbnail = thumbnail;
+    const thumbnail = await p.askValid('Thumbnail image URL or file (optional, Enter to skip)', '', (value) =>
+      loadThumbnail(cleanPath(value), d.slug).then(
+        () => null,
+        (e: Error) => e.message,
+      ),
+    );
+    if (thumbnail) a.thumbnail = cleanPath(thumbnail);
   }
   if (given.featured === undefined && (await p.yesNo('Feature it in the home page spotlight?'))) {
     a.featured = true;
@@ -404,8 +418,10 @@ async function askUnsure(p: Prompter, d: Draft, label: string, full: boolean): P
     }
   }
   if (given.popular === undefined) {
-    const rank = await p.ask('Add it to "most popular"? Type its rank (1 = top), or Enter to skip');
-    if (rank) a.popular = validateOverrides({ popular: Number(rank) }, 'popular').popular;
+    const rank = await p.askValid('Add it to "most popular"? Type its rank (1 = top), or Enter to skip', '', (r) =>
+      /^[1-9]\d*$/.test(r) ? null : `"${r}" isn't a whole number from 1`,
+    );
+    if (rank) a.popular = Number(rank);
   }
   return a;
 }
@@ -644,6 +660,19 @@ class Prompter {
   async ask(question: string, fallback = ''): Promise<string> {
     this.output.write('\n');
     return this.read(question, fallback);
+  }
+
+  async askValid(
+    question: string,
+    fallback: string,
+    problemWith: (answer: string) => string | null | Promise<string | null>,
+  ): Promise<string> {
+    for (;;) {
+      const answer = await this.ask(question, fallback);
+      const problem = answer === fallback ? null : await problemWith(answer);
+      if (!problem) return answer;
+      this.output.write(`  ${problem}. Try again.\n`);
+    }
   }
 
   async choose<T extends string>(question: string, options: T[], fallback: T): Promise<T> {

@@ -144,6 +144,20 @@ Every line is its own line on the page.
 
 Forgot to close a tag or made a typo? The build will fail and tells you the line, 
 
+## Writing the news
+
+The "News" box on the home page is one small file: [`src/content/news.md`](src/content/news.md). Same deal as the change log, edit it on GitHub with the pencil or with `pnpm dev` open.
+
+```
+# happy december!
+cozy up! :) we added new games
+
+# say hello to fort.android
+it is <green>almost</green> here! see [whats new](/whatsnew)
+```
+
+A `#` line starts a new post and the top one shows first. Bold, links, colors and the rest work like in the table above (only `<new-games>` doesn't). To take a post down, delete it.
+
 ## GitHub drop-in
 
 This one is for people who can push to this repo or for users that dont feel like cloning :p

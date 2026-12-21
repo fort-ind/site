@@ -133,8 +133,10 @@ export async function getText(
   const bodyFile = path.join(dir, key + '.body');
   if (await exists(metaFile)) {
     const meta = JSON.parse(await readFile(metaFile, 'utf8'));
-    const text = (await exists(bodyFile)) ? await readFile(bodyFile, 'utf8') : null;
-    return { status: meta.status, text, error: meta.error, truncated: meta.truncated };
+    if (!meta.error) {
+      const text = (await exists(bodyFile)) ? await readFile(bodyFile, 'utf8') : null;
+      return { status: meta.status, text, truncated: meta.truncated };
+    }
   }
   return limiter.run(hostOf(url), async () => {
     await mkdir(dir, { recursive: true });

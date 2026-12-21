@@ -277,20 +277,7 @@
                       "html": "<h3 style=\"line-height: 1.2; text-align: center\">News</h3>"
                     },
                     {
-                      "type": "text",
-                      "html": "<h3 style=\"text-align: left\">happy december!</h3>"
-                    },
-                    {
-                      "type": "text",
-                      "html": "<p style=\"text-align: left\">cozy up! :) we added new games and a bunch of new stuff for you all to check out so grab some hot chocolate, and relax :D</p>"
-                    },
-                    {
-                      "type": "text",
-                      "html": "<h3 style=\"text-align: left\">say hello to fort.android</h3>"
-                    },
-                    {
-                      "type": "text",
-                      "html": "<p style=\"text-align: left\">fort.android is offically getting closer to release :D you can get beta bulids and we hope to have our first stable bulid in january&nbsp;</p>"
+                      "type": "news"
                     }
                   ]
                 }

@@ -1,0 +1,10 @@
+---
+import source from '../content/news.md?raw';
+import { parseNews } from '../lib/news';
+---
+
+{parseNews(source).map((html) => (
+  <div class="gs-block gs-text">
+    <div class="gs-textbox" set:html={html} />
+  </div>
+))}

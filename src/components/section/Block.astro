@@ -1,5 +1,6 @@
 ---
 import Embed from '../Embed.astro';
+import NewsList from '../NewsList.astro';
 import PopularList from '../PopularList.astro';
 import type { SectionBlock } from '../../lib/sections';
 
@@ -30,6 +31,8 @@ const linkAttrs = (external?: boolean) => (external ? { target: '_blank', rel: '
   </div>
 ) : block.type === 'popular' ? (
   <PopularList />
+) : block.type === 'news' ? (
+  <NewsList />
 ) : block.type === 'icons' ? (
   <div class="gs-block gs-icons">
     {block.items!.map((i) =>

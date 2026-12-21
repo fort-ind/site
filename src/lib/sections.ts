@@ -15,7 +15,7 @@ export interface IconItem {
   external?: boolean;
 }
 
-export const BLOCK_TYPES = ['text', 'collapsible', 'popular', 'icons', 'image', 'button', 'embed'] as const;
+export const BLOCK_TYPES = ['text', 'collapsible', 'popular', 'news', 'icons', 'image', 'button', 'embed'] as const;
 
 export const CHANGELOG_PARTS = ['version', 'latest', 'older'] as const;
 

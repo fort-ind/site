@@ -32,9 +32,18 @@ function similarity(a: string, b: string) {
   return Math.max(0, 1 - distance(x, y) / Math.max(x.length, y.length));
 }
 
-function prettyName(raw: string): string {
-  const base = decodeURIComponent(raw).split(/[?#]/)[0].split('/').filter(Boolean).pop()!.replace(FILE_EXT, '');
-  return base
+export function lastPart(url: string): string {
+  const last = url.split(/[?#]/)[0].split('/').filter(Boolean).pop() ?? url;
+  try {
+    return decodeURIComponent(last);
+  } catch {
+    return last;
+  }
+}
+
+function prettyName(name: string): string {
+  return name
+    .replace(FILE_EXT, '')
     .replace(/([a-z])([A-Z])/g, '$1 $2')
     .replace(/[-_.+]+/g, ' ')
     .replace(/\s+/g, ' ')
@@ -84,12 +93,12 @@ export function inferTitle(html: string, fileName: string | null, cl: Classifica
   if (ugsName) return { value: ugsName, confidence: 'medium', from: 'the game name in its config' };
   if (meta.h1 && meta.h1.length < 80) return { value: meta.h1, confidence: 'medium', from: 'the page heading' };
   const assets = assetNames(html);
-  if (assets.length) return { value: prettyName(assets[0].value), confidence: 'low', from: assets[0].from };
+  if (assets.length) return { value: prettyName(lastPart(assets[0].value)), confidence: 'low', from: assets[0].from };
   if (!fileName) return { value: 'Untitled game', confidence: 'low', from: 'nothing in the file' };
   const signals = [meta.title, meta.h1].filter((s): s is string => !!s);
   const base = fileBaseName(fileName, signals);
   return {
-    value: prettyName(base.name),
+    value: prettyName(base.name) || 'Untitled game',
     confidence: 'low',
     from: base.stripped ? 'the file name ("cl" prefix dropped)' : 'the file name',
   };
@@ -134,7 +143,7 @@ export function uniqueSlug(
 export function titleFromUrl(url: string): Guess<string> {
   const u = new URL(url);
   const segments = u.pathname.split('/').filter((s) => s && !/^index\.html?$/i.test(s));
-  return { value: prettyName(segments.pop() ?? u.hostname), confidence: 'low', from: 'the URL' };
+  return { value: prettyName(lastPart(segments.pop() ?? u.hostname)), confidence: 'low', from: 'the URL' };
 }
 
 const TEMPLATES = path.join(path.dirname(fileURLToPath(import.meta.url)), 'templates');

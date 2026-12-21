@@ -9,7 +9,7 @@ export const GAMES_DIR = path.join(ROOT, 'src', 'content', 'games');
 export const INBOX = path.join(ROOT, 'games-inbox');
 export const INBOX_DONE = path.join(INBOX, 'done');
 export const WORK = path.join(ROOT, '.ingest');
-export const GAMES_IMG_DIR = path.join(ROOT, 'public', 'img', 'games');
+export const PUBLIC_DIR = path.join(ROOT, 'public');
 const EMULATORS_DIR = path.join(ROOT, 'src', 'content', 'emulators');
 const DATA_DIR = path.join(ROOT, 'src', 'data');
 
@@ -125,6 +125,10 @@ export class Tx {
   remove(file: string) {
     this.remember(file);
     rmSync(file, { force: true });
+  }
+
+  include(step: Tx) {
+    for (const [file, content] of step.before) if (!this.before.has(file)) this.before.set(file, content);
   }
 
   revert() {

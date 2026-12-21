@@ -32,6 +32,7 @@ import {
   htmlWrapper,
   inferCategory,
   inferTitle,
+  lastPart,
   makeSlug,
   romWrapper,
   titleFromUrl,
@@ -42,13 +43,14 @@ import { SERVICE_WORKER, stageGame, uploadGame, type R2, type Uploaded } from '.
 import { checkUrl, renderHosted, type RenderOutcome } from './render.ts';
 import {
   GAMES_DIR,
-  GAMES_IMG_DIR,
+  PUBLIC_DIR,
   SLUG_RE,
   entrySlug,
   findGame,
   listFiles,
   relPath,
   takenNames,
+  takenPaths,
   takenSlugs,
   type GameFile,
   type SiteData,
@@ -198,6 +200,11 @@ function fieldProblem(rule: FieldRule, key: string, v: unknown): string | null {
         ? null
         : `"${key}" must be a list of text, like ["one", "two"]`;
   }
+}
+
+export function slugProblem(data: SiteData, slug: string): string | null {
+  if (!SLUG_RE.test(slug)) return '"slug" must be lowercase letters and digits';
+  return takenSlugs(data).has(slug) ? `the slug "${slug}" is already taken` : null;
 }
 
 export function inputFrom(arg: string): Input {
@@ -504,7 +511,7 @@ function findDuplicates(draft: Draft, data: SiteData, existing: GameFile | null,
     for (const [key, entry] of Object.entries(data.hosted.games)) {
       if (key === draft.slug || (existing && entry.path === existing.data.path)) continue;
       const same = entry.assets.filter((a) => assets.includes(a));
-      if (same.length) found.push(`${entry.path} loads the same game file (${fileOf(same[0])})`);
+      if (same.length) found.push(`${entry.path} loads the same game file (${lastPart(same[0])})`);
     }
   }
   for (const g of others)
@@ -515,15 +522,6 @@ function findDuplicates(draft: Draft, data: SiteData, existing: GameFile | null,
 
 function titleKey(title: string) {
   return normName(title.replace(/\b(the|game)\b/gi, ' ')) || normName(title);
-}
-
-function fileOf(url: string) {
-  const last = url.split(/[?#]/)[0].split('/').filter(Boolean).pop() ?? url;
-  try {
-    return decodeURIComponent(last);
-  } catch {
-    return last;
-  }
 }
 
 function guessFlags(draft: Draft): Flag[] {
@@ -540,6 +538,13 @@ function guessFlags(draft: Draft): Flag[] {
   if (draft.category.confidence === 'low')
     flags.push({ field: 'category', reason: `category is ${draft.category.from}` });
   return flags;
+}
+
+export function slugFor(draft: Draft, data: SiteData, answers: Overrides): string {
+  const fromTitle = draft.slugFrom.startsWith('the title') && !draft.existing;
+  if (!fromTitle || !(answers.title || answers.category)) return draft.slug;
+  const category = answers.category ?? draft.category.value;
+  return uniqueSlug(makeSlug(answers.title ?? draft.title.value), category, takenNames(data)).slug;
 }
 
 export function applyAnswers(draft: Draft, data: SiteData, answers: Overrides) {
@@ -560,11 +565,13 @@ export function applyAnswers(draft: Draft, data: SiteData, answers: Overrides) {
     unflag('category');
   }
   if (answers.slug) {
+    const problem = answers.slug === draft.slug ? null : slugProblem(data, answers.slug);
+    if (problem) throw new Error(problem);
     draft.slug = answers.slug;
     draft.slugFrom = 'you';
-  } else if ((answers.title || answers.category) && draft.slugFrom.startsWith('the title') && !draft.existing)
-    draft.slug = uniqueSlug(makeSlug(draft.title.value), draft.category.value, takenNames(data)).slug;
+  } else draft.slug = slugFor(draft, data, answers);
   if (!draft.pathFixed) draft.path = defaultGamePath(draft.category.value, draft.slug);
+  if (!draft.existing && takenPaths(data).has(draft.path)) throw new Error(`the page ${draft.path} already exists`);
   for (const k of ['aliases', 'thumbnail', 'description', 'featured', 'popular'] as const)
     if (answers[k] !== undefined) (draft.extra as Record<string, unknown>)[k] = answers[k];
 }
@@ -582,13 +589,16 @@ type HostedPlan = {
 
 export async function finish(draft: Draft, data: SiteData, o: FinishOptions): Promise<Result> {
   const res = emptyResult(draft);
+  const file = draft.existing?.file ?? path.join(GAMES_DIR, `${draft.slug}.json`);
+  if (!draft.existing && existsSync(file)) throw new Error(`${relPath(file)} already exists; pick another --slug`);
+  const thumbnail = draft.extra.thumbnail ? await loadThumbnail(draft.extra.thumbnail, draft.slug) : null;
+  if (thumbnail) draft.extra.thumbnail = thumbnail.url;
   const plan = draft.embedType === 'hosted' ? await prepareHosted(draft, data, o, res) : null;
   if (!plan) await checkLink(draft, res);
   const embed: GameData['embed'] = plan
     ? { type: 'hosted', src: plan.url }
     : { type: draft.embedType, src: draft.src!, ...(draft.height ? { height: draft.height } : {}) };
   const game = validGame(gameJson(draft, embed, o.today));
-  const file = draft.existing?.file ?? path.join(GAMES_DIR, `${draft.slug}.json`);
   res.game = game;
   res.file = file;
   if (o.dryRun) return res;
@@ -597,7 +607,7 @@ export async function finish(draft: Draft, data: SiteData, o: FinishOptions): Pr
     await uploadOrStage(draft, o, res, plan, data.site.playUrl);
     if (plan.own) claimOwnOrigin(draft, data, o, res, plan);
   }
-  if (draft.extra.thumbnail) game.thumbnail = await saveThumbnail(o.tx, draft.extra.thumbnail, draft.slug);
+  if (thumbnail?.body) o.tx.write(path.join(PUBLIC_DIR, thumbnail.url), thumbnail.body);
   if (draft.extra.popular) shiftPopular(o.tx, data, draft.extra.popular, file);
   o.tx.writeJson(file, game);
   if (plan) {
@@ -899,21 +909,20 @@ function moveToOwnOrigin(tx: Tx, data: SiteData, clash: Clash, newSlug: string):
 
 const IMAGE_TYPES = ['png', 'gif', 'webp', 'svg'];
 
-async function saveThumbnail(tx: Tx, value: string, slug: string): Promise<string> {
-  if (value.startsWith('/')) return value;
-  const save = (ext: string, body: Buffer) => {
-    tx.write(path.join(GAMES_IMG_DIR, `${slug}.${ext}`), body);
-    return `/img/games/${slug}.${ext}`;
-  };
+type Thumbnail = { url: string; body: Buffer | null };
+
+export async function loadThumbnail(value: string, slug: string): Promise<Thumbnail> {
+  if (value.startsWith('/') && existsSync(path.join(PUBLIC_DIR, value))) return { url: value, body: null };
+  const image = (ext: string, body: Buffer): Thumbnail => ({ url: `/img/games/${slug}.${ext}`, body });
   if (/^https?:\/\//i.test(value)) {
     const r = await fetch(value);
     if (!r.ok) throw new Error(`couldn't download the thumbnail aww  (HTTP ${r.status})`);
     const type = r.headers.get('content-type') ?? '';
-    return save(IMAGE_TYPES.find((t) => type.includes(t)) ?? 'jpg', Buffer.from(await r.arrayBuffer()));
+    return image(IMAGE_TYPES.find((t) => type.includes(t)) ?? 'jpg', Buffer.from(await r.arrayBuffer()));
   }
   const abs = path.resolve(value);
   if (!existsSync(abs)) throw new Error(`can't find the thumbnail "${value}"`);
-  return save(path.extname(abs).slice(1).toLowerCase() || 'png', readFileSync(abs));
+  return image(path.extname(abs).slice(1).toLowerCase() || 'png', readFileSync(abs));
 }
 
 function shiftPopular(tx: Tx, data: SiteData, rank: number, self: string) {
