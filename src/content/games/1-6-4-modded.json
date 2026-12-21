@@ -1,0 +1,12 @@
+{
+  "title": "eglercraft modpack 1.6.4 (test)",
+  "category": "minecraft",
+  "slug": "1-6-4-modded",
+  "path": "/games/minecraft/1-6-4-modded",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/1-6-4-modded/index.html"
+  },
+  "added": "2026-12-21",
+  "kind": "html5"
+}

@@ -18,6 +18,14 @@
         "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@8ff27932794ebda26d8dac69967a710122a4754e/007%20-%20nightfire%20(usa%2c%20europe)%20(en%2cfr%2cde).zip"
       ]
     },
+    "1-6-4-modded": {
+      "path": "/games/minecraft/1-6-4-modded",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [],
+      "assets": []
+    },
     "10-bullets": {
       "path": "/games/flash/10-bullets",
       "origin": "shared",
