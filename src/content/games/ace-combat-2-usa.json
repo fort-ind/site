@@ -1,0 +1,15 @@
+{
+  "title": "Ace Combat 2 (USA)",
+  "aliases": [
+    "combat 2"
+  ],
+  "category": "retro",
+  "slug": "ace-combat-2-usa",
+  "path": "/games/retroclassic-mostly-emulated/ace-combat-2-usa",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/ace-combat-2-usa/index.html"
+  },
+  "added": "2026-12-21",
+  "kind": "emulated"
+}
