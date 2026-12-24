@@ -1,0 +1,19 @@
+---
+import { latestRelease } from '../../lib/whatsnew';
+import Collapsible from './Collapsible.astro';
+import Text from './Text.astro';
+
+const { name, note } = await latestRelease();
+const title = `<h1 class="thin">Version ${name}</h1>`;
+---
+
+{note ? (
+  <Collapsible>
+    <Fragment slot="title" set:html={title} />
+    <Fragment set:html={note} />
+  </Collapsible>
+) : (
+  <Text>
+    <Fragment set:html={title} />
+  </Text>
+)}

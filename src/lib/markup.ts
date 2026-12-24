@@ -93,7 +93,7 @@ function openShort(tag: Tag, block: boolean): string {
   const { color, rest } = tagStyle(tag);
   if (!block) return `<span style="${[...(color ? [`color: ${color}`] : []), ...rest].join('; ')}">`;
   const vars = color ? ['title', 'heading', 'subheading', 'normal', 'small'].map((k) => `--sec-${k}: ${color}`) : [];
-  return `<div class="gs-text-part" style="${[...vars, ...rest].join('; ')}">`;
+  return `<div class="text-part" style="${[...vars, ...rest].join('; ')}">`;
 }
 
 function tagsIn(lines: Line[]): Tag[] {
@@ -177,9 +177,7 @@ function toMarkdown(text: string): string {
 
 export function toHtml(lines: Line[]): { html: string; newGames?: Tag } {
   const { text, newGames } = expandTags(lines);
-  const html = render(toMarkdown(text))
-    .replace(/<(\/?)i(?=[\s>])/g, '<$1em')
-    .replace(/<a href="(https?:\/\/[^"]*)">/g, '<a href="$1" target="_blank" rel="noopener">');
+  const html = render(toMarkdown(text)).replace(/<(\/?)i(?=[\s>])/g, '<$1em');
   return { html, newGames };
 }
 

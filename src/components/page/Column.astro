@@ -1,0 +1,25 @@
+---
+import Text from './Text.astro';
+
+interface Props {
+  width?: number;
+  stack?: boolean;
+  left?: boolean;
+}
+
+const { width = 12, stack = false, left } = Astro.props;
+const tablet = stack ? 6 : Math.min(width, 6);
+const phone = stack ? 4 : Math.min(width, 4);
+const content = (await Astro.slots.render('default')) ?? '';
+const hasBlocks = content.includes('class="block');
+---
+
+<div class="column" style={`--wide: ${width}; --tablet: ${tablet}; --phone: ${phone}`}>
+  {hasBlocks ? (
+    <Fragment set:html={content} />
+  ) : (
+    <Text left={left}>
+      <Fragment set:html={content} />
+    </Text>
+  )}
+</div>

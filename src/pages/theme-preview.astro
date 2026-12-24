@@ -1,8 +1,14 @@
 ---
-import ThemeHead from '../components/ThemeHead.astro';
+import ThemeHead from '../components/site/ThemeHead.astro';
 import ThemeDemo from '../components/preview/ThemeDemo.astro';
-import { activeThemeName, themeVars, themes } from '../lib/theme';
+import { activeThemeName, sectionVars, themeVars, themes, type Theme } from '../lib/theme';
 
+const allVars = (t: Theme): [string, string][] => [
+  ...themeVars(t),
+  ...Object.entries(sectionVars(t)).flatMap(([style, vars]) =>
+    vars.map(([k, v]): [string, string] => [`.${style} ${k}`, v]),
+  ),
+];
 const isColor = (v: string) => /^(#|rgba?\(|transparent$)/.test(v);
 ---
 
@@ -67,7 +73,7 @@ const isColor = (v: string) => /^(#|rgba?\(|transparent$)/.test(v);
           <details class="swatches">
             <summary>all tokens</summary>
             <ul>
-              {themeVars(t).map(([k, v]) => (
+              {allVars(t).map(([k, v]) => (
                 <li>
                   {isColor(v) && <span class="chip" style={`background:${v}`}></span>}
                   <code>{k}</code> <code>{v}</code>
@@ -164,7 +170,7 @@ const isColor = (v: string) => /^(#|rgba?\(|transparent$)/.test(v);
     min-height: var(--banner-height);
     padding: 8px;
     background: var(--banner-bg);
-    color: var(--banner-text);
+    color: var(--banner-color);
   }
   .banner-demo p {
     margin: 0;
@@ -173,16 +179,16 @@ const isColor = (v: string) => /^(#|rgba?\(|transparent$)/.test(v);
     display: inline-block;
     line-height: 34px;
     padding: 0 22px;
-    border: 1px solid var(--banner-btn-border);
-    border-radius: var(--btn-radius);
-    background: var(--banner-btn-bg);
-    color: var(--banner-btn-text);
+    border: 1px solid var(--banner-button-border);
+    border-radius: var(--button-radius);
+    background: var(--banner-button-bg);
+    color: var(--banner-button-color);
     text-decoration: none;
   }
   .footer {
     padding: 24px;
-    background: var(--footer-bg);
-    color: var(--s1-normal);
+    background: var(--footer-band);
+    color: var(--sec-normal);
     text-align: center;
   }
   .swatches {

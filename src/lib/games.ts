@@ -3,18 +3,17 @@ import { defaultGamePath } from './categories';
 
 export type GameEntry = CollectionEntry<'games'>;
 export type EmulatorEntry = CollectionEntry<'emulators'>;
-export type Spotlight = { title: string; path: string; thumbnail?: string; description?: string };
 
-export function gameSlug(g: GameEntry | EmulatorEntry): string {
-  return g.data.slug ?? g.id;
+export function gameSlug(entry: GameEntry | EmulatorEntry): string {
+  return entry.data.slug ?? entry.id;
 }
 
 export function gamePath(g: GameEntry): string {
   return g.data.path ?? defaultGamePath(g.data.category, gameSlug(g));
 }
 
-export function emulatorPath(e: EmulatorEntry): string {
-  return e.data.path ?? `/emulators/${gameSlug(e)}`;
+export function entryPath(entry: GameEntry | EmulatorEntry): string {
+  return entry.collection === 'games' ? gamePath(entry) : (entry.data.path ?? `/emulators/${gameSlug(entry)}`);
 }
 
 const escapeHtml = (s: string) =>
@@ -35,25 +34,12 @@ export async function newGames(since = '', until?: string): Promise<string> {
   return games.map((g) => `<p>added <a href="${gamePath(g)}">${escapeHtml(g.data.title)}</a></p>`).join('');
 }
 
-export async function spotlightGame(): Promise<Spotlight | null> {
-  const [g] = await listedGames((g) => !!g.data.featured);
-  if (!g) return null;
-  return { title: g.data.title, path: gamePath(g), thumbnail: g.data.thumbnail, description: g.data.description };
+export async function popularGames(): Promise<GameEntry[]> {
+  const games = await listedGames((g) => g.data.popular !== undefined);
+  return games.sort((a, b) => a.data.popular! - b.data.popular! || a.data.title.localeCompare(b.data.title));
 }
 
-export function spotlightBlocks(game: Spotlight) {
-  return [
-    {
-      type: 'text' as const,
-      html: `<h1 style="text-align: left"><a href="${game.path}" style="font-weight: 300">${escapeHtml(game.title)}</a></h1>`,
-    },
-    ...(game.description
-      ? [
-          {
-            type: 'text' as const,
-            html: `<p style="text-align: left"><span style="font-weight: 300">${escapeHtml(game.description)}</span></p>`,
-          },
-        ]
-      : []),
-  ];
+export async function featuredGame(): Promise<GameEntry | undefined> {
+  const [newest] = await listedGames((g) => !!g.data.featured);
+  return newest;
 }

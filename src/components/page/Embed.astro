@@ -1,0 +1,43 @@
+---
+import type { EmbedType } from '../../lib/game-schema';
+
+interface Props {
+  src: string;
+  title: string;
+  type?: EmbedType;
+  height?: `${number}%`;
+}
+
+const { src, title, type = 'iframe', height } = Astro.props;
+const sizeClass = height ? 'block embed' : 'embed embed-fill';
+const style = height && `--embed-ratio: 100 / ${parseFloat(height)}`;
+---
+
+{type === 'link' ? (
+  <div class={`${sizeClass} embed-link style-1`} style={style}>
+    <a class="button" href={src} target="_blank" rel="noopener">
+      <span class="btn-label">{title}</span>
+      <i aria-hidden="true">open_in_new</i>
+    </a>
+  </div>
+) : type === 'swf' ? (
+  <>
+    <div class={`${sizeClass} embed-swf`} style={style} data-swf={src} role="region" aria-label={title}></div>
+    <script is:inline>
+      window.RufflePlayer = window.RufflePlayer || {};
+      window.RufflePlayer.config = { publicPath: '/ruffle/', polyfills: false };
+    </script>
+    <script is:inline src="/ruffle/ruffle.js"></script>
+    <script is:inline>
+      for (const host of document.querySelectorAll('[data-swf]')) {
+        const player = window.RufflePlayer.newest().createPlayer();
+        host.append(player);
+        player.ruffle().load(host.dataset.swf);
+      }
+    </script>
+  </>
+) : (
+  <div class={sizeClass} style={style}>
+    <iframe src={src} title={title} allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+  </div>
+)}

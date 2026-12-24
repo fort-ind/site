@@ -64,6 +64,7 @@ export const emulatorSchema = z.strictObject({
   style: style.optional(),
 });
 
+export type EmbedData = z.infer<typeof embedSchema>;
 export type GameData = z.infer<typeof gameSchema>;
 export type EmbedType = (typeof EMBED_TYPES)[number];
 export type Kind = (typeof KINDS)[number];

@@ -905,7 +905,7 @@ function moveToOwnOrigin(tx: Tx, data: SiteData, clash: Clash, newSlug: string):
   const sameGame = (e: { id: string; data: { slug?: string; path?: string } }) =>
     entrySlug(e) === slug && e.data.path === clash.path;
   const target = data.games.find(sameGame) ?? data.emulators.find(sameGame);
-  if (!target) return { ...move, problem: 'it is embedded in a page (pages.json), so it has to be moved by hand :(' };
+  if (!target) return { ...move, problem: 'it is embedded in a page (src/pages), so it has to be moved by hand :(' };
   const src = ownOriginUrl(data.site.playUrl, slug);
   const json = JSON.parse(readFileSync(target.file, 'utf8'));
   json.embed.src = src;

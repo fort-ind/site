@@ -1,0 +1,51 @@
+---
+import { Button, Page, Section, Text } from '@components';
+---
+
+<Page title="Terms Of Service" hidden>
+  <Section style={3}>
+    <h2>Fort.ind’s Code of Conduct + How your data is handled.</h2>
+  </Section>
+  <Section>
+    <Text left>
+      <div class="terms">
+        <p>Fort.ind is an open-source website that's free for everyone to use, so let's get started. fort.ind requires users to be at least 14 years old to access fort.ind online experiences, social features, or fort.server. You'll also need to use common sense. Since fort.ind is powered by Google Sites, as a visitor, you should be aware of this. By using the site, you're agreeing to <a href="https://policies.google.com/terms?hl=en-US">Google's Terms of Service and Privacy Policy.</a></p>
+        <h2>Fort.server rules and how we monitor what's on it</h2>
+        <p>Fort.server is a shared Linux VM where people can interact and have fun together, but that means there are rules. Users are <b style="color: #ffffff">forbidden</b> from viewing sexual content (CSAM, porn, gore, etc.). You <b>can't</b> use fort.server to dox users or harass members of fort. You also can't tamper with or delete system files, and you must be respectful of other members' actions. Admins and mods monitor the server 24/7 to ensure users follow the rules and aren't disruptive to others.</p>
+        <h2>Chatrooms, Fort.ind Forums and the Discord Server rules</h2>
+        <p>In the chatrooms, forums, and our Discord server, you must follow the posted rules. Additionally, you must not spam chats or replies in forum posts or in the Discord content that is sexual in nature, which is FORBIDDEN and will not be tolerated. Keeping these spaces safe for everyone helps us maintain a strong community. Please don't advertise in chats without permission from admins.</p>
+        <br />
+        <h2>Fort Services</h2>
+        <p>Fort.ind provides a range of services, including access to AI-powered features. By agreeing to these terms, you also consent to use other Fort services, such as Fort.Paint, Fort.Shop, and Fort.Social. Your Fort account is subject to the Microsoft Services Agreement.</p>
+        <br />
+        <h2>How we handle your data + Analytics</h2>
+        <p>Fort.ind will never collect your personal information without your explicit consent. We'll only be able to collect it if you provide it. We follow Google's privacy policy, which means we won't collect personal or device info by default. If we do collect data, it will be for Cloudflare/View Count and won't be linked to you. We won't read your private messages on forums/posts on social or use your data for advertising, since Fort is an ad-free platform and open-source on GitHub.</p>
+        <br />
+      </div>
+      <h2>Your data with fort.social</h2>
+      <p>fort.social does not collect user data at all. fort.social is powered by Misskey, which is an open source fediverse platform, to comply with regulations fort.social allows you to download your data and delete your account at any given time. Your email is also private, and fort.social is protected by Cloudflare's Turnstile CAPTCHA system.</p>
+    </Text>
+    <Button link="/homemenu">I Agree</Button>
+  </Section>
+</Page>
+
+<style is:global>
+  .terms {
+    --sec-normal: #d0c6ea;
+    --sec-link: #ffffff;
+  }
+
+  .section .terms :is(h2, p) {
+    margin: 0;
+    line-height: 1.656;
+  }
+
+  .section .terms h2,
+  .section .terms p:first-child {
+    margin: 20pt 0 6pt;
+  }
+
+  .section .terms br + h2 {
+    margin: 0;
+  }
+</style>

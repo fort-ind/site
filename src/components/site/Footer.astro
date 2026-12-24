@@ -1,0 +1,60 @@
+---
+import site from '../../data/site.json';
+import Button from '../page/Button.astro';
+import Column from '../page/Column.astro';
+import Picture from '../page/Picture.astro';
+import Section from '../page/Section.astro';
+import Text from '../page/Text.astro';
+---
+
+<footer class="site-footer">
+  <Section>
+    <Text>
+      <p>Version {site.version}</p>
+      <p>Fort.ind - The Open Source Game Archive!</p>
+    </Text>
+    <Text>
+      <small>
+        Note: We don't own the games provided here; the games <b>belong to their developers, and</b> our role is just
+        archiving them for people to enjoy
+      </small>
+    </Text>
+  </Section>
+  <Section>
+    <Column width={2}>
+      <Button link="/whatsnew" plain>
+        whats new?
+      </Button>
+    </Column>
+    <Column width={2}>
+      <Button link="/extras/terms-of-service" plain fit>
+        terms of service
+      </Button>
+    </Column>
+    <Column width={3}>
+      <Button link="https://app.youform.com/forms/xm2h9qdw" plain fit>
+        feedback &amp; reports
+      </Button>
+    </Column>
+    <Column width={2}>
+      <Button link="/owners" plain>
+        the devs
+      </Button>
+    </Column>
+    <Column width={3}>
+      <Button link="https://github.com/fort-ind/uwp/releases/latest" plain fit>
+        download desktop :)
+      </Button>
+    </Column>
+  </Section>
+  <Section>
+    <Column width={1}>
+      <Picture src="/img/6232873510c8.png" />
+    </Column>
+    <Column width={3} stack>
+      <small>
+        <b style="font-size: 11pt">Made with love by the fort.ind team. since 2019 🏳️‍🌈💜</b>
+      </small>
+    </Column>
+  </Section>
+</footer>

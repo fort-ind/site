@@ -1,0 +1,19 @@
+---
+interface Props {
+  src: string;
+  alt?: string;
+  link?: string;
+}
+
+const { src, alt = '', link } = Astro.props;
+---
+
+<div class="block picture">
+  {link ? (
+    <a href={link} tabindex={alt ? undefined : -1} aria-hidden={alt ? undefined : 'true'}>
+      <img src={src} alt={alt} loading="lazy" />
+    </a>
+  ) : (
+    <img src={src} alt={alt} loading="lazy" />
+  )}
+</div>

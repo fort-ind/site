@@ -158,6 +158,70 @@ it is <green>almost</green> here! see [whats new](/whatsnew)
 
 A `#` line starts a new post and the top one shows first. Bold, links, colors and the rest work like in the table above (only `<new-games>` doesn't). To take a post down, delete it.
 
+## Editing pages
+
+Every page is one file in [`src/pages/`](src/pages/), named like its address: `/help` is `help.astro` and `/apps/apps` is `apps/apps.astro`. It's just HTML with a few extra tags. Run `pnpm dev` and watch it change when you save :)
+
+```
+---
+import { Button, Column, Header, Page, Picture, Section } from '@components';
+---
+
+<Page title="my page">
+  <Header image="/img/stars.jpg">
+    <h1>hello!</h1>
+  </Header>
+  <Section style={2}>
+    <Column width={4}>
+      <Picture src="/img/frog.png" />
+    </Column>
+    <Column width={8} left>
+      <h2>this is a frog</h2>
+      <p>he is <b>very</b> cool. <a href="/help">read more</a></p>
+    </Column>
+  </Section>
+  <Section>
+    <Button link="/whatsnew">whats new?</Button>
+  </Section>
+</Page>
+```
+
+Pictures go in `public/img/`. Only import the tags you use (the line at the top).
+
+| Tag | What it does |
+|---|---|
+| `<Page title="…">` | the whole page. `hidden` keeps it out of search, `footer={false}` removes the footer |
+| `<Header image="…">` | the big picture at the top. `tall` makes it taller, `darken={0.4}` darkens the picture |
+| `<Section>` | one band of the page. `style={1}`, `{2}` or `{3}` picks its colors from the theme, `image="…"` puts a picture behind it |
+| `<Column width={6}>` | puts things side by side. The widths in a section add up to 12, and phones stack them for you |
+| `<Text>` | a piece of text. You only need it when a column has text *and* something else, like a picture |
+| `<Picture src="…">` | a picture. `link="…"` makes it clickable. If there's no text link next to it, add `alt="…"` to say where it goes |
+| `<Button link="…">` | a button. `outlined` and `plain` change how it looks |
+| `<Collapsible>` | text that folds out. Put `<h3 slot="title">…</h3>` inside for the part you click |
+| `<Embed src="…" title="…" height="50%">` | another site inside the page. The height is compared to the width |
+| `<EmbedPage title="…" src="…" />` | a page that is only an embed, use it instead of `<Page>` |
+| `<Divider />` | a line between sections |
+
+Text is centered, add `left` to a `Header`, `Section`, `Column` or `Text` to move it to the left. Links to other sites open in a new tab by themselves.
+
+- **New page:** make the file, then add it to the menu in [`src/data/nav.json`](src/data/nav.json).
+- **Moved or removed a page?** add the old address and the new one to [`src/data/redirects.json`](src/data/redirects.json) so old bookmarks keep working.
+- **The footer** is [`src/components/site/Footer.astro`](src/components/site/Footer.astro).
+
+### The games on the home page
+
+They're all in [`src/data/home-games.json`](src/data/home-games.json), one line per game and one block per row:
+
+```json
+{ "title": "Bubbles", "image": "/img/2450c595d73b.png", "link": "https://blowbubbles.world/" }
+```
+
+- `"text"` is the line under the title, `"note"` the line above it
+- the picture and the title both go to `"link"`
+- `"size": "big"` on a row gives it bigger titles, `"heading"` puts a line of text above it
+
+Made a typo? The build stops and tells you what's wrong :p
+
 ## GitHub drop-in
 
 This one is for people who can push to this repo or for users that dont feel like cloning :p

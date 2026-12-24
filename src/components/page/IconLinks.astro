@@ -1,0 +1,15 @@
+---
+interface Props {
+  icons: { image: string; alt: string; link: string }[];
+}
+
+const { icons } = Astro.props;
+---
+
+<div class="block icon-links">
+  {icons.map(({ image, alt, link }) => (
+    <a class="icon-link" href={link}>
+      <img src={image} alt={alt} />
+    </a>
+  ))}
+</div>

@@ -13,3 +13,7 @@ games-upload
 *.jsonc
 pnpm-lock.yaml
 scripts/normalize-games/stubs
+src/pages/*
+!src/pages/theme-preview.astro
+!src/pages/theme-preview
+!src/pages/[[]...path].astro

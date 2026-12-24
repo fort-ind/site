@@ -1,0 +1,19 @@
+---
+import { Button, Divider, Header, LatestRelease, LatestVersion, OlderReleases, Page, Section } from '@components';
+---
+
+<Page title="whats new?">
+  <Header id="whatsnew-header">
+    <LatestVersion />
+  </Header>
+  <Section width={6}>
+    <Button link="https://app.youform.com/forms/xm2h9qdw">got any ideas?</Button>
+  </Section>
+  <Divider />
+  <LatestRelease />
+  <Divider />
+  <Section>
+    <p>✦ old releases ✦</p>
+  </Section>
+  <OlderReleases />
+</Page>

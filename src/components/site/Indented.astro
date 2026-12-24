@@ -1,0 +1,11 @@
+---
+import { indentHtml } from '../../lib/html';
+
+interface Props {
+  depth: number;
+}
+
+const content = (await Astro.slots.render('default')) ?? '';
+---
+
+<Fragment set:html={indentHtml(content, Astro.props.depth)} />

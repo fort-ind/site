@@ -1,0 +1,35 @@
+---
+import Column from './Column.astro';
+import { openOutside } from '../../lib/html';
+
+interface Props {
+  style?: 1 | 2 | 3 | 'image';
+  image?: string;
+  darken?: number;
+  width?: number;
+  left?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const { image, style = image ? 'image' : 1, darken, width, left, id, class: extraClass } = Astro.props;
+const content = openOutside((await Astro.slots.render('default')) ?? '');
+const hasColumns = content.includes('class="column"');
+const vars = [image && `--section-image: url('${image}')`, darken !== undefined && `--darken: ${darken}`];
+---
+
+<section
+  id={id}
+  class:list={['section', `style-${style}`, extraClass]}
+  style={vars.filter(Boolean).join('; ') || undefined}
+>
+  <div class="section-content">
+    {hasColumns ? (
+      <Fragment set:html={content} />
+    ) : (
+      <Column width={width} left={left}>
+        <Fragment set:html={content} />
+      </Column>
+    )}
+  </div>
+</section>

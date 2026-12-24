@@ -1,0 +1,24 @@
+---
+import { homeRows, type HomePart } from '../../lib/tiles';
+import Divider from './Divider.astro';
+import Section from './Section.astro';
+import TileRow from './TileRow.astro';
+
+interface Props {
+  part: HomePart;
+}
+
+const rows = homeRows(Astro.props.part);
+---
+
+{rows.map(({ heading, size, divider = true, games }, i) => (
+  <>
+    {heading && (
+      <Section>
+        <p>{heading}</p>
+      </Section>
+    )}
+    <TileRow tiles={games} size={size} linkPictures />
+    {divider && i < rows.length - 1 && <Divider />}
+  </>
+))}
