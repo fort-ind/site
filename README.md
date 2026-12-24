@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> this branch (main) is no longer being used for main dev work or adding new stuff; all work from now on should take place in the `next` branch.
+
+
 <div align="center">
 
 # Fort.ind
