@@ -196,7 +196,7 @@ importers:
         version: 7.5.3(@types/node@26.6.12)(aws4fetch@1.0.20)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1)
       beercss:
         specifier: ^5.0.3
-        version: 5.0.3
+        version: 5.0.4
       pagefind:
         specifier: ^1.6.0
         version: 1.6.0
@@ -1860,8 +1860,8 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  beercss@5.0.3:
-    resolution: {integrity: sha512-d451Q/em0v+QJdymVPs9RP7tKwJbZiyv8TfvSeNT4ikbz65DJZu/rCwQllA5BHdQyn3g0yMW+QPQSQa2JYAz2A==}
+  beercss@5.0.4:
+    resolution: {integrity: sha512-Fjh+l4f3HlqukGlE4WmEHQRcsDjLE9G/uhWobwxXm/8J/mTOT9N1SiYXgnmZDErMniiqhtxA3qP5ob5zEI1zjg==}
 
   boolbase@1.0.0:
     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
@@ -4633,7 +4633,7 @@ snapshots:
 
   baseline-browser-mapping@2.11.46: {}
 
-  beercss@5.0.3:
+  beercss@5.0.4:
     dependencies:
       material-dynamic-colors: 1.2.0
 
