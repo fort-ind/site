@@ -32,6 +32,12 @@ added 12 Mini Battles
 added 10 Bullets
 added Binding of Isaac Wrath of The Lamb
 
+## Fixed
+fixed fort.social getting stuck on a login loop
+fixed fort.desktop crashing during a bio update
+improve JSON handling in the html runner
+setup dependeincy injection for fort.ind on the web
+
 # 2026.9/.11
 
 ### New games added!
