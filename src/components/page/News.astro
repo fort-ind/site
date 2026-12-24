@@ -1,0 +1,11 @@
+---
+import source from '../../content/news.md?raw';
+import { parseNews } from '../../lib/news';
+import Text from './Text.astro';
+---
+
+{parseNews(source).map((html) => (
+  <Text left>
+    <Fragment set:html={html} />
+  </Text>
+))}

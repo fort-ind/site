@@ -1,0 +1,156 @@
+---
+import { Button, Column, Divider, Embed, Header, HomeGames, IconLinks, News, Page, Picture, PopularGames, Section, Spotlight, Text } from '@components';
+---
+
+<Page {...Astro.props}>
+  <Header id="home-header">
+    <Column width={3}>
+      <Text>
+        <h3>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;most popular 🌟</h3>
+      </Text>
+      <PopularGames />
+    </Column>
+    <Column width={6}>
+      <Text>
+        <h2>Welcome Back! :)</h2>
+      </Text>
+      <Embed src="https://play.fort1nd.com/pages/homemenu-0/index.html" title="Custom embed" height="33.65%" />
+      <Embed src="https://play.fort1nd.com/pages/homemenu-1/index.html" title="Custom embed" height="17.28%" />
+      <Embed src="https://play.fort1nd.com/pages/homemenu-2/index.html" title="Custom embed" height="10.71%" />
+    </Column>
+    <Column width={3}>
+      <Text>
+        <h3 style="line-height: 1.2">News</h3>
+      </Text>
+      <News />
+    </Column>
+  </Header>
+  <Section style={3} width={8}>
+    <Text>
+      <p>Welcome to fort.ind! - We are a library of fun games (no ads!) and an incredible community!</p>
+    </Text>
+    <IconLinks
+      icons={[
+        { image: '/img/c6f13628842e.png', alt: 'rynis own page', link: 'https://social.fort1nd.com' },
+        { image: '/img/a82a7864f4cf.png', alt: 'twitter icon', link: 'https://twitter.com/rynizx' },
+        { image: '/img/115b94740208.png', alt: 'Link', link: 'https://ko-fi.com/ranvir' },
+        { image: '/img/7b0c19ebf503.png', alt: 'Link', link: 'https://buymeacoffee.com/ryni' },
+        { image: '/img/4f74ca071209.png', alt: 'GitHub', link: 'https://github.com/fort-ind' },
+      ]}
+    />
+  </Section>
+  <Section style={2}>
+    <Column width={2}>
+      <Button link="https://git.thesillysociety.net/">our git server</Button>
+    </Column>
+    <Column width={2}>
+      <Button link="https://files.fort1nd.com/">downloads</Button>
+    </Column>
+    <Column width={2}>
+      <Button link="https://app.youform.com/forms/xm2h9qdw">Ideas?</Button>
+    </Column>
+    <Column width={2}>
+      <Button link="https://buymeacoffee.com/ryni">Donate :)</Button>
+    </Column>
+    <Column width={2}>
+      <Button link="/selenagomezmybeloved">thing</Button>
+    </Column>
+    <Column width={2}>
+      <Button link="/whatsnew">What's new</Button>
+    </Column>
+  </Section>
+  <Section>
+    <p>Featured :D</p>
+  </Section>
+  <Spotlight image="/img/83ada8ce8882.png">
+    <Text left>
+      <h1 class="thin"><a href="https://lokistriker.itch.io/frog">froglegs!</a></h1>
+    </Text>
+    <Text left class="thin">
+      <p>Froglegs is a small platformer inspired by games like "Jump King" and "Getting Over It here are some reasons why we love it (possibly based)</p>
+      <ul style="list-style-type: square; margin-left: 15pt">
+        <li>its a pico-8 game</li>
+        <li>pixel like desgin</li>
+        <li>frog :3</li>
+      </ul>
+    </Text>
+    <Button link="https://forms.gle/CrGhV3uYsnueaaZz8" slot="button">Submit any game to be featured!</Button>
+  </Spotlight>
+  <Section>
+    <p>All Games</p>
+  </Section>
+  <HomeGames part="part1" />
+  <Divider />
+  <Section>
+    <Column width={2}>
+      <Picture src="/img/587eafbf3a6b.png" link="https://www.airtightinteractive.com/demos/ribbons/" />
+    </Column>
+    <Column width={3}>
+      <Text>
+        <h3><a href="https://www.airtightinteractive.com/demos/ribbons/">Ribbons</a></h3>
+      </Text>
+      <Text left>
+        <p>A relaxing dreamy game.</p>
+      </Text>
+    </Column>
+    <Column width={2}>
+      <Picture src="/img/a4ea5be30b97.png" link="http://xviniette.github.io" />
+    </Column>
+    <Column width={3}>
+      <Text>
+        <h3><a href="http://xviniette.github.io">Flappy Bird</a></h3>
+      </Text>
+      <Text>
+        <p>&nbsp;&nbsp;Flappy bird but it's played by an AI</p>
+      </Text>
+    </Column>
+  </Section>
+  <Divider />
+  <HomeGames part="part2" />
+  <Divider />
+  <Section>
+    <Column width={5}>
+      <Picture src="/img/d13522628459.png" link="http://www.anotherend.com/game/" />
+    </Column>
+    <Column width={7}>
+      <Text left>
+        <h1><a href="http://www.anotherend.com/game/">Another End.</a></h1>
+      </Text>
+      <Text left>
+        <p>Another End is a first-person, procedurally-generated adventure game. Both the world and story are procedurally generated on a node.js server without plugins in Chrome.</p>
+      </Text>
+    </Column>
+  </Section>
+  <Divider />
+  <HomeGames part="part3" />
+  <Divider />
+  <Section>
+    <Column width={4}>
+      <Picture src="/img/17e86c43b7a1.png" link="https://foxtear.itch.io/corecorrupt" />
+      <Text>
+        <p><a href="https://foxtear.itch.io/corecorrupt">Core corrupt</a></p>
+      </Text>
+      <Picture src="/img/c6ac63e238ab.jpg" link="/games/html/doodle-jump" />
+      <Text>
+        <p><a href="/games/html/doodle-jump">doodle jump</a></p>
+      </Text>
+    </Column>
+    <Column width={8}>
+      <Picture src="/img/a8f2604942ba.png" link="https://finji.itch.io/lost-constellation" />
+      <Text>
+        <p><a href="https://finji.itch.io/lost-constellation">Lost Constellation</a></p>
+      </Text>
+    </Column>
+  </Section>
+  <Divider />
+  <HomeGames part="part4" />
+  <Section style={3}>
+    <Column width={2}>
+      <Picture src="/img/8286fc06af44.png" />
+    </Column>
+    <Column width={10} left>
+      <h2>looking for more?</h2>
+      <p>On the side menu, click on "Games," browse the list, and find one you like!</p>
+    </Column>
+  </Section>
+</Page>

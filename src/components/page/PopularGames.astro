@@ -1,0 +1,13 @@
+---
+import { gamePath, popularGames } from '../../lib/games';
+
+const games = await popularGames();
+---
+
+<div class="block text popular-list" data-pagefind-ignore>
+  {games.map((g) => (
+    <p>
+      <a href={gamePath(g)}>{g.data.popularLabel ?? g.data.title}</a>
+    </p>
+  ))}
+</div>

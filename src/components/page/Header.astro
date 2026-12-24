@@ -1,0 +1,18 @@
+---
+import Section from './Section.astro';
+
+interface Props {
+  image?: string;
+  darken?: number;
+  tall?: boolean;
+  width?: number;
+  left?: boolean;
+  id?: string;
+}
+
+const { tall, ...section } = Astro.props;
+---
+
+<Section {...section} style="image" class={tall ? 'page-header tall' : 'page-header'}>
+  <slot />
+</Section>

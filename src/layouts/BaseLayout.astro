@@ -1,12 +1,18 @@
 ---
-import ThemeHead from '../components/ThemeHead.astro';
-import Banner from '../components/Banner.astro';
-import TopBar from '../components/TopBar.astro';
-import NavDrawer from '../components/NavDrawer.astro';
-import SearchMeta from '../components/SearchMeta.astro';
-import SearchPanel from '../components/SearchPanel.astro';
-import Footer from '../components/Footer.astro';
+import ThemeHead from '../components/site/ThemeHead.astro';
+import Banner from '../components/site/Banner.astro';
+import TopBar from '../components/site/TopBar.astro';
+import NavDrawer from '../components/site/NavDrawer.astro';
+import SearchMeta from '../components/site/SearchMeta.astro';
+import SearchPanel from '../components/site/SearchPanel.astro';
+import Footer from '../components/site/Footer.astro';
+import Indented from '../components/site/Indented.astro';
 import '../styles/layout.css';
+import '../styles/bar.css';
+import '../styles/nav.css';
+import '../styles/search.css';
+import '../styles/sections.css';
+import '../styles/embeds.css';
 import site from '../data/site.json';
 import { getTheme } from '../lib/theme';
 import { canonicalPath, getNav, normalizePath, pageLabel, sectionLabel, siteName } from '../lib/nav';
@@ -70,25 +76,29 @@ const ogImage = theme.favicons['512'] ? new URL(theme.favicons['512'], site.site
     <a class="skip-link" href="#site-nav">
       Skip to navigation
     </a>
-    {showBanner && <Banner theme={theme} />}
-    <TopBar logo={theme.logo} />
-    <NavDrawer nodes={nav} logo={theme.logo} />
+    <Indented depth={2}>
+      {showBanner && <Banner theme={theme} />}
+      <TopBar logo={theme.logo} />
+      <NavDrawer nodes={nav} logo={theme.logo} />
+    </Indented>
     <SearchPanel />
     <div class="site-page">
       <main id="main" class="site-main" data-pagefind-body={search ? '' : undefined}>
         <slot />
       </main>
-      {footer && footerToggle && (
-        <Fragment>
-          <input id="hide-footer" class="footer-toggle-input" type="checkbox" />
-          <div class="footer-toggle">
-            <label class="footer-toggle-btn" for="hide-footer">
-              <i aria-hidden="true">visibility_off</i>Hide footer
-            </label>
-          </div>
-        </Fragment>
-      )}
-      {footer && <Footer />}
+      <Indented depth={3}>
+        {footer && footerToggle && (
+          <Fragment>
+            <input id="hide-footer" class="footer-toggle-input" type="checkbox" />
+            <div class="footer-toggle">
+              <label class="footer-toggle-btn" for="hide-footer">
+                <i aria-hidden="true">visibility_off</i>Hide footer
+              </label>
+            </div>
+          </Fragment>
+        )}
+        {footer && <Footer />}
+      </Indented>
     </div>
   </body>
 </html>

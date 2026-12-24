@@ -1,20 +1,13 @@
 import { getCollection } from 'astro:content';
-import { emulatorPath, gamePath } from './games';
 import navJson from '../data/nav.json';
-import pagesJson from '../data/pages.json';
+import { entryPath, type EmulatorEntry, type GameEntry } from './games';
 
-interface RawItem {
+export interface NavItem {
   label: string;
   kind: 'page' | 'section' | 'games' | 'emulators';
   path?: string;
   category?: string;
-  children?: RawItem[];
-}
-
-export interface Entry {
-  label: string;
-  path: string;
-  order: number;
+  children?: NavItem[];
 }
 
 export interface NavNode {
@@ -25,17 +18,14 @@ export interface NavNode {
   open: boolean;
 }
 
-interface PageRecord {
-  path: string;
-  hidden?: boolean;
-  sameAs?: string;
+const HOME = '/homemenu';
+
+export const siteName: string = navJson.siteName;
+export const navItems = navJson.items as NavItem[];
+
+function navNode(label: string, href?: string, children: NavNode[] = []): NavNode {
+  return { label, href, children, active: false, open: false };
 }
-
-const pageRecords = (pagesJson as { pages: PageRecord[] }).pages;
-const sameAs = new Map(pageRecords.filter((p) => p.sameAs).map((p) => [p.path, p.sameAs as string]));
-const hiddenPages = new Set(pageRecords.filter((p) => p.hidden).map((p) => p.path));
-
-export const siteName: string = (navJson as { siteName: string }).siteName;
 
 export function normalizePath(raw: string): string {
   let p = raw;
@@ -49,72 +39,35 @@ export function normalizePath(raw: string): string {
 
 export function canonicalPath(raw: string): string {
   const p = normalizePath(raw);
-  return sameAs.get(p) ?? p;
+  return p === '/' ? HOME : p;
 }
 
-export function nest(entries: Entry[]): NavNode[] {
-  const sorted = [...entries].sort((a, b) => a.order - b.order || a.label.localeCompare(b.label));
-  const nodes = new Map(
-    sorted.map((e) => [e.path, { label: e.label, href: e.path, children: [], active: false, open: false } as NavNode]),
-  );
+export function entryTree(entries: (GameEntry | EmulatorEntry)[]): NavNode[] {
+  const order = ({ data }: GameEntry | EmulatorEntry) => data.order ?? Number.MAX_SAFE_INTEGER;
+  const sorted = [...entries]
+    .sort((a, b) => order(a) - order(b) || a.data.title.localeCompare(b.data.title))
+    .map((entry) => ({ path: entryPath(entry), node: navNode(entry.data.title, entryPath(entry)) }));
   const roots: NavNode[] = [];
-  for (const e of sorted) {
-    const parent = sorted
-      .filter((o) => o !== e && e.path.startsWith(`${o.path}/`))
-      .sort((a, b) => b.path.length - a.path.length)[0];
-    (parent ? nodes.get(parent.path)!.children : roots).push(nodes.get(e.path)!);
+  for (const entry of sorted) {
+    const [parent] = sorted
+      .filter((other) => other !== entry && entry.path.startsWith(`${other.path}/`))
+      .sort((a, b) => b.path.length - a.path.length);
+    (parent?.node.children ?? roots).push(entry.node);
   }
   return roots;
 }
 
-async function resolve(items: RawItem[]): Promise<NavNode[]> {
-  const out: NavNode[] = [];
-  for (const item of items) {
-    if (item.kind === 'games') {
-      const games = await getCollection('games', ({ data }) => data.category === item.category && !data.hidden);
-      out.push({
-        label: item.label,
-        children: nest(
-          games.map((g) => ({
-            label: g.data.title,
-            path: gamePath(g),
-            order: g.data.order ?? Number.MAX_SAFE_INTEGER,
-          })),
-        ),
-        active: false,
-        open: false,
-      });
-    } else if (item.kind === 'emulators') {
-      const emulators = await getCollection('emulators', ({ data }) => !data.hidden);
-      out.push({
-        label: item.label,
-        children: nest(
-          emulators.map((e) => ({
-            label: e.data.title,
-            path: emulatorPath(e),
-            order: e.data.order ?? Number.MAX_SAFE_INTEGER,
-          })),
-        ),
-        active: false,
-        open: false,
-      });
-    } else if (item.kind === 'page') {
-      if (!item.path || hiddenPages.has(item.path)) continue;
-      out.push({
-        label: item.label,
-        href: item.path,
-        children: await resolve(item.children ?? []),
-        active: false,
-        open: false,
-      });
-    } else {
-      out.push({ label: item.label, children: await resolve(item.children ?? []), active: false, open: false });
-    }
-  }
-  return out;
+async function resolve(item: NavItem): Promise<NavNode> {
+  if (item.kind === 'games')
+    return navNode(
+      item.label,
+      undefined,
+      entryTree(await getCollection('games', ({ data }) => data.category === item.category && !data.hidden)),
+    );
+  if (item.kind === 'emulators')
+    return navNode(item.label, undefined, entryTree(await getCollection('emulators', ({ data }) => !data.hidden)));
+  return navNode(item.label, item.path, await Promise.all((item.children ?? []).map(resolve)));
 }
-
-let base: Promise<NavNode[]> | undefined;
 
 function mark(nodes: NavNode[], current: string): NavNode[] {
   return nodes.map((n) => {
@@ -136,7 +89,9 @@ export function sectionLabel(nodes: NavNode[]): string | undefined {
   return sectionLabel(node.children) ?? (node.href ? undefined : node.label);
 }
 
+let base: Promise<NavNode[]> | undefined;
+
 export async function getNav(path: string): Promise<NavNode[]> {
-  base ??= resolve((navJson as { items: RawItem[] }).items);
+  base ??= Promise.all(navItems.map(resolve));
   return mark(await base, canonicalPath(path));
 }

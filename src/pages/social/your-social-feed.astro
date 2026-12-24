@@ -1,0 +1,57 @@
+---
+import { Button, Column, Page, Picture, Section, Text } from '@components';
+---
+
+<Page title="your social feed">
+  <Section image="/img/9b51a5a59382.jpg">
+    <h1>Meet social (again)</h1>
+    <p>We're back! And this time we're actually properly federated!</p>
+  </Section>
+  <Section>
+    <Column width={8} left>
+      <h2>Same old social, new look</h2>
+      <p>fort.social has gotten a fresh coat of paint with a new design and new features made for you to connect with others</p>
+    </Column>
+    <Column width={4}>
+      <Picture src="/img/fcc868f26031.png" alt="a thread showing totoro replying to ryn saying hoe " />
+    </Column>
+  </Section>
+  <Section>
+    <Column width={4}>
+      <Picture src="/img/d78ddd6fe4cc.png" alt="rynis profile on fort.social with a banner and a background" />
+    </Column>
+    <Column width={8} left>
+      <h2>A profile that is made for you</h2>
+      <p>fort.social is made to be customized with new options allowing you to express yourself. You can be a cat, change your theme and even install custom ones by the misskey community. after all its your profile!</p>
+    </Column>
+  </Section>
+  <Section style={3}>
+    <h2>fun bulit in</h2>
+    <p>fort.social is more than just social it has chat, games, and so much more</p>
+  </Section>
+  <Section>
+    <Column width={3}>
+      <Picture src="/img/651bcb603819.png" />
+    </Column>
+    <Column width={4}>
+      <Picture src="/img/a83a00e18869.png" />
+    </Column>
+    <Column width={3}>
+      <Picture src="/img/b1c4333b807b.png" />
+    </Column>
+  </Section>
+  <Section style={2} width={6}>
+    <Text left>
+      <h2>get started :p</h2>
+      <p>When you sign up, please enter your actual email address. We need it to verify you and so that you can reset your password or username in case you forget (Please do not use a burner/throwaway email). We also accept most people who sign up. We do this to combat spam and alt accounts. We hope you enjoy fort.social!</p>
+    </Text>
+    <Button link="https://social.fort1nd.com/">sign up!</Button>
+  </Section>
+  <Section style={3} width={10}>
+    <Text>
+      <h2>coming from another fedi instance?</h2>
+      <p>That's ok! We love newcomers from other Fedi places! It's easy to transfer your Fedi account to Fort.Social: If you need help getting your account transferred, read our documentation!</p>
+    </Text>
+    <Button link="https://help.fort1nd.com/article/kb10" fit>learn how to get your stuff transferred</Button>
+  </Section>
+</Page>

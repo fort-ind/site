@@ -1,0 +1,12 @@
+---
+interface Props {
+  left?: boolean;
+  class?: string;
+}
+
+const { left = false, class: extraClass } = Astro.props;
+---
+
+<div class:list={['block text', { 'text-left': left }, extraClass]}>
+  <slot />
+</div>

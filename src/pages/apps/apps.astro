@@ -1,0 +1,61 @@
+---
+import { Column, Header, Page, Picture, Section, Text, TileRow } from '@components';
+---
+
+<Page title="Apps!">
+  <Header image="/img/9d6ab3dc664a.jpg" darken={0.5} width={8}>
+    <h1>Apps!</h1>
+  </Header>
+  <Section>
+    <p>Explore apps that we think you love</p>
+  </Section>
+  <Section>
+    <Column width={5}>
+      <Picture src="/img/d90f2af53063.jpg" />
+      <Text>
+        <p><a href="https://sites.google.com/view/2010archive/home">Click here to go to the site</a></p>
+      </Text>
+    </Column>
+    <Column width={7}>
+      <Text left>
+        <h1>looking for software?</h1>
+      </Text>
+      <Text left>
+        <p>Check out ranvirs download site to explore old 2010 software and so much more</p>
+      </Text>
+    </Column>
+  </Section>
+  <TileRow
+    tiles={[
+      { title: 'Discord', image: '/img/e65bcb98e8af.png', link: 'https://sites.google.com/k12.ipsd.org/nova-site/d-i-s-c-o-r-d-u-n-b-l-o-c-k-e-d' },
+      { title: 'Github', image: '/img/f730dde867af.jpg', link: 'https://github.com' },
+      { title: 'spotify', image: '/img/f6869061f532.png', link: 'https://open.spotify.com/' },
+      { title: 'Bing', image: '/img/101d535c1f06.png', link: 'https://bing.com' },
+    ]}
+  />
+  <TileRow
+    tiles={[
+      { title: 'Office', image: '/img/9759343b8738.png', link: 'http://office.com' },
+      { title: 'netflix', image: '/img/6ffe61ddd2f9.png', link: 'http://netflix.com' },
+      { title: 'disney+', image: '/img/bcf602cde5d2.png', link: 'https://www.disneyplus.com/' },
+      { title: 'Youtube', image: '/img/a9a59409ce7b.png', link: 'https://youtube.com' },
+    ]}
+  />
+  <TileRow
+    tiles={[
+      { title: 'Outlook', image: '/img/5ab7f11fdf97.jpg', link: 'https://outlook.com/' },
+      { title: 'Teams', image: '/img/9c5c06c7eb0b.png', link: 'https://teams.live.com/_?utm_source=OfficeWeb#/conversations/newchat?ctx=chat' },
+      { title: 'Instagram', image: '/img/380a94a5c027.png' },
+      { title: 'Neverinstall (proxied)', image: '/img/b2061db94211.png', link: 'https://ultraiolet-node.humanhackernot.repl.co/service/hvtrs8%2F-ngvgrknqtcln.aoo%2F' },
+    ]}
+  />
+  <TileRow
+    tiles={[
+      { title: 'Gemini', image: '/img/6a4e348e2092.png', link: 'https://gemini.google.com/app' },
+      { title: 'Google AI Labs', image: '/img/e37f8e29dbb4.png', link: 'https://labs.google/' },
+      { title: 'AppScope', image: '/img/ea8cf1760c7c.png', link: 'https://appsco.pe/' },
+      { title: 'Shy Editor', image: '/img/fd58b049a2b6.png', link: 'https://www.shyeditor.com/' },
+    ]}
+  />
+  <TileRow start tiles={[{ title: 'DS Player', image: '/img/521089c5f0e4.jpg', link: 'https://ds.44670.org/' }]} />
+</Page>

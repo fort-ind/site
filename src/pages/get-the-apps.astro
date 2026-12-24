@@ -1,0 +1,49 @@
+---
+import { Button, Collapsible, Column, Header, Page, Picture, Section, Text } from '@components';
+---
+
+<Page title="get the apps">
+  <Header image="/img/df9d974d9766.jpg" width={8}>
+    <h1>fort.ind on your device!</h1>
+  </Header>
+  <Section style={3}>
+    <Column width={5}>
+      <Text left>
+        <h1>fort.desktop</h1>
+      </Text>
+      <Text left>
+        <p>fort.ind, but on windows! With all the features you want (and profiles!), made with winUI + C#! comes with all your games + fort.social is bulit right into it :) and it works seemlessly with windows</p>
+      </Text>
+      <Button link="https://github.com/fort-ind/uwp/releases/latest">get it here :)</Button>
+      <Text>
+        <p><span style="font-size: 9.0pt">(mac version soon(ish)</span></p>
+      </Text>
+    </Column>
+    <Column width={7}>
+      <Picture src="/img/cbd086e9ff13.png" />
+    </Column>
+  </Section>
+  <Section>
+    <h2>beta editions</h2>
+    <p>these versions are either a WIP or are currently in the testing phase</p>
+  </Section>
+  <Section style={2}>
+    <Column width={4}>
+      <Text left>
+        <h1>fort.android</h1>
+      </Text>
+      <Text left>
+        <p>fort.ind can live right in your pocket! :) (and on your googlebook aswell) fort.android is bulit to run amazingly on all your android devices :D works on anything from android nougat all the way to the latest version!</p>
+      </Text>
+      <Button link="https://git.thesillysociety.net/fort.ind/android">see the code</Button>
+    </Column>
+    <Column width={5}>
+      <Collapsible image="/img/f7e02cc283a0.png">
+        <small>how the app looks on a desktop screen</small>
+      </Collapsible>
+    </Column>
+    <Column width={3}>
+      <Picture src="/img/6c012eb1144c.png" />
+    </Column>
+  </Section>
+</Page>

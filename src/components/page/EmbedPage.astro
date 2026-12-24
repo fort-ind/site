@@ -1,20 +1,22 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Embed from '../Embed.astro';
+import Embed from './Embed.astro';
+import type { EmbedType } from '../../lib/game-schema';
 import type { SearchInfo } from '../../lib/routes';
-import type { EmbedData } from '../../lib/sections';
 
 interface Props {
   title: string;
-  path: string;
-  embed: EmbedData;
-  footer: boolean;
+  src: string;
+  type?: EmbedType;
+  path?: string;
+  hidden?: boolean;
+  footer?: boolean;
   theme?: string;
   noindex?: boolean;
   search?: SearchInfo;
 }
 
-const { title, path, embed, footer, theme, noindex, search } = Astro.props;
+const { title, src, type, path, hidden = false, footer = false, theme, noindex = false, search = {} } = Astro.props;
 ---
 
 <BaseLayout
@@ -25,8 +27,8 @@ const { title, path, embed, footer, theme, noindex, search } = Astro.props;
   fill
   theme={theme}
   noindex={noindex}
-  search={search}
+  search={hidden || noindex ? undefined : search}
 >
   <h1 class="visually-hidden">{title}</h1>
-  <Embed embed={embed} title={title} mode="fill" />
+  <Embed src={src} type={type} title={title} />
 </BaseLayout>

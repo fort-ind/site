@@ -1,0 +1,24 @@
+---
+import { columnWidths, type TileData, type TileSize } from '../../lib/tiles';
+import Column from './Column.astro';
+import Section from './Section.astro';
+import Tile from './Tile.astro';
+
+interface Props {
+  tiles: TileData[];
+  size?: TileSize;
+  start?: boolean;
+  linkPictures?: boolean;
+}
+
+const { tiles, size = 'small', start = false, linkPictures = false } = Astro.props;
+const widths = columnWidths(tiles.length, size);
+---
+
+<Section class={start ? 'columns-start' : undefined}>
+  {tiles.map((tile, i) => (
+    <Column width={widths[i]}>
+      <Tile size={size} linkPicture={linkPictures} {...tile} />
+    </Column>
+  ))}
+</Section>

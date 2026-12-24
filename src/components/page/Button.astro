@@ -1,0 +1,18 @@
+---
+interface Props {
+  link: string;
+  outlined?: boolean;
+  plain?: boolean;
+  fit?: boolean;
+}
+
+const { link, outlined = false, plain = false, fit = false } = Astro.props;
+---
+
+<div class:list={['block button-box', { 'fit-width': fit }]}>
+  <a href={link} class:list={['button', { border: outlined, transparent: plain }]}>
+    <span class="btn-label">
+      <slot />
+    </span>
+  </a>
+</div>

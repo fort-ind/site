@@ -1,0 +1,30 @@
+---
+import type { TileData } from '../../lib/tiles';
+import Picture from './Picture.astro';
+import Text from './Text.astro';
+
+type Props = TileData & { linkPicture?: boolean };
+
+const { title, image, link, linkPicture = false, note, text, size = 'small' } = Astro.props;
+const name = link ? `<a href="${link.replace(/&/g, '&amp;')}">${title}</a>` : title;
+---
+
+<Picture src={image} link={linkPicture ? link : undefined} />
+{size === 'big' ? (
+  <Fragment>
+    <Text>
+      <h2 set:html={name} />
+    </Text>
+    {text && (
+      <Text>
+        <p set:html={text} />
+      </Text>
+    )}
+  </Fragment>
+) : (
+  <Text>
+    {note && <p set:html={note} />}
+    <p set:html={name} />
+    {text && <p set:html={text} />}
+  </Text>
+)}

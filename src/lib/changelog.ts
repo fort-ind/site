@@ -20,18 +20,13 @@ function sinceOf(tag: Tag | undefined): string | undefined {
   return since ?? fail(tag.line, 'write the date like this: <new-games since="2027-01-31">');
 }
 
-function centered(lines: Line[]): { html: string; newGames?: Tag } {
-  const { html, newGames } = toHtml(lines);
-  return { html: html.replace(/<(h[2-6])>/g, '<$1 style="text-align: center">'), newGames };
-}
-
 export function parseChangelog(source: string): Changelog {
   const lines = readLines(source, CHANGELOG_FILE);
   const { before, blocks } = splitByTitle(lines);
   if (!blocks.length) fail(lines[0], 'no release found. A release starts with a line like "# 2027.1"');
   let newer: { since?: string; line: Line } | undefined;
   const releases = blocks.map(({ title, line, lines }): Release => {
-    const { html, newGames } = centered(lines);
+    const { html, newGames } = toHtml(lines);
     const since = sinceOf(newGames);
     if (newGames) {
       if (newer && !newer.since)
@@ -45,5 +40,5 @@ export function parseChangelog(source: string): Changelog {
     if (!label) fail(line, 'the release has no name');
     return { name: inline(label), html, newGamesSince: since };
   });
-  return { note: centered(before).html, releases };
+  return { note: toHtml(before).html, releases };
 }

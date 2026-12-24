@@ -1,0 +1,24 @@
+---
+interface Props {
+  image?: string;
+  left?: boolean;
+}
+
+const { image, left = false } = Astro.props;
+---
+
+<div class:list={['block collapsible', { 'collapsible-image': image }]}>
+  <details>
+    <summary>
+      <div class:list={['text', { 'text-left': left }]}>
+        {image ? <img src={image} alt="" /> : <slot name="title" />}
+      </div>
+      <svg class="collapsible-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"></path>
+      </svg>
+    </summary>
+    <div class="text">
+      <slot />
+    </div>
+  </details>
+</div>

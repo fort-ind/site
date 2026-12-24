@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { indentHtml } from '../../lib/html';
+
+interface Props {
+  title?: string;
+  path?: string;
+  hidden?: boolean;
+  footer?: boolean;
+  theme?: string;
+  noindex?: boolean;
+}
+
+const { title, path, hidden = false, footer = true, theme, noindex = false } = Astro.props;
+const content = indentHtml((await Astro.slots.render('default')) ?? '', 4);
+const startsWithPicture = !!content.match(/<section[^>]*>/)?.[0].includes('style-image');
+---
+
+<BaseLayout
+  title={title}
+  path={path}
+  header={startsWithPicture}
+  footer={footer}
+  theme={theme}
+  noindex={noindex}
+  search={hidden || noindex ? undefined : { category: 'pages' }}
+  set:html={content}
+/>

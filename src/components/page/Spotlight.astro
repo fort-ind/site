@@ -1,0 +1,33 @@
+---
+import { featuredGame, gamePath } from '../../lib/games';
+import Column from './Column.astro';
+import Section from './Section.astro';
+import Text from './Text.astro';
+
+interface Props {
+  image: string;
+}
+
+const featured = await featuredGame();
+const image = featured ? featured.data.thumbnail : Astro.props.image;
+---
+
+<Section style="image" image={image} class={featured ? 'spotlight spotlight-game' : 'spotlight'}>
+  <Column width={6}>
+    {featured ? (
+      <Text left class="thin">
+        <h1>
+          <a href={gamePath(featured)}>{featured.data.title}</a>
+        </h1>
+      </Text>
+    ) : (
+      <slot />
+    )}
+    {featured?.data.description && (
+      <Text left class="thin">
+        <p>{featured.data.description}</p>
+      </Text>
+    )}
+    <slot name="button" />
+  </Column>
+</Section>

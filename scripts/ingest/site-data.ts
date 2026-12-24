@@ -3,6 +3,7 @@ import path from 'node:path';
 import { readOwnOrigin, type OwnOriginConfig } from '../game-origin/lib.ts';
 import { readHostedIndex, type HostedIndex } from '../normalize-games/hosted.ts';
 import type { GameData } from '../../src/lib/game-schema.ts';
+import { pageFiles, redirects } from '../../src/lib/page-files.ts';
 
 export const ROOT = process.cwd();
 export const GAMES_DIR = path.join(ROOT, 'src', 'content', 'games');
@@ -64,12 +65,11 @@ function readEntries<T>(dir: string) {
 }
 
 export async function loadSiteData(): Promise<SiteData> {
-  const pages = readJsonFile<{ pages: { path: string }[] }>(path.join(DATA_DIR, 'pages.json')).pages;
   return {
     site: readJsonFile<Site>(path.join(DATA_DIR, 'site.json')),
     games: readEntries<GameData>(GAMES_DIR),
     emulators: readEntries<EmulatorFile['data']>(EMULATORS_DIR),
-    pagePaths: new Set(pages.map((p) => p.path)),
+    pagePaths: new Set([...pageFiles(ROOT).map((p) => p.path), ...redirects.map((r) => r.from)]),
     ownOrigin: readOwnOrigin(),
     hosted: await readHostedIndex(),
   };

@@ -1,7 +1,6 @@
 ---
-import ContentPage from '../components/page/ContentPage.astro';
-import EmbedPage from '../components/page/EmbedPage.astro';
 import CategoryPage from '../components/page/CategoryPage.astro';
+import EmbedPage from '../components/page/EmbedPage.astro';
 import { getRoutes, type Route } from '../lib/routes';
 
 export async function getStaticPaths() {
@@ -11,8 +10,15 @@ export async function getStaticPaths() {
 const { route } = Astro.props as { route: Route };
 ---
 
-{route.kind === 'content' && <ContentPage page={route.page} search={route.search} />}
-{route.kind === 'embed' && (
-  <EmbedPage title={route.title} path={route.path} embed={route.embed} footer={route.footer} search={route.search} />
+{route.kind === 'category' ? (
+  <CategoryPage title={route.title} games={route.games} />
+) : (
+  <EmbedPage
+    title={route.title}
+    src={route.embed.src}
+    type={route.embed.type}
+    footer={route.footer}
+    hidden={route.hidden}
+    search={route.search}
+  />
 )}
-{route.kind === 'category' && <CategoryPage title={route.title} path={route.path} games={route.games} />}

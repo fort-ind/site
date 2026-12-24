@@ -2,14 +2,9 @@ import type { AstroIntegration } from 'astro';
 import { access, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { redirects } from '../lib/page-files.ts';
 
 const RUFFLE_SKIP = new Set(['package.json', 'README.md']);
-
-interface PageRecord {
-  path: string;
-  removed?: boolean;
-  redirectTo?: string;
-}
 
 async function exists(file: string) {
   try {
@@ -45,17 +40,12 @@ export default function siteFiles(): AstroIntegration {
       },
       'astro:build:done': async ({ dir, logger }) => {
         const out = fileURLToPath(dir);
-        const { pages } = JSON.parse(await readFile(path.join(root, 'src', 'data', 'pages.json'), 'utf8')) as {
-          pages: PageRecord[];
-        };
-        const lines: string[] = [];
-        for (const p of pages.filter((x) => x.removed)) {
-          if (!p.redirectTo) throw new Error(`src/data/pages.json: ${p.path} is removed but has no redirectTo`);
-          const target = p.redirectTo === '/' ? 'index.html' : `${p.redirectTo.slice(1)}.html`;
+        for (const { from, to } of redirects) {
+          const target = to === '/' ? 'index.html' : `${to.slice(1)}.html`;
           if (!(await exists(path.join(out, target))))
-            throw new Error(`src/data/pages.json: ${p.path} redirects to ${p.redirectTo}, which was not built`);
-          lines.push(`${p.path} ${p.redirectTo} 301`);
+            throw new Error(`src/data/redirects.json: ${from} redirects to ${to}, which was not built`);
         }
+        const lines = redirects.map(({ from, to }) => `${from} ${to} 301`);
         await writeFile(path.join(out, '_redirects'), lines.join('\n') + '\n');
         logger.info(`wrote _redirects (${lines.length} rules)`);
       },

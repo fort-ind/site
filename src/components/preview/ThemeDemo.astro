@@ -8,8 +8,7 @@ interface Props {
 
 const { theme, header = true } = Astro.props;
 const t = getTheme(theme);
-const HOME_HEADER = 'h.141a2ec567d426a4_25';
-const opacity = t.sectionOverlayOpacity[HOME_HEADER] ?? 0;
+const darken = t.headers['home-header']?.darken ?? 0;
 const sections = [
   { cls: 'style-1', label: 'Style 1' },
   { cls: 'style-2', label: 'Style 2' },
@@ -20,22 +19,22 @@ const sections = [
 ---
 
 {header && (
-  <div class="header-image style-image" style={`--overlay-opacity:${opacity}`}>
+  <div class="header-image style-image" style={`--darken: ${darken}`}>
     <h2>header image</h2>
-    <p>overlay #1F2020 at {opacity}</p>
+    <p>overlay #1F2020 at {darken}</p>
   </div>
 )}
 
 {sections.map((s) => (
   <section class={`demo ${s.cls}`}>
-    <p class="small">{s.label}</p>
+    <small>{s.label}</small>
     <h1>Title</h1>
     <h2>Heading</h2>
     <h3>Subheading</h3>
     <p>
       Normal text with <a href="#">a link</a>
     </p>
-    <p class="small">Small text</p>
+    <small>Small text</small>
     <hr />
     <div class="buttons">
       <button>Filled</button>
@@ -67,7 +66,7 @@ const sections = [
     inset: 0;
     z-index: -1;
     background: var(--image-overlay);
-    opacity: var(--overlay-opacity);
+    opacity: var(--darken);
   }
   .demo {
     margin: 0;

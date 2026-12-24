@@ -4,6 +4,7 @@
   "exclude": ["dist", "scrape", "workers", "public/ruffle"],
   "compilerOptions": {
     "resolveJsonModule": true,
-    "types": ["node"]
+    "types": ["node"],
+    "paths": { "@components": ["./src/components/page/index.ts"] }
   }
 }

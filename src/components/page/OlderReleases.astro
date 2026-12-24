@@ -1,0 +1,16 @@
+---
+import { olderReleases } from '../../lib/whatsnew';
+import Collapsible from './Collapsible.astro';
+import Section from './Section.astro';
+
+const releases = await olderReleases();
+---
+
+{releases.map(({ id, name, html }) => (
+  <Section id={id}>
+    <Collapsible left>
+      <h2 slot="title" set:html={`${name} release notes`} />
+      <Fragment set:html={html} />
+    </Collapsible>
+  </Section>
+))}
