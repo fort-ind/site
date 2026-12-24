@@ -650,6 +650,26 @@
         "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/cookieclicker"
       ]
     },
+    "cooking-mama-2-dinner-with-friends-usa": {
+      "path": "/games/retroclassic-mostly-emulated/cooking-mama-2-dinner-with-friends-usa",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@f1bb03077f21f17329d380dd6b5630509328c399/cooking%20mama%202%20-%20dinner%20with%20friends%20(usa).zip"
+      ]
+    },
+    "cooking-mama-usa": {
+      "path": "/games/retroclassic-mostly-emulated/cooking-mama-usa",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@f1bb03077f21f17329d380dd6b5630509328c399/cooking%20mama%20(usa).zip"
+      ]
+    },
     "crazy-cattle-3d": {
       "path": "/games/html/crazy-cattle-3d",
       "origin": "shared",

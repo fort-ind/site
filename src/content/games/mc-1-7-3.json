@@ -1,0 +1,16 @@
+{
+  "title": "Minecraft beta 1.7.3",
+  "aliases": [
+    "mc 1.7.3",
+    "1.7",
+    "beta 1.7.3"
+  ],
+  "category": "minecraft",
+  "slug": "mc-1-7-3",
+  "path": "/games/minecraft/mc-1-7-3",
+  "embed": {
+    "type": "iframe",
+    "src": "https://hdun.org/mc/beta1.7.3/"
+  },
+  "added": "2026-12-24"
+}

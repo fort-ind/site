@@ -1,0 +1,12 @@
+{
+  "title": "Cooking Mama (USA)",
+  "category": "retro",
+  "slug": "cooking-mama-usa",
+  "path": "/games/retroclassic-mostly-emulated/cooking-mama-usa",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/cooking-mama-usa/index.html"
+  },
+  "added": "2026-12-24",
+  "kind": "emulated"
+}
