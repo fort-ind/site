@@ -457,7 +457,8 @@
                   "blocks": [
                     {
                       "type": "button",
-                      "label": "What's new"
+                      "label": "What's new",
+                      "href": "/whatsnew"
                     }
                   ]
                 }

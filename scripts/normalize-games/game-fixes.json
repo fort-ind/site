@@ -39,6 +39,22 @@
     {
       "from": "<param name=\"movie\" value=\"https://raw.githubusercontent.com/Stinkalistic/UGS/refs/heads/main/SWFs/servingupmadness.swf\">\r\n    <embed src=\"idc about this one\"",
       "to": "<param name=\"movie\" value=\"https://raw.githubusercontent.com/Stinkalistic/UGS/refs/heads/main/SWFs/servingupmadness.swf\">\r\n    <embed src=\"{play}/_mirror/gh/Stinkalistic/UGS@bc13cc7651ca3e238d734ba1e37964c3b8607071/SWFs/servingupmadness.swf\""
+    },
+    {
+      "from": "<script async src=\"https://app3.weatherwidget.org/js/?id=ww_84c0fa23ed6d3\"></script>",
+      "to": "<style>#ww_84c0fa23ed6d3 .current-name{display:none!important}#ww_84c0fa23ed6d3 .ww_col1{justify-content:center!important}#ww_84c0fa23ed6d3 .current-conditions,#ww_84c0fa23ed6d3 .current-temp{flex-grow:0!important}</style><script src=\"https://app3.weatherwidget.org/js/?id=ww_84c0fa23ed6d3\" async></script>"
+    },
+    {
+      "from": "<script async src=\"https://app3.weatherwidget.org/js/?id=ww_392be8f541c63\"></script>",
+      "to": "<style>#ww_392be8f541c63 .ww_name{display:none!important}#ww_392be8f541c63 .ww_item:has(.ww_name){display:none!important}</style><script src=\"https://app3.weatherwidget.org/js/?id=ww_392be8f541c63\" async></script>"
+    },
+    {
+      "from": "<a class=\"DPl\" href=\"https://dayspedia.com/time/us/Des_Moines/\"",
+      "to": "<span hidden><a class=\"DPl\"></a><b class=\"DPDCh\"></b></span><a class=\"DPl\" href=\"https://dayspedia.com/\""
+    },
+    {
+      "from": ">Current Time in Des Moines</div>",
+      "to": ">Current Time</div>"
     }
   ],
   "mirror": [
