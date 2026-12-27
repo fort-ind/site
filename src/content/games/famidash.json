@@ -1,0 +1,12 @@
+{
+  "title": "Famidash",
+  "category": "retro",
+  "slug": "famidash",
+  "path": "/games/retroclassic-mostly-emulated/famidash",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/famidash/index.html"
+  },
+  "added": "2026-12-27",
+  "kind": "emulated"
+}

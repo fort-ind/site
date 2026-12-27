@@ -1,0 +1,12 @@
+{
+  "title": "Ssf2u",
+  "category": "retro",
+  "slug": "ssf2u",
+  "path": "/games/retroclassic-mostly-emulated/ssf2u",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/ssf2u/index.html"
+  },
+  "added": "2026-12-27",
+  "kind": "emulated"
+}

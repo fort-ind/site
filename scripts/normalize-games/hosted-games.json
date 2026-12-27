@@ -1002,6 +1002,16 @@
         "cdn.jsdelivr.net/gh/bubbls/ugs-assets@main/fall-guys"
       ]
     },
+    "famidash": {
+      "path": "/games/retroclassic-mostly-emulated/famidash",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@c37a3523fe083349a08df217681649513293a74b/famidash.nes"
+      ]
+    },
     "fancy-pants-adventure": {
       "path": "/games/flash/fancy-pants-adventure",
       "origin": "shared",
@@ -2214,6 +2224,16 @@
         "localStorage spacebar_clicker_game"
       ],
       "assets": []
+    },
+    "ssf2u": {
+      "path": "/games/retroclassic-mostly-emulated/ssf2u",
+      "origin": "shared",
+      "kind": "emulated",
+      "variant": "emulated-ejs",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/ap-math-class/exams@latest/mame/test/ssf2u.zip"
+      ]
     },
     "stack": {
       "path": "/games/html/stack",
