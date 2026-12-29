@@ -1,5 +1,22 @@
 ---
-import Whoops from './whoops.astro';
+import { Page, Section } from '@components';
 ---
 
-<Whoops noindex />
+<Page title="404 error" hidden noindex>
+  <Section>
+    <h1>Huh? That's awkward. :(</h1>
+  </Section>
+  <Section>
+    <p>We ran into a issue trying to access the page or file! - or it dosent exist</p>
+  </Section>
+  <Section>
+    <h2>What can you try?</h2>
+    <ul style="list-style-type: square; margin-left: 15pt; text-align: center">
+      <li>Check that the link is pointing to the right page</li>
+      <li>This page might have been removed. You can go back</li>
+      <li>Contact us</li>
+      <li>If the home page looks like this, clear your cache</li>
+      <li>Make sure JS/HTML is enabled, or go back to the <a href="/homemenu">Home Page</a></li>
+    </ul>
+  </Section>
+</Page>
