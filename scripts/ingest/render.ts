@@ -112,7 +112,7 @@ export async function renderHosted(opts: {
 export async function checkUrl(url: string): Promise<{ ok: boolean | null; detail: string }> {
   const p = await probe(url);
   if (p.ok) return { ok: true, detail: `responds (HTTP ${p.status})` };
-  if (/codepen\.io/.test(url) && (p.status === 403 || /just a moment/i.test(p.reason ?? '')))
+  if (/^https?:\/\/([\w-]+\.)?codepen\.io\//i.test(url) && (p.status === 403 || /just a moment/i.test(p.reason ?? '')))
     return { ok: null, detail: "couldn't verify: CodePen blocks automated checks so we cant do anything there grr" };
   return { ok: false, detail: p.status ? `HTTP ${p.status}` : (p.error ?? 'no response') };
 }

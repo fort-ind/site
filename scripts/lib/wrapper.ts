@@ -53,6 +53,9 @@ const ASSET_EXT =
 const ROM_EXT =
   /\.(nes|gba|gb|gbc|sfc|smc|n64|z64|v64|nds|iso|bin|cue|chd|pbp|md|gen|sms|gg|a26|a78|lnx|jag|j64|col|7z|zip|rar|dsk|adf|d64|tap)(\?|$)/i;
 
+const GOOGLE_JSAPI = /^(https?:)?\/\/www\.google\.com\/jsapi(\?|$)/i;
+const CODEPEN_ASSETS = /^(https?:)?\/\/cpwebassets\.codepen\.io\//i;
+
 export function baseHref(html: string): string | null {
   const m = html.match(/<base\b[^>]*\bhref\s*=\s*(["'])\s*([^"']*?)\s*\1/i);
   return m && m[2] ? m[2] : null;
@@ -358,7 +361,7 @@ export function classify(html: string): Classification {
     gadgetModule: (html.match(/<Module\b/gi) ?? []).length,
     gadgetCalls: has(/gadgets\.util|google\.csi/),
     imaLeftovers: has(/imasdk\.googleapis\.com|sdk__advertisement|ima-ad-container/i),
-    jsapi: has(/\/\/www\.google\.com\/jsapi/),
+    jsapi: scriptSrcs.some((s) => GOOGLE_JSAPI.test(s)),
     maeExportApis: has(/maeExportApis_/),
     blobScripts: (html.match(/<script[^>]+src=["']blob:/gi) ?? []).length,
     emptyScriptSrc: (html.match(/<script[^>]+src=["']\s*["']/gi) ?? []).length,
@@ -508,7 +511,7 @@ export function classify(html: string): Classification {
       },
     };
   }
-  if (/class=["']codepen["']/i.test(html) || /cpwebassets\.codepen\.io/.test(html)) {
+  if (/class=["']codepen["']/i.test(html) || scriptSrcs.some((s) => CODEPEN_ASSETS.test(s))) {
     const $ = cheerio.load(html);
     const p = $('.codepen').first();
     return {
@@ -563,7 +566,7 @@ export const EXTRA_PATTERNS: { re: RegExp; label: string; recommendation: string
     recommendation: 'recommended: remove (tracker)',
   },
   {
-    re: /platform\.twitter\.com\/widgets\.js/i,
+    re: /^https?:\/\/platform\.twitter\.com\/widgets\.js/i,
     label: 'Twitter/X widgets script (third-party embed/tracking)',
     recommendation: 'recommended: remove (not needed by the game)',
   },
@@ -583,12 +586,12 @@ export const EXTRA_PATTERNS: { re: RegExp; label: string; recommendation: string
     recommendation: 'recommended: remove (snapshot leftover)',
   },
   {
-    re: /apis\.google\.com\/js\/(client:)?platform\.js/i,
+    re: /^https?:\/\/apis\.google\.com\/js\/(client:)?platform\.js/i,
     label: 'Google platform/sign-in script (snapshot leftover)',
     recommendation: 'recommended: remove (snapshot leftover)',
   },
   {
-    re: /sdk\.crazygames\.com/i,
+    re: /^https?:\/\/sdk\.crazygames\.com\//i,
     label: 'CrazyGames SDK (ads/analytics SDK of the original portal)',
     recommendation: 'review: the game may call this API; removal could break it',
   },
@@ -616,13 +619,13 @@ export const EXTRA_PATTERNS: { re: RegExp; label: string; recommendation: string
 ];
 
 export const TRACKERS: { re: RegExp; label: string }[] = [
-  { re: /googletagmanager\.com/i, label: 'Google Tag Manager / gtag (analytics tracker)' },
-  { re: /google-analytics\.com/i, label: 'Google Analytics (tracker)' },
-  { re: /static\.cloudflareinsights\.com/i, label: 'Cloudflare Web Analytics beacon (tracker)' },
+  { re: /^https?:\/\/([\w-]+\.)*googletagmanager\.com\//i, label: 'Google Tag Manager / gtag (analytics tracker)' },
+  { re: /^https?:\/\/([\w-]+\.)*google-analytics\.com\//i, label: 'Google Analytics (tracker)' },
+  { re: /^https?:\/\/static\.cloudflareinsights\.com\//i, label: 'Cloudflare Web Analytics beacon (tracker)' },
   { re: /s0\.2mdn\.net|doubleclick\.net|googlesyndication\.com|adservice\.google/i, label: 'Google ad serving (ads)' },
-  { re: /imasdk\.googleapis\.com/i, label: 'Google IMA ad SDK (ads; covered by normalize transform 3)' },
+  { re: /^https?:\/\/imasdk\.googleapis\.com\//i, label: 'Google IMA ad SDK (ads; covered by normalize transform 3)' },
   { re: /pagead2|adsbygoogle/i, label: 'AdSense (ads)' },
-  { re: /\/\/www\.google\.com\/jsapi/i, label: 'Google jsapi loader (covered by normalize transform 5)' },
+  { re: GOOGLE_JSAPI, label: 'Google jsapi loader (covered by normalize transform 5)' },
 ];
 
 export type StorageUse = {
@@ -798,7 +801,7 @@ export function scriptCategory(url: string): ScriptCat {
     return 'emulator';
   if (/unityloader|unityprogress|unityconfig|\.loader\.js|\.framework\.js|unityframework|templatedata/.test(u))
     return 'unity';
-  if (/cpwebassets\.codepen\.io/.test(u)) return 'codepen-embed';
+  if (CODEPEN_ASSETS.test(u)) return 'codepen-embed';
   if (KNOWN_LIBS.test(u)) return 'library';
   return 'game';
 }

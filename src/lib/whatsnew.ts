@@ -25,7 +25,10 @@ export function olderReleases(): Promise<{ id: string; name: string; html: strin
   const { releases } = changelog();
   return Promise.all(
     releases.slice(1).map(async (release, i) => ({
-      id: `release-${release.name.replace(/<[^>]*>/g, '').replace(/[^\w]+/g, '-')}`,
+      id: `release-${release.name
+        .split(/<[^>]*>/)
+        .join('')
+        .replace(/[^\w]+/g, '-')}`,
       name: release.name,
       html: await releaseHtml(release, releases.slice(0, i + 1)),
     })),

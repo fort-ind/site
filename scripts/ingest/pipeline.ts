@@ -784,7 +784,7 @@ function fixSuggestion(cl: Classification | null): string {
   const v = cl?.variant ?? '';
   if (v === 'flash-dollar1-active') return ' Fix A (stop the extra "$1" Ruffle player) may help.';
   if (v === 'unity-loader-snapshot') return ' Fix B (start Unity after the page loads) may help.';
-  if (/^loader-|html5-construct/.test(v)) return ' Fix D (add a <base href> for its files) may help.';
+  if (/^(loader-|html5-construct$)/.test(v)) return ' Fix D (add a <base href> for its files) may help.';
   return '';
 }
 

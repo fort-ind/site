@@ -16,7 +16,7 @@ export const DECISIONS: Decisions = JSON.parse(readFileSync(path.join(HERE, 'dec
 
 export type ScriptTag = { tag: string; attrs: string; src: string; url: string | null };
 
-const SCRIPT_TAG = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
+const SCRIPT_TAG = /<script\b([^>]*)>([\s\S]*?)<\/script(?=[\s/>])[^>]*>/gi;
 
 function srcOf(attrs: string): string | null {
   const m = attrs.match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
@@ -339,7 +339,8 @@ function adLeftoverEdits(html: string): { edits: Edit[]; notes: Change[] } {
     else if ((id === 'imaContainer' || id === 'imaContainer_new') && name === 'div')
       pick(el, `#${id} IMA ad container`);
     else if (/(^|\s)ima-ad-container(\s|$)/.test(cls)) pick(el, 'IMA ad container');
-    else if (name === 'iframe' && /imasdk\.googleapis\.com/i.test(el.attribs?.src ?? '')) pick(el, 'IMA ad iframe');
+    else if (name === 'iframe' && /^\s*(https?:)?\/\/imasdk\.googleapis\.com\//i.test(el.attribs?.src ?? ''))
+      pick(el, 'IMA ad iframe');
     else if (name === 'meta' && /^origin-trial$/i.test(el.attribs?.['http-equiv'] ?? '')) {
       const host = originTrialHost(el.attribs?.content ?? '');
       if (host && AD_ORIGIN.test(host)) pick(el, `origin-trial <meta> for ${host}`);

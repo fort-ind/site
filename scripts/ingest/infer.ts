@@ -111,7 +111,7 @@ export function inferCategory(
   url: string | null,
 ): Guess<Category> {
   const text = `${url ?? ''} ${html.slice(0, 200000)}`;
-  if (cl?.variant === 'codepen-snippet' || /codepen\.io\/[^/]+\/(pen|embed)\//i.test(url ?? ''))
+  if (cl?.variant === 'codepen-snippet' || /^https?:\/\/([\w-]+\.)?codepen\.io\/[^/]+\/(pen|embed)\//i.test(url ?? ''))
     return { value: 'codepen', confidence: 'high', from: 'it is a CodePen pen' };
   if (kind === 'flash') return { value: 'flash', confidence: 'high', from: 'it is a Flash game' };
   if (kind === 'emulated') return { value: 'retro', confidence: 'high', from: 'it runs in an emulator' };

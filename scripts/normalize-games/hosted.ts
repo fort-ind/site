@@ -20,7 +20,7 @@ export type HostedEntry = {
 export type HostedIndex = { games: Record<string, HostedEntry> };
 
 const SIGNAL_KINDS = new Set(['swf', 'rom', 'unity', 'fetch', 'base']);
-const GENERIC = /ruffle|emulatorjs|\/emu@|jquery|cdn\.emulatorjs\.org|\/data\/?$/i;
+const GENERIC = /ruffle|emulatorjs|\/emu@|jquery|(?:\/data\/?$)/i;
 
 export function normUrl(u: string) {
   return u

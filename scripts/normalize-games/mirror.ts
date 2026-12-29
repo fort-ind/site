@@ -30,8 +30,10 @@ export const GH_MIRROR_KEY = /^_mirror\/gh\/([^/]+)\/([^/@]+)@([0-9a-f]{40})\/(.
 
 export type FileRec = { bucket: string; rel: string; bytes: number; lfs: boolean };
 
-function localPath(bucket: string, rel: string) {
-  return path.join(LOCAL, bucket.replace(/^_mirror\//, ''), ...rel.split('/'));
+function localPath(bucket: string, rel: string): string | null {
+  const dir = path.join(LOCAL, bucket.replace(/^_mirror\//, ''));
+  const file = path.join(dir, ...rel.split('/'));
+  return dir.startsWith(LOCAL + path.sep) && file.startsWith(dir + path.sep) ? file : null;
 }
 
 async function saveLocal(local: string, body: Buffer) {
@@ -46,6 +48,7 @@ export async function fromGitHub(
   rel: string,
 ): Promise<{ status: number; body: Buffer | null; lfs: boolean }> {
   const local = localPath(`_mirror/gh/${user}/${repo}@${commit}`, rel);
+  if (!local) return { status: 400, body: null, lfs: false };
   if (await exists(local)) return { status: 200, body: await readFile(local), lfs: false };
   let res = await fetch(
     `https://raw.githubusercontent.com/${user}/${repo}/${commit}/${rel.split('/').map(encodeURIComponent).join('/')}`,
@@ -68,6 +71,7 @@ export async function fromGitHub(
 
 export async function fromSnapshot(rule: SnapshotRule, rel: string): Promise<{ status: number; body: Buffer | null }> {
   const local = localPath(rule.to, rel);
+  if (!local) return { status: 400, body: null };
   if (await exists(local)) return { status: 200, body: await readFile(local) };
   const res = await fetch(`${rule.from}/${rel}`, { headers: { 'User-Agent': BROWSER_UA } }).catch(() => null);
   if (!res || !res.ok) return { status: res?.status ?? 0, body: null };

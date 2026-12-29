@@ -713,7 +713,7 @@ function prBody(results: Result[], failed: Failure[], runUrl: string | null): st
   out.push('## Added', '');
   for (const r of results) {
     out.push(`### ${r.draft.title.value} → \`${r.draft.path}\``, '', '| | |', '|---|---|');
-    for (const [k, v] of details(r)) out.push(`| ${k} | ${v.replace(/\|/g, '\\|')} |`);
+    for (const [k, v] of details(r)) out.push(`| ${k} | ${v.replace(/[\\|]/g, '\\$&')} |`);
     out.push('');
   }
   if (results.some((r) => r.origin === 'own'))
