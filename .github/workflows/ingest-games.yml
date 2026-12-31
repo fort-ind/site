@@ -63,6 +63,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.run_id }}
+          IS_FORK: ${{ github.event.repository.fork }}
         run: |
           title="$(cat .ingest/pr-title.txt 2>/dev/null || true)"
           if [ -z "$title" ]; then
@@ -80,11 +81,23 @@ jobs:
           git commit -m "$title"
           git push origin "$branch"
           gh label create needs-input --color D93F0B --description "add-game wasn't sure about something" --force
-          if [ -f .ingest/needs-input ]; then
-            gh pr create --base next --head "$branch" --title "$title" --body-file .ingest/pr-body.md --label needs-input
-          else
-            gh pr create --base next --head "$branch" --title "$title" --body-file .ingest/pr-body.md
+          labels=()
+          if [ -f .ingest/needs-input ]; then labels=(--label needs-input); fi
+          if gh pr create --base next --head "$branch" --title "$title" --body-file .ingest/pr-body.md "${labels[@]}"; then
+            exit 0
           fi
+          if [ "$IS_FORK" != "true" ]; then
+            echo "::error::The game is on the branch $branch, but the pull request couldn't be opened. Check Settings > Actions > General > Workflow permissions."
+            exit 1
+          fi
+          parent="$(gh api "repos/$GITHUB_REPOSITORY" --jq .parent.full_name)"
+          link="$GITHUB_SERVER_URL/$parent/compare/next...${GITHUB_REPOSITORY/\//:}:$branch?expand=1"
+          echo "::notice title=One step left::Open your pull request here: $link"
+          {
+            echo "## One step left!"
+            echo
+            echo "Your game is ready, but GitHub doesn't let this fork open pull requests by itself. **[Open your pull request here]($link)** :)"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v7
         if: always() && steps.inbox.outputs.found == 'true'
