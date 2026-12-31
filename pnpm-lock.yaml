@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@fontsource-variable/comfortaa':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.1
       '@ruffle-rs/ruffle':
         specifier: 0.8.0
         version: 0.8.0
@@ -1218,8 +1218,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/comfortaa@5.3.1':
-    resolution: {integrity: sha512-9PMZL1W4jKl5tORjV+1yUqph4JS0mmZvgRGtKdYyL/eZJmVMww1Uv8/uuTngEwxQKLKROXDsWbKuU/I00JRVrA==}
+  '@fontsource-variable/comfortaa@6.0.1':
+    resolution: {integrity: sha512-W3/Sz6cRmciZ6kEB+h+AXExNpujVVkiXf40SIDwQNFQJAF2cg8em44+O+qRrilTBrUAb0w9Waw8q/ho5V+IPBQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -4210,7 +4210,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource-variable/comfortaa@5.3.1': {}
+  '@fontsource-variable/comfortaa@6.0.1': {}
 
   '@img/colour@1.1.0': {}
 
