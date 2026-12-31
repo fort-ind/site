@@ -1,3 +1,4 @@
+// :3
 export const CATEGORIES = ['html', 'codepen', 'flash', 'retro', 'minecraft', 'doodles'] as const;
 
 export type Category = (typeof CATEGORIES)[number];
