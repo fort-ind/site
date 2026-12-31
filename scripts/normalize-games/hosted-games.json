@@ -580,6 +580,16 @@
         "cdn.jsdelivr.net/gh/stinkalistic/ugs@main/swfs/chuzzle.swf"
       ]
     },
+    "clashnslash": {
+      "path": "/games/flash/clashnslash",
+      "origin": "shared",
+      "kind": "flash",
+      "variant": "flash-bare-embed",
+      "storage": [],
+      "assets": [
+        "cdn.jsdelivr.net/gh/stinkalistic/ugs@main/swfs/clashnslash.swf"
+      ]
+    },
     "class-of-09": {
       "path": "/games/html/class-of-09",
       "origin": "own",
