@@ -1,0 +1,13 @@
+{
+  "title": "minecraft 1.9.4",
+  "category": "minecraft",
+  "slug": "mc-1-9-4",
+  "path": "/games/minecraft/mc-1-9-4",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/mc-1-9-4/index.html"
+  },
+  "added": "2026-12-31",
+  "popular": 8,
+  "kind": "html5"
+}

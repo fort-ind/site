@@ -1566,6 +1566,14 @@
         "cdn.jsdelivr.net/gh/bubbls/ugs-file-encryption@064b29dbf9641c9eb521dfa693b06fc81f9dfffe/mario%20party%20ds%20(usa).zip"
       ]
     },
+    "mc-1-9-4": {
+      "path": "/games/minecraft/mc-1-9-4",
+      "origin": "shared",
+      "kind": "html5",
+      "variant": "html5-plain",
+      "storage": [],
+      "assets": []
+    },
     "minecaves": {
       "path": "/games/flash/minecaves",
       "origin": "shared",
