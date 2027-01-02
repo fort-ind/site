@@ -1,0 +1,12 @@
+{
+  "title": "Eagler Modpack Offline",
+  "category": "minecraft",
+  "slug": "eagler-modpack-offline",
+  "path": "/games/minecraft/eagler-modpack-offline",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/eagler-modpack-offline/index.html"
+  },
+  "added": "2027-01-01",
+  "kind": "html5"
+}

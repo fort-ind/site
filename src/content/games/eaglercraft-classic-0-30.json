@@ -1,0 +1,12 @@
+{
+  "title": "Eaglercraft Classic 0.30",
+  "category": "minecraft",
+  "slug": "eaglercraft-classic-0-30",
+  "path": "/games/minecraft/eaglercraft-classic-0-30",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/eaglercraft-classic-0-30/index.html"
+  },
+  "added": "2027-01-01",
+  "kind": "html5"
+}

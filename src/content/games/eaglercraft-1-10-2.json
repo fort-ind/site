@@ -1,0 +1,12 @@
+{
+  "title": "Eaglercraft 1.10.2",
+  "category": "minecraft",
+  "slug": "eaglercraft-1-10-2",
+  "path": "/games/minecraft/eaglercraft-1-10-2",
+  "embed": {
+    "type": "hosted",
+    "src": "https://play.fort1nd.com/eaglercraft-1-10-2/index.html"
+  },
+  "added": "2027-01-01",
+  "kind": "html5"
+}
